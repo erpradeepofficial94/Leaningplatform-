@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Full Course for Beginners</title>
+<meta name="description" content="Learn Python from zero in simple English with Hindi notes. 42 lessons with examples, output and practice.">
+<style>
+:root{--bg:#f3f7f5;--card:#fff;--ink:#16302b;--soft:#4b635d;--line:#cfddd8;--acc:#0b6b57;--mark:#f2b632;--code:#12241f;--tint:#e3efea}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a17;--card:#152520;--ink:#e3eeea;--soft:#a3b8b1;--line:#2b4039;--acc:#6fd3b8;--mark:#f2b632;--code:#091210;--tint:#1c312a}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:15px}
+.bar a{font-weight:700;text-decoration:none;padding:8px 0;white-space:nowrap}
+.bar progress{flex:1;min-width:40px;height:8px;accent-color:var(--acc)}
+.bar span{white-space:nowrap}
+.wrap{max-width:1120px;margin:auto;padding:0 16px 64px}
+header{padding:40px 0 24px;max-width:680px}
+h1{font-size:clamp(2.1rem,8vw,3.4rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+header p{margin:0 0 10px;color:var(--soft)}
+nav{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 16px}
+nav summary{font-weight:700;padding:12px 0;cursor:pointer}
+nav h3{font-size:.95rem;margin:14px 0 2px}
+nav ol{margin:0 0 10px;padding-left:2em;color:var(--soft)}
+nav li a{display:block;padding:5px 0;text-decoration:none}
+nav li a:hover{text-decoration:underline}
+main{min-width:0;max-width:720px}
+.part{font-size:1.9rem;line-height:1.2;margin:56px 0 8px;padding-top:16px;border-top:4px solid var(--mark)}
+.part small{display:block;font-size:.95rem;font-weight:600;color:var(--soft)}
+article{position:relative;padding:28px 0 24px;border-bottom:1px solid var(--line)}
+article h3{font-size:1.45rem;line-height:1.25;margin:0 0 8px;padding-left:46px;min-height:34px;display:flex;align-items:center}
+.num{position:absolute;left:0;top:28px;width:34px;height:34px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:700;display:grid;place-items:center}
+.hi{background:var(--tint);border-radius:8px;padding:10px 14px;margin:12px 0}
+article p{margin:10px 0}
+h4{margin:20px 0 6px;font-size:1rem}
+p code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:.9em;white-space:pre-wrap;overflow-wrap:anywhere}
+pre,code{font-family:ui-monospace,Consolas,Menlo,"Roboto Mono",monospace}
+.ex{position:relative;border-radius:10px;overflow:hidden;background:var(--code);border:1px solid var(--line)}
+.ex pre{margin:0;overflow-x:auto;font-size:14px;line-height:1.6}
+.code{padding:44px 16px 16px;color:#e6f0ec}
+.k{color:#7fd6bd}.s{color:#f5cb6b}.c{color:#93aaa2}.n{color:#f4a58a}
+.copy{position:absolute;top:0;right:0;min-height:40px;min-width:64px;padding:0 14px;background:none;border:0;color:#cfe2db;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.copy:hover{color:#fff;text-decoration:underline}
+.out{background:var(--card);padding:10px 16px 14px}
+.out span{font-size:13px;font-weight:600;color:var(--soft)}
+.try{margin:22px 0 10px;padding:4px 16px 12px;border:1px dashed var(--acc);border-radius:10px}
+.try summary{cursor:pointer;color:var(--acc);font-weight:600;padding:8px 0}
+.done{display:inline-flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--acc)}
+.next{padding-top:8px}
+.next li{margin:6px 0}
+@media (min-width:960px){.cols{display:grid;grid-template-columns:290px 1fr;gap:56px;align-items:start}nav{position:sticky;top:72px;max-height:calc(100vh - 90px);overflow:auto}.part:first-child{margin-top:0}}
+@media print{.bar,nav,.copy,.done{display:none}}
+</style>
+</head>
+<body id="top">
+<div class="bar"><a href="index.html">Home</a><progress id="prog" max="42" value="0" aria-label="Lessons finished"></progress><span id="count">0 / 42</span></div>
+<div class="wrap">
+<header>
+<h1>Learn Python from zero</h1>
+<p>42 short lessons in simple English. Each one has an example, its output and a practice question.</p>
+<p lang="hi">हर lesson की शुरुआत में हिंदी में एक आसान line है। रोज़ एक या दो lesson कीजिए और code खुद लिखकर चलाइए।</p>
+</header>
+<div class="cols">
+<nav aria-label="Lessons"><details id="menu" open><summary>All lessons</summary>
+<h3>Start here</h3><ol start="1">
+<li><a href="#l1">What is Python?</a></li>
+<li><a href="#l2">Install and run Python</a></li>
+<li><a href="#l3">Print and comments</a></li>
+<li><a href="#l4">Variables</a></li>
+<li><a href="#l5">Data types</a></li>
+<li><a href="#l6">Take input</a></li>
+<li><a href="#l7">Operators</a></li>
+<li><a href="#l8">Strings (text)</a></li>
+</ol>
+<h3>Decisions and loops</h3><ol start="9">
+<li><a href="#l9">if, elif, else</a></li>
+<li><a href="#l10">match and case</a></li>
+<li><a href="#l11">for loop</a></li>
+<li><a href="#l12">while loop</a></li>
+<li><a href="#l13">break, continue, pass</a></li>
+</ol>
+<h3>Collections</h3><ol start="14">
+<li><a href="#l14">Lists</a></li>
+<li><a href="#l15">Tuples</a></li>
+<li><a href="#l16">Sets</a></li>
+<li><a href="#l17">Dictionaries</a></li>
+<li><a href="#l18">Comprehensions</a></li>
+</ol>
+<h3>Functions and modules</h3><ol start="19">
+<li><a href="#l19">Functions</a></li>
+<li><a href="#l20">*args and **kwargs</a></li>
+<li><a href="#l21">Scope</a></li>
+<li><a href="#l22">Recursion</a></li>
+<li><a href="#l23">lambda, map, filter</a></li>
+<li><a href="#l24">Modules and pip</a></li>
+<li><a href="#l25">Dates and time</a></li>
+</ol>
+<h3>Errors and files</h3><ol start="26">
+<li><a href="#l26">Handle errors</a></li>
+<li><a href="#l27">Read and write files</a></li>
+<li><a href="#l28">CSV and JSON</a></li>
+</ol>
+<h3>Classes and objects</h3><ol start="29">
+<li><a href="#l29">Classes and objects</a></li>
+<li><a href="#l30">Inheritance</a></li>
+<li><a href="#l31">Private data and properties</a></li>
+<li><a href="#l32">Special methods and dataclasses</a></li>
+</ol>
+<h3>Next level</h3><ol start="33">
+<li><a href="#l33">Iterators and generators</a></li>
+<li><a href="#l34">Decorators</a></li>
+<li><a href="#l35">Regular expressions</a></li>
+<li><a href="#l36">Type hints</a></li>
+<li><a href="#l37">Test your code</a></li>
+<li><a href="#l38">Databases with SQLite</a></li>
+<li><a href="#l39">Get data from the web</a></li>
+<li><a href="#l40">Do many things at once</a></li>
+</ol>
+<h3>Build projects</h3><ol start="41">
+<li><a href="#l41">Project: number guessing game</a></li>
+<li><a href="#l42">Project: to-do list</a></li>
+</ol>
+</details></nav>
+<main>
+<h2 class="part" id="part1"><small>Part 1</small>Start here</h2>
+<article id="l1"><div class="num" aria-hidden="true">1</div><h3>What is Python?</h3>
+<p class="hi" lang="hi">Python एक आसान programming language है, जिससे हम computer को काम बताते हैं।</p>
+<p>A programming language lets you give instructions to a computer. Python is popular because its code looks close to plain English.</p>
+<p>People use Python for websites, data analysis, AI, automation and small tools. It is free, and it works on Windows, Mac and Linux.</p>
+<h4>Your first program</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>print(<span class="s">&quot;Hello, world!&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">Hello, world!</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print your own name.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>print(<span class="s">&quot;Asha&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">Asha</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="1"> I finished this lesson</label></article>
+<article id="l2"><div class="num" aria-hidden="true">2</div><h3>Install and run Python</h3>
+<p class="hi" lang="hi">python.org से Python install करें, फिर code को .py file में लिखकर चलाएँ।</p>
+<p>1. Download Python 3 from python.org. On Windows, tick the box that adds Python to PATH.</p>
+<p>2. Install a code editor, such as VS Code.</p>
+<p>3. Make a file named <code>hello.py</code>, write your code and save it.</p>
+<p>4. Open a terminal in the same folder and run the file. On Mac and Linux, type <code>python3</code> in place of <code>python</code>.</p>
+<p>On a phone, you can practise in an online Python editor in your browser.</p>
+<h4>Commands for the terminal</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>python --version
+python hello.py</code></pre></div>
+<div class="try"><p><b>Try it:</b> Make a file named <code>hello.py</code> that prints two lines.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>print(<span class="s">&quot;I am learning Python.&quot;</span>)
+print(<span class="s">&quot;This is line two.&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">I am learning Python.
+This is line two.</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="2"> I finished this lesson</label></article>
+<article id="l3"><div class="num" aria-hidden="true">3</div><h3>Print and comments</h3>
+<p class="hi" lang="hi">print() screen पर दिखाता है। # से शुरू होने वाली line को Python नहीं चलाता।</p>
+<p><code>print()</code> shows something on the screen. A comment starts with <code>#</code>. Python skips it, so use comments to explain your code to people.</p>
+<h4>Print more than one thing</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c"># This is a comment</span>
+print(<span class="s">&quot;Apples:&quot;</span>, <span class="n">5</span>)
+print(<span class="s">&quot;A&quot;</span>, <span class="s">&quot;B&quot;</span>, <span class="s">&quot;C&quot;</span>, sep=<span class="s">&quot;-&quot;</span>)   <span class="c"># sep goes between items</span>
+print(<span class="s">&quot;Loading&quot;</span>, end=<span class="s">&quot;...&quot;</span>)     <span class="c"># end replaces the new line</span>
+print(<span class="s">&quot;done&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">Apples: 5
+A-B-C
+Loading...done</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print today's day, month and year with <code>/</code> between them.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>print(<span class="n">25</span>, <span class="n">12</span>, <span class="n">2026</span>, sep=<span class="s">&quot;/&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">25/12/2026</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="3"> I finished this lesson</label></article>
+<article id="l4"><div class="num" aria-hidden="true">4</div><h3>Variables</h3>
+<p class="hi" lang="hi">Variable एक नाम है, जिसमें हम कोई value रखते हैं।</p>
+<p>A variable is a name for a value. Use <code>=</code> to store the value. You can change it later.</p>
+<p>Names can use letters, digits and <code>_</code>, but cannot start with a digit. <code>age</code> and <code>Age</code> are two different names.</p>
+<h4>Store and change values</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>name = <span class="s">&quot;Ravi&quot;</span>
+age = <span class="n">20</span>
+print(name, age)
+
+age = age + <span class="n">1</span>      <span class="c"># change the value</span>
+print(<span class="s">&quot;Next year:&quot;</span>, age)
+
+x, y = <span class="n">10</span>, <span class="n">20</span>      <span class="c"># two variables in one line</span>
+print(x, y)</code></pre><div class="out"><span>Output</span><pre tabindex="0">Ravi 20
+Next year: 21
+10 20</pre></div></div>
+<div class="try"><p><b>Try it:</b> Store a price and a quantity, then print the total.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>price = <span class="n">40</span>
+quantity = <span class="n">3</span>
+print(price * quantity)</code></pre><div class="out"><span>Output</span><pre tabindex="0">120</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="4"> I finished this lesson</label></article>
+<article id="l5"><div class="num" aria-hidden="true">5</div><h3>Data types</h3>
+<p class="hi" lang="hi">हर value का एक type होता है: number, text, या True/False।</p>
+<p>The main basic types are: <code>int</code> (whole number), <code>float</code> (decimal number), <code>str</code> (text), <code>bool</code> (<code>True</code> or <code>False</code>) and <code>None</code> (no value).</p>
+<p>Use <code>type()</code> to check a type. Use <code>int()</code>, <code>float()</code> and <code>str()</code> to change one type into another.</p>
+<h4>Check types</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>print(type(<span class="n">10</span>))
+print(type(<span class="n">3.5</span>))
+print(type(<span class="s">&quot;hi&quot;</span>))
+print(type(<span class="k">True</span>))</code></pre><div class="out"><span>Output</span><pre tabindex="0">&lt;class &#x27;int&#x27;&gt;
+&lt;class &#x27;float&#x27;&gt;
+&lt;class &#x27;str&#x27;&gt;
+&lt;class &#x27;bool&#x27;&gt;</pre></div></div>
+<h4>Change types</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>text = <span class="s">&quot;25&quot;</span>
+number = int(text)
+print(number + <span class="n">5</span>)
+print(str(number) + <span class="s">&quot; rupees&quot;</span>)
+print(int(<span class="n">9.8</span>))     <span class="c"># cuts the decimal part, does not round</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">30
+25 rupees
+9</pre></div></div>
+<div class="try"><p><b>Try it:</b> Turn the text <code>"7.5"</code> into a number and double it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>print(float(<span class="s">&quot;7.5&quot;</span>) * <span class="n">2</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">15.0</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="5"> I finished this lesson</label></article>
+<article id="l6"><div class="num" aria-hidden="true">6</div><h3>Take input</h3>
+<p class="hi" lang="hi">input() user से जवाब लेता है। जवाब हमेशा text होता है।</p>
+<p><code>input()</code> waits for the user to type something. It always gives you text, so use <code>int()</code> when you need a number.</p>
+<h4>Ask for a name and age</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>name = input(<span class="s">&quot;Your name: &quot;</span>)
+age = int(input(<span class="s">&quot;Your age: &quot;</span>))
+print(<span class="s">&quot;Hello&quot;</span>, name)
+print(<span class="s">&quot;In 5 years you will be&quot;</span>, age + <span class="n">5</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">Your name: Meena
+Your age: 18
+Hello Meena
+In 5 years you will be 23</pre></div></div>
+<div class="try"><p><b>Try it:</b> Ask for two numbers and print their sum.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>a = int(input(<span class="s">&quot;First: &quot;</span>))
+b = int(input(<span class="s">&quot;Second: &quot;</span>))
+print(a + b)</code></pre><div class="out"><span>Output</span><pre tabindex="0">First: 4
+Second: 6
+10</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="6"> I finished this lesson</label></article>
+<article id="l7"><div class="num" aria-hidden="true">7</div><h3>Operators</h3>
+<p class="hi" lang="hi">Operators से हम हिसाब, तुलना और शर्तें जोड़ने का काम करते हैं।</p>
+<p>Math: <code>+  -  *  /</code>, plus <code>//</code> (whole division), <code>%</code> (remainder) and <code>**</code> (power).</p>
+<p>Compare: <code>==  !=  &gt;  &lt;  &gt;=  &lt;=</code>. The answer is <code>True</code> or <code>False</code>.</p>
+<p>Join conditions: <code>and</code>, <code>or</code>, <code>not</code>. Check if something is inside: <code>in</code>.</p>
+<h4>Math</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>print(<span class="n">7</span> / <span class="n">2</span>)
+print(<span class="n">7</span> // <span class="n">2</span>)
+print(<span class="n">7</span> % <span class="n">2</span>)
+print(<span class="n">2</span> ** <span class="n">3</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">3.5
+3
+1
+8</pre></div></div>
+<h4>Compare and join</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>age = <span class="n">20</span>
+print(age == <span class="n">20</span>)
+print(age &gt; <span class="n">18</span> <span class="k">and</span> age &lt; <span class="n">60</span>)
+print(<span class="k">not</span> <span class="k">True</span>)
+print(<span class="s">&quot;a&quot;</span> <span class="k">in</span> <span class="s">&quot;cat&quot;</span>)
+
+score = <span class="n">10</span>
+score += <span class="n">5</span>        <span class="c"># same as score = score + 5</span>
+print(score)</code></pre><div class="out"><span>Output</span><pre tabindex="0">True
+True
+False
+True
+15</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find the remainder when 29 is divided by 5.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>print(<span class="n">29</span> % <span class="n">5</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">4</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="7"> I finished this lesson</label></article>
+<article id="l8"><div class="num" aria-hidden="true">8</div><h3>Strings (text)</h3>
+<p class="hi" lang="hi">String यानी text। हर अक्षर की एक position होती है, जो 0 से शुरू होती है।</p>
+<p>Write text inside single or double quotes. Each character has a position called an index. The first index is <code>0</code>, and <code>-1</code> is the last one.</p>
+<p>A slice <code>text[start:end]</code> takes a part of the text. The <code>end</code> position is not included. Strings cannot be changed, so methods give you a new string.</p>
+<h4>Index and slice</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>word = <span class="s">&quot;Python&quot;</span>
+print(word[<span class="n">0</span>])
+print(word[-<span class="n">1</span>])
+print(word[<span class="n">0</span>:<span class="n">3</span>])
+print(word[::-<span class="n">1</span>])   <span class="c"># reverse</span>
+print(len(word))</code></pre><div class="out"><span>Output</span><pre tabindex="0">P
+n
+Pyt
+nohtyP
+6</pre></div></div>
+<h4>Useful string methods</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>text = <span class="s">&quot;  hello world  &quot;</span>
+print(text.strip())
+print(text.strip().title())
+print(<span class="s">&quot;cat&quot;</span>.upper())
+print(<span class="s">&quot;I like tea&quot;</span>.replace(<span class="s">&quot;tea&quot;</span>, <span class="s">&quot;milk&quot;</span>))
+print(<span class="s">&quot;a,b,c&quot;</span>.split(<span class="s">&quot;,&quot;</span>))
+print(<span class="s">&quot;-&quot;</span>.join([<span class="s">&quot;x&quot;</span>, <span class="s">&quot;y&quot;</span>, <span class="s">&quot;z&quot;</span>]))</code></pre><div class="out"><span>Output</span><pre tabindex="0">hello world
+Hello World
+CAT
+I like milk
+[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]
+x-y-z</pre></div></div>
+<h4>f-strings: put values inside text</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>item = <span class="s">&quot;Pen&quot;</span>
+price = <span class="n">12.5</span>
+print(<span class="s">f&quot;{item} costs {price:.2f} rupees&quot;</span>)
+print(<span class="s">f&quot;Two cost {price * 2}&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">Pen costs 12.50 rupees
+Two cost 25.0</pre></div></div>
+<div class="try"><p><b>Try it:</b> Take the word <code>"level"</code> and check if it reads the same backwards.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>word = <span class="s">&quot;level&quot;</span>
+print(word == word[::-<span class="n">1</span>])</code></pre><div class="out"><span>Output</span><pre tabindex="0">True</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="8"> I finished this lesson</label></article>
+<h2 class="part" id="part2"><small>Part 2</small>Decisions and loops</h2>
+<article id="l9"><div class="num" aria-hidden="true">9</div><h3>if, elif, else</h3>
+<p class="hi" lang="hi">शर्त सही हो तो एक काम, नहीं तो दूसरा काम।</p>
+<p><code>if</code> runs code only when a condition is true. <code>elif</code> checks another condition. <code>else</code> runs when nothing above was true.</p>
+<p>The spaces at the start of a line are called indentation. They tell Python which lines belong together. Use 4 spaces.</p>
+<h4>Give a grade</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>marks = <span class="n">72</span>
+
+<span class="k">if</span> marks &gt;= <span class="n">80</span>:
+    print(<span class="s">&quot;Grade A&quot;</span>)
+<span class="k">elif</span> marks &gt;= <span class="n">60</span>:
+    print(<span class="s">&quot;Grade B&quot;</span>)
+<span class="k">else</span>:
+    print(<span class="s">&quot;Keep practising&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">Grade B</pre></div></div>
+<h4>Short form</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>age = <span class="n">16</span>
+result = <span class="s">&quot;Adult&quot;</span> <span class="k">if</span> age &gt;= <span class="n">18</span> <span class="k">else</span> <span class="s">&quot;Minor&quot;</span>
+print(result)</code></pre><div class="out"><span>Output</span><pre tabindex="0">Minor</pre></div></div>
+<div class="try"><p><b>Try it:</b> Check if a number is even or odd.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>n = <span class="n">14</span>
+<span class="k">if</span> n % <span class="n">2</span> == <span class="n">0</span>:
+    print(<span class="s">&quot;Even&quot;</span>)
+<span class="k">else</span>:
+    print(<span class="s">&quot;Odd&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">Even</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="9"> I finished this lesson</label></article>
+<article id="l10"><div class="num" aria-hidden="true">10</div><h3>match and case</h3>
+<p class="hi" lang="hi">एक value को कई विकल्पों से मिलाने का साफ़ तरीका।</p>
+<p><code>match</code> compares one value with many choices. <code>_</code> means anything else. It needs Python 3.10 or newer.</p>
+<h4>Choose by value</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>day = <span class="s">&quot;Sun&quot;</span>
+
+<span class="k">match</span> day:
+    <span class="k">case</span> <span class="s">&quot;Sat&quot;</span> | <span class="s">&quot;Sun&quot;</span>:
+        print(<span class="s">&quot;Holiday&quot;</span>)
+    <span class="k">case</span> <span class="s">&quot;Fri&quot;</span>:
+        print(<span class="s">&quot;Almost weekend&quot;</span>)
+    <span class="k">case</span> _:
+        print(<span class="s">&quot;Working day&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">Holiday</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print <code>Go</code>, <code>Wait</code> or <code>Stop</code> for a traffic light colour.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>light = <span class="s">&quot;red&quot;</span>
+<span class="k">match</span> light:
+    <span class="k">case</span> <span class="s">&quot;green&quot;</span>:
+        print(<span class="s">&quot;Go&quot;</span>)
+    <span class="k">case</span> <span class="s">&quot;yellow&quot;</span>:
+        print(<span class="s">&quot;Wait&quot;</span>)
+    <span class="k">case</span> <span class="s">&quot;red&quot;</span>:
+        print(<span class="s">&quot;Stop&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">Stop</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="10"> I finished this lesson</label></article>
+<article id="l11"><div class="num" aria-hidden="true">11</div><h3>for loop</h3>
+<p class="hi" lang="hi">एक ही काम को कई बार करने के लिए loop।</p>
+<p>A <code>for</code> loop repeats code once for each item. <code>range(5)</code> gives the numbers 0 to 4. <code>range(1, 6)</code> gives 1 to 5.</p>
+<h4>Repeat with range</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">for</span> i <span class="k">in</span> range(<span class="n">1</span>, <span class="n">4</span>):
+    print(<span class="s">&quot;Line&quot;</span>, i)</code></pre><div class="out"><span>Output</span><pre tabindex="0">Line 1
+Line 2
+Line 3</pre></div></div>
+<h4>Loop over items</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>fruits = [<span class="s">&quot;apple&quot;</span>, <span class="s">&quot;mango&quot;</span>, <span class="s">&quot;banana&quot;</span>]
+
+<span class="k">for</span> fruit <span class="k">in</span> fruits:
+    print(fruit)
+
+<span class="k">for</span> number, fruit <span class="k">in</span> enumerate(fruits, start=<span class="n">1</span>):
+    print(number, fruit)</code></pre><div class="out"><span>Output</span><pre tabindex="0">apple
+mango
+banana
+1 apple
+2 mango
+3 banana</pre></div></div>
+<h4>Loop inside a loop</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">for</span> row <span class="k">in</span> range(<span class="n">1</span>, <span class="n">4</span>):
+    <span class="k">for</span> col <span class="k">in</span> range(row):
+        print(<span class="s">&quot;*&quot;</span>, end=<span class="s">&quot;&quot;</span>)
+    print()</code></pre><div class="out"><span>Output</span><pre tabindex="0">*
+**
+***</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print the table of 7, from 7 x 1 to 7 x 5.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">for</span> i <span class="k">in</span> range(<span class="n">1</span>, <span class="n">6</span>):
+    print(<span class="s">f&quot;7 x {i} = {7 * i}&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="11"> I finished this lesson</label></article>
+<article id="l12"><div class="num" aria-hidden="true">12</div><h3>while loop</h3>
+<p class="hi" lang="hi">जब तक शर्त सही है, while loop चलता रहता है।</p>
+<p>A <code>while</code> loop runs as long as its condition is true. Change something inside the loop, or it will never stop. If that happens, press Ctrl + C.</p>
+<h4>Count down</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>count = <span class="n">3</span>
+<span class="k">while</span> count &gt; <span class="n">0</span>:
+    print(count)
+    count -= <span class="n">1</span>
+print(<span class="s">&quot;Go!&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">3
+2
+1
+Go!</pre></div></div>
+<div class="try"><p><b>Try it:</b> Add the numbers 1 to 10 with a <code>while</code> loop.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>total = <span class="n">0</span>
+n = <span class="n">1</span>
+<span class="k">while</span> n &lt;= <span class="n">10</span>:
+    total += n
+    n += <span class="n">1</span>
+print(total)</code></pre><div class="out"><span>Output</span><pre tabindex="0">55</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="12"> I finished this lesson</label></article>
+<article id="l13"><div class="num" aria-hidden="true">13</div><h3>break, continue, pass</h3>
+<p class="hi" lang="hi">break loop रोकता है, continue अगले चक्कर पर जाता है, pass कुछ नहीं करता।</p>
+<p><code>break</code> ends the loop. <code>continue</code> skips to the next turn. <code>pass</code> does nothing; it holds a place for code you will write later.</p>
+<h4>Skip and stop</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">for</span> n <span class="k">in</span> range(<span class="n">1</span>, <span class="n">10</span>):
+    <span class="k">if</span> n == <span class="n">3</span>:
+        <span class="k">continue</span>     <span class="c"># skip 3</span>
+    <span class="k">if</span> n == <span class="n">6</span>:
+        <span class="k">break</span>        <span class="c"># stop at 6</span>
+    print(n)</code></pre><div class="out"><span>Output</span><pre tabindex="0">1
+2
+4
+5</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find the first number after 50 that divides by 7.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>n = <span class="n">51</span>
+<span class="k">while</span> <span class="k">True</span>:
+    <span class="k">if</span> n % <span class="n">7</span> == <span class="n">0</span>:
+        print(n)
+        <span class="k">break</span>
+    n += <span class="n">1</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">56</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="13"> I finished this lesson</label></article>
+<h2 class="part" id="part3"><small>Part 3</small>Collections</h2>
+<article id="l14"><div class="num" aria-hidden="true">14</div><h3>Lists</h3>
+<p class="hi" lang="hi">List में कई चीज़ें क्रम से रखी जाती हैं, और उन्हें बदला जा सकता है।</p>
+<p>A list keeps many items in order inside <code>[ ]</code>. You can add, change and remove items.</p>
+<h4>Change a list</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>items = [<span class="s">&quot;milk&quot;</span>, <span class="s">&quot;bread&quot;</span>]
+items.append(<span class="s">&quot;eggs&quot;</span>)       <span class="c"># add at the end</span>
+items.insert(<span class="n">0</span>, <span class="s">&quot;tea&quot;</span>)     <span class="c"># add at a position</span>
+items[<span class="n">1</span>] = <span class="s">&quot;curd&quot;</span>          <span class="c"># change</span>
+items.remove(<span class="s">&quot;bread&quot;</span>)      <span class="c"># remove by value</span>
+last = items.pop()         <span class="c"># remove the last one</span>
+print(items)
+print(last)</code></pre><div class="out"><span>Output</span><pre tabindex="0">[&#x27;tea&#x27;, &#x27;curd&#x27;]
+eggs</pre></div></div>
+<h4>Sort and measure</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>nums = [<span class="n">5</span>, <span class="n">2</span>, <span class="n">9</span>, <span class="n">1</span>]
+print(sorted(nums))        <span class="c"># new sorted list</span>
+nums.sort(reverse=<span class="k">True</span>)    <span class="c"># changes the list itself</span>
+print(nums)
+print(len(nums), sum(nums), max(nums), min(nums))
+print(nums[<span class="n">1</span>:<span class="n">3</span>])</code></pre><div class="out"><span>Output</span><pre tabindex="0">[1, 2, 5, 9]
+[9, 5, 2, 1]
+4 17 9 1
+[5, 2]</pre></div></div>
+<h4>Be careful when copying</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>a = [<span class="n">1</span>, <span class="n">2</span>]
+b = a            <span class="c"># same list, two names</span>
+c = a.copy()     <span class="c"># a real copy</span>
+a.append(<span class="n">3</span>)
+print(b)
+print(c)</code></pre><div class="out"><span>Output</span><pre tabindex="0">[1, 2, 3]
+[1, 2]</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find the average of <code>[10, 20, 30, 40]</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>nums = [<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>, <span class="n">40</span>]
+print(sum(nums) / len(nums))</code></pre><div class="out"><span>Output</span><pre tabindex="0">25.0</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="14"> I finished this lesson</label></article>
+<article id="l15"><div class="num" aria-hidden="true">15</div><h3>Tuples</h3>
+<p class="hi" lang="hi">Tuple list जैसा है, पर उसे बदला नहीं जा सकता।</p>
+<p>A tuple uses <code>( )</code>. It cannot be changed after you make it. Use it for values that belong together, like a location.</p>
+<h4>Make and unpack a tuple</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>point = (<span class="n">10</span>, <span class="n">20</span>)
+print(point[<span class="n">0</span>])
+
+x, y = point       <span class="c"># unpack</span>
+print(x, y)
+
+first, *rest = (<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>)
+print(first, rest)</code></pre><div class="out"><span>Output</span><pre tabindex="0">10
+10 20
+1 [2, 3, 4]</pre></div></div>
+<div class="try"><p><b>Try it:</b> Swap two variables in one line.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>a, b = <span class="n">1</span>, <span class="n">2</span>
+a, b = b, a
+print(a, b)</code></pre><div class="out"><span>Output</span><pre tabindex="0">2 1</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="15"> I finished this lesson</label></article>
+<article id="l16"><div class="num" aria-hidden="true">16</div><h3>Sets</h3>
+<p class="hi" lang="hi">Set में हर चीज़ सिर्फ़ एक बार रहती है।</p>
+<p>A set keeps only unique items and has no fixed order. It is good for removing repeats and comparing groups. Write <code>set()</code> for an empty set, because <code>{}</code> makes a dictionary.</p>
+<h4>Unique items and comparison</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>nums = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">3</span>]
+print(len(set(nums)))
+
+cricket = {<span class="s">&quot;Ravi&quot;</span>, <span class="s">&quot;Asha&quot;</span>, <span class="s">&quot;John&quot;</span>}
+chess = {<span class="s">&quot;Asha&quot;</span>, <span class="s">&quot;Meena&quot;</span>}
+print(cricket &amp; chess)            <span class="c"># in both</span>
+print(sorted(cricket | chess))    <span class="c"># in any</span>
+print(sorted(cricket - chess))    <span class="c"># only cricket</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">3
+{&#x27;Asha&#x27;}
+[&#x27;Asha&#x27;, &#x27;John&#x27;, &#x27;Meena&#x27;, &#x27;Ravi&#x27;]
+[&#x27;John&#x27;, &#x27;Ravi&#x27;]</pre></div></div>
+<div class="try"><p><b>Try it:</b> Count the different letters in <code>"banana"</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>print(len(set(<span class="s">&quot;banana&quot;</span>)))</code></pre><div class="out"><span>Output</span><pre tabindex="0">3</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="16"> I finished this lesson</label></article>
+<article id="l17"><div class="num" aria-hidden="true">17</div><h3>Dictionaries</h3>
+<p class="hi" lang="hi">Dictionary में हर key के साथ एक value होती है, जैसे नाम और फ़ोन नंबर।</p>
+<p>A dictionary stores pairs of <code>key: value</code> inside <code>{ }</code>. You use the key to find the value quickly.</p>
+<h4>Read and change</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>student = {<span class="s">&quot;name&quot;</span>: <span class="s">&quot;Asha&quot;</span>, <span class="s">&quot;age&quot;</span>: <span class="n">19</span>}
+print(student[<span class="s">&quot;name&quot;</span>])
+
+student[<span class="s">&quot;city&quot;</span>] = <span class="s">&quot;Pune&quot;</span>      <span class="c"># add</span>
+student[<span class="s">&quot;age&quot;</span>] = <span class="n">20</span>           <span class="c"># change</span>
+<span class="k">del</span> student[<span class="s">&quot;city&quot;</span>]           <span class="c"># delete</span>
+print(student)
+print(student.get(<span class="s">&quot;phone&quot;</span>, <span class="s">&quot;Not given&quot;</span>))   <span class="c"># no error if missing</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">Asha
+{&#x27;name&#x27;: &#x27;Asha&#x27;, &#x27;age&#x27;: 20}
+Not given</pre></div></div>
+<h4>Loop over a dictionary</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>prices = {<span class="s">&quot;pen&quot;</span>: <span class="n">10</span>, <span class="s">&quot;book&quot;</span>: <span class="n">50</span>}
+<span class="k">for</span> item, price <span class="k">in</span> prices.items():
+    print(item, price)</code></pre><div class="out"><span>Output</span><pre tabindex="0">pen 10
+book 50</pre></div></div>
+<h4>Dictionary inside a list</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>users = [
+    {<span class="s">&quot;name&quot;</span>: <span class="s">&quot;Ravi&quot;</span>, <span class="s">&quot;marks&quot;</span>: <span class="n">80</span>},
+    {<span class="s">&quot;name&quot;</span>: <span class="s">&quot;Meena&quot;</span>, <span class="s">&quot;marks&quot;</span>: <span class="n">91</span>},
+]
+<span class="k">for</span> user <span class="k">in</span> users:
+    print(user[<span class="s">&quot;name&quot;</span>], user[<span class="s">&quot;marks&quot;</span>])</code></pre><div class="out"><span>Output</span><pre tabindex="0">Ravi 80
+Meena 91</pre></div></div>
+<div class="try"><p><b>Try it:</b> Count how many times each letter comes in <code>"hello"</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>count = {}
+<span class="k">for</span> letter <span class="k">in</span> <span class="s">&quot;hello&quot;</span>:
+    count[letter] = count.get(letter, <span class="n">0</span>) + <span class="n">1</span>
+print(count)</code></pre><div class="out"><span>Output</span><pre tabindex="0">{&#x27;h&#x27;: 1, &#x27;e&#x27;: 1, &#x27;l&#x27;: 2, &#x27;o&#x27;: 1}</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="17"> I finished this lesson</label></article>
+<article id="l18"><div class="num" aria-hidden="true">18</div><h3>Comprehensions</h3>
+<p class="hi" lang="hi">एक ही line में नई list या dictionary बनाना।</p>
+<p>A comprehension makes a new list, set or dictionary in one line. Read it like this: give me this, for each item, if the condition is true.</p>
+<h4>List and dictionary</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>nums = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>]
+print([n * n <span class="k">for</span> n <span class="k">in</span> nums])
+print([n <span class="k">for</span> n <span class="k">in</span> nums <span class="k">if</span> n % <span class="n">2</span> == <span class="n">0</span>])
+print({n: n * n <span class="k">for</span> n <span class="k">in</span> range(<span class="n">1</span>, <span class="n">4</span>)})</code></pre><div class="out"><span>Output</span><pre tabindex="0">[1, 4, 9, 16, 25, 36]
+[2, 4, 6]
+{1: 1, 2: 4, 3: 9}</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a list of the lengths of <code>["cat", "horse", "ox"]</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>words = [<span class="s">&quot;cat&quot;</span>, <span class="s">&quot;horse&quot;</span>, <span class="s">&quot;ox&quot;</span>]
+print([len(w) <span class="k">for</span> w <span class="k">in</span> words])</code></pre><div class="out"><span>Output</span><pre tabindex="0">[3, 5, 2]</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="18"> I finished this lesson</label></article>
+<h2 class="part" id="part4"><small>Part 4</small>Functions and modules</h2>
+<article id="l19"><div class="num" aria-hidden="true">19</div><h3>Functions</h3>
+<p class="hi" lang="hi">Function यानी code का एक block, जिसे नाम देकर बार-बार चला सकते हैं।</p>
+<p>A function is a named block of code. Make it with <code>def</code>, then call it by its name. Values you send in are called arguments. <code>return</code> sends a result back.</p>
+<h4>Make and call a function</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> add(a, b):
+    <span class="s">&quot;&quot;&quot;Return the sum of two numbers.&quot;&quot;&quot;</span>
+    <span class="k">return</span> a + b
+
+print(add(<span class="n">2</span>, <span class="n">3</span>))
+print(add(<span class="n">10</span>, <span class="n">20</span>))</code></pre><div class="out"><span>Output</span><pre tabindex="0">5
+30</pre></div></div>
+<h4>Default and named arguments</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> greet(name, message=<span class="s">&quot;Hello&quot;</span>):
+    <span class="k">return</span> <span class="s">f&quot;{message}, {name}!&quot;</span>
+
+print(greet(<span class="s">&quot;Ravi&quot;</span>))
+print(greet(<span class="s">&quot;Asha&quot;</span>, message=<span class="s">&quot;Welcome&quot;</span>))</code></pre><div class="out"><span>Output</span><pre tabindex="0">Hello, Ravi!
+Welcome, Asha!</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write a function that returns the area of a rectangle.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> area(width, height):
+    <span class="k">return</span> width * height
+
+print(area(<span class="n">4</span>, <span class="n">5</span>))</code></pre><div class="out"><span>Output</span><pre tabindex="0">20</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="19"> I finished this lesson</label></article>
+<article id="l20"><div class="num" aria-hidden="true">20</div><h3>*args and **kwargs</h3>
+<p class="hi" lang="hi">जब पता न हो कि कितनी values आएँगी, तब *args और **kwargs काम आते हैं।</p>
+<p><code>*args</code> collects extra values in a tuple. <code>**kwargs</code> collects extra named values in a dictionary.</p>
+<h4>Accept any number of values</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> total(*args):
+    <span class="k">return</span> sum(args)
+
+<span class="k">def</span> show(**kwargs):
+    <span class="k">for</span> key, value <span class="k">in</span> kwargs.items():
+        print(key, <span class="s">&quot;=&quot;</span>, value)
+
+print(total(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>))
+show(name=<span class="s">&quot;Meena&quot;</span>, city=<span class="s">&quot;Delhi&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">10
+name = Meena
+city = Delhi</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write a function that returns the biggest of any number of values.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> biggest(*nums):
+    <span class="k">return</span> max(nums)
+
+print(biggest(<span class="n">4</span>, <span class="n">19</span>, <span class="n">7</span>))</code></pre><div class="out"><span>Output</span><pre tabindex="0">19</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="20"> I finished this lesson</label></article>
+<article id="l21"><div class="num" aria-hidden="true">21</div><h3>Scope</h3>
+<p class="hi" lang="hi">Function के अंदर बना variable बाहर नहीं दिखता।</p>
+<p>A variable made inside a function lives only inside it. This is called local scope. It is cleaner to <code>return</code> a value than to change outside variables with <code>global</code>.</p>
+<h4>Local and global</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>x = <span class="n">1</span>              <span class="c"># global</span>
+
+<span class="k">def</span> change():
+    x = <span class="n">99</span>         <span class="c"># a new local x</span>
+    print(<span class="s">&quot;Inside:&quot;</span>, x)
+
+change()
+print(<span class="s">&quot;Outside:&quot;</span>, x)</code></pre><div class="out"><span>Output</span><pre tabindex="0">Inside: 99
+Outside: 1</pre></div></div>
+<div class="try"><p><b>Try it:</b> Fix this idea: a function should add 1 to a number and give it back.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> add_one(n):
+    <span class="k">return</span> n + <span class="n">1</span>
+
+score = <span class="n">5</span>
+score = add_one(score)
+print(score)</code></pre><div class="out"><span>Output</span><pre tabindex="0">6</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="21"> I finished this lesson</label></article>
+<article id="l22"><div class="num" aria-hidden="true">22</div><h3>Recursion</h3>
+<p class="hi" lang="hi">जब function खुद को ही बुलाता है।</p>
+<p>A recursive function calls itself. It must have a stopping condition, or Python will raise an error.</p>
+<h4>Factorial</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> factorial(n):
+    <span class="k">if</span> n &lt;= <span class="n">1</span>:          <span class="c"># stop here</span>
+        <span class="k">return</span> <span class="n">1</span>
+    <span class="k">return</span> n * factorial(n - <span class="n">1</span>)
+
+print(factorial(<span class="n">5</span>))     <span class="c"># 5 x 4 x 3 x 2 x 1</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">120</pre></div></div>
+<div class="try"><p><b>Try it:</b> Add the numbers from n down to 1 with recursion.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> add_down(n):
+    <span class="k">if</span> n == <span class="n">0</span>:
+        <span class="k">return</span> <span class="n">0</span>
+    <span class="k">return</span> n + add_down(n - <span class="n">1</span>)
+
+print(add_down(<span class="n">4</span>))</code></pre><div class="out"><span>Output</span><pre tabindex="0">10</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="22"> I finished this lesson</label></article>
+<article id="l23"><div class="num" aria-hidden="true">23</div><h3>lambda, map, filter</h3>
+<p class="hi" lang="hi">Lambda एक line का छोटा function है।</p>
+<p><code>lambda</code> makes a small function without a name. It is most useful with <code>sorted()</code>. <code>map</code> changes every item, and <code>filter</code> keeps some items.</p>
+<h4>Small functions</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>nums = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>]
+print(list(map(<span class="k">lambda</span> n: n * <span class="n">10</span>, nums)))
+print(list(filter(<span class="k">lambda</span> n: n &gt; <span class="n">2</span>, nums)))
+
+people = [(<span class="s">&quot;Ravi&quot;</span>, <span class="n">25</span>), (<span class="s">&quot;Asha&quot;</span>, <span class="n">19</span>)]
+print(sorted(people, key=<span class="k">lambda</span> p: p[<span class="n">1</span>]))   <span class="c"># sort by age</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">[10, 20, 30, 40]
+[3, 4]
+[(&#x27;Asha&#x27;, 19), (&#x27;Ravi&#x27;, 25)]</pre></div></div>
+<div class="try"><p><b>Try it:</b> Sort <code>["banana", "fig", "apple"]</code> by length.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>words = [<span class="s">&quot;banana&quot;</span>, <span class="s">&quot;fig&quot;</span>, <span class="s">&quot;apple&quot;</span>]
+print(sorted(words, key=<span class="k">lambda</span> w: len(w)))</code></pre><div class="out"><span>Output</span><pre tabindex="0">[&#x27;fig&#x27;, &#x27;apple&#x27;, &#x27;banana&#x27;]</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="23"> I finished this lesson</label></article>
+<article id="l24"><div class="num" aria-hidden="true">24</div><h3>Modules and pip</h3>
+<p class="hi" lang="hi">Module यानी पहले से बना code, जिसे import करके इस्तेमाल करते हैं।</p>
+<p>A module is a file of ready code. Python comes with many modules. You can also make your own: a file named <code>tools.py</code> is used with <code>import tools</code>.</p>
+<p><code>pip</code> installs packages made by other people. A virtual environment keeps the packages of each project separate.</p>
+<h4>Use built-in modules</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> math
+<span class="k">from</span> random <span class="k">import</span> choice
+
+print(math.sqrt(<span class="n">49</span>))
+print(round(math.pi, <span class="n">2</span>))
+
+colour = choice([<span class="s">&quot;red&quot;</span>, <span class="s">&quot;blue&quot;</span>])     <span class="c"># random pick</span>
+print(colour <span class="k">in</span> [<span class="s">&quot;red&quot;</span>, <span class="s">&quot;blue&quot;</span>])</code></pre><div class="out"><span>Output</span><pre tabindex="0">7.0
+3.14
+True</pre></div></div>
+<h4>Install a package (in the terminal)</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>python -m venv .venv
+
+<span class="c"># Windows:</span>
+.venv\Scripts\activate
+<span class="c"># Mac or Linux:</span>
+source .venv/bin/activate
+
+pip install requests</code></pre></div>
+<h4>The main check</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> main():
+    print(<span class="s">&quot;Program started&quot;</span>)
+
+<span class="c"># Runs only when you run this file directly,</span>
+<span class="c"># not when another file imports it</span>
+<span class="k">if</span> __name__ == <span class="s">&quot;__main__&quot;</span>:
+    main()</code></pre><div class="out"><span>Output</span><pre tabindex="0">Program started</pre></div></div>
+<div class="try"><p><b>Try it:</b> Use <code>math</code> to round 4.2 up to the next whole number.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> math
+print(math.ceil(<span class="n">4.2</span>))</code></pre><div class="out"><span>Output</span><pre tabindex="0">5</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="24"> I finished this lesson</label></article>
+<article id="l25"><div class="num" aria-hidden="true">25</div><h3>Dates and time</h3>
+<p class="hi" lang="hi">datetime से तारीख और समय का काम होता है।</p>
+<p>The <code>datetime</code> module works with dates and times. Use <code>date.today()</code> for today's date.</p>
+<h4>Work with dates</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">from</span> datetime <span class="k">import</span> date, timedelta
+
+start = date(<span class="n">2026</span>, <span class="n">1</span>, <span class="n">1</span>)
+end = start + timedelta(days=<span class="n">60</span>)
+print(end)
+print(end.strftime(<span class="s">&quot;%d %B %Y&quot;</span>))
+print((date(<span class="n">2026</span>, <span class="n">12</span>, <span class="n">31</span>) - start).days, <span class="s">&quot;days&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">2026-03-02
+02 March 2026
+364 days</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find the weekday name of 15 August 1947.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">from</span> datetime <span class="k">import</span> date
+print(date(<span class="n">1947</span>, <span class="n">8</span>, <span class="n">15</span>).strftime(<span class="s">&quot;%A&quot;</span>))</code></pre><div class="out"><span>Output</span><pre tabindex="0">Friday</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="25"> I finished this lesson</label></article>
+<h2 class="part" id="part5"><small>Part 5</small>Errors and files</h2>
+<article id="l26"><div class="num" aria-hidden="true">26</div><h3>Handle errors</h3>
+<p class="hi" lang="hi">Error आने पर program बंद न हो, इसलिए try और except।</p>
+<p>An error stops your program. Put risky code in <code>try</code> and handle the problem in <code>except</code>. <code>else</code> runs if there was no error. <code>finally</code> always runs.</p>
+<p>Name the error you expect. A bare <code>except:</code> can hide real mistakes.</p>
+<h4>Catch an error</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> divide(a, b):
+    <span class="k">try</span>:
+        result = a / b
+    <span class="k">except</span> ZeroDivisionError:
+        print(<span class="s">&quot;Cannot divide by zero&quot;</span>)
+    <span class="k">else</span>:
+        print(<span class="s">&quot;Answer:&quot;</span>, result)
+    <span class="k">finally</span>:
+        print(<span class="s">&quot;Finished&quot;</span>)
+
+divide(<span class="n">10</span>, <span class="n">2</span>)
+divide(<span class="n">10</span>, <span class="n">0</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">Answer: 5.0
+Finished
+Cannot divide by zero
+Finished</pre></div></div>
+<h4>Raise your own error</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> set_age(age):
+    <span class="k">if</span> age &lt; <span class="n">0</span>:
+        <span class="k">raise</span> ValueError(<span class="s">&quot;Age cannot be negative&quot;</span>)
+    <span class="k">return</span> age
+
+<span class="k">try</span>:
+    set_age(-<span class="n">5</span>)
+<span class="k">except</span> ValueError <span class="k">as</span> error:
+    print(<span class="s">&quot;Error:&quot;</span>, error)</code></pre><div class="out"><span>Output</span><pre tabindex="0">Error: Age cannot be negative</pre></div></div>
+<div class="try"><p><b>Try it:</b> Turn <code>"abc"</code> into a number without crashing.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">try</span>:
+    print(int(<span class="s">&quot;abc&quot;</span>))
+<span class="k">except</span> ValueError:
+    print(<span class="s">&quot;That is not a number&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">That is not a number</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="26"> I finished this lesson</label></article>
+<article id="l27"><div class="num" aria-hidden="true">27</div><h3>Read and write files</h3>
+<p class="hi" lang="hi">with open() से file पढ़ें और लिखें। File अपने-आप बंद हो जाती है।</p>
+<p>Use <code>with open(...)</code>, because it closes the file for you. Modes: <code>"r"</code> read, <code>"w"</code> write (this deletes old content), <code>"a"</code> add at the end.</p>
+<p>Add <code>encoding="utf-8"</code> so that Hindi text works properly.</p>
+<h4>Write, add and read</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">with</span> open(<span class="s">&quot;notes.txt&quot;</span>, <span class="s">&quot;w&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>) <span class="k">as</span> f:
+    f.write(<span class="s">&quot;Hello\n&quot;</span>)
+    f.write(<span class="s">&quot;नमस्ते\n&quot;</span>)
+
+<span class="k">with</span> open(<span class="s">&quot;notes.txt&quot;</span>, <span class="s">&quot;a&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>) <span class="k">as</span> f:
+    f.write(<span class="s">&quot;Bye\n&quot;</span>)
+
+<span class="k">with</span> open(<span class="s">&quot;notes.txt&quot;</span>, <span class="s">&quot;r&quot;</span>, encoding=<span class="s">&quot;utf-8&quot;</span>) <span class="k">as</span> f:
+    <span class="k">for</span> line <span class="k">in</span> f:
+        print(line.strip())</code></pre><div class="out"><span>Output</span><pre tabindex="0">Hello
+नमस्ते
+Bye</pre></div></div>
+<div class="try"><p><b>Try it:</b> Save three names in a file, then print how many lines it has.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">with</span> open(<span class="s">&quot;names.txt&quot;</span>, <span class="s">&quot;w&quot;</span>) <span class="k">as</span> f:
+    f.write(<span class="s">&quot;Ravi\nAsha\nMeena\n&quot;</span>)
+
+<span class="k">with</span> open(<span class="s">&quot;names.txt&quot;</span>) <span class="k">as</span> f:
+    print(len(f.readlines()))</code></pre><div class="out"><span>Output</span><pre tabindex="0">3</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="27"> I finished this lesson</label></article>
+<article id="l28"><div class="num" aria-hidden="true">28</div><h3>CSV and JSON</h3>
+<p class="hi" lang="hi">CSV table के लिए है, और JSON apps के बीच data भेजने के लिए।</p>
+<p>CSV is a simple table saved as text. JSON looks like Python dictionaries and lists, and many websites use it to send data.</p>
+<h4>JSON</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> json
+
+user = {<span class="s">&quot;name&quot;</span>: <span class="s">&quot;Asha&quot;</span>, <span class="s">&quot;skills&quot;</span>: [<span class="s">&quot;Python&quot;</span>, <span class="s">&quot;HTML&quot;</span>]}
+text = json.dumps(user)        <span class="c"># Python to JSON text</span>
+print(text)
+
+data = json.loads(text)        <span class="c"># JSON text to Python</span>
+print(data[<span class="s">&quot;skills&quot;</span>][<span class="n">0</span>])</code></pre><div class="out"><span>Output</span><pre tabindex="0">{&quot;name&quot;: &quot;Asha&quot;, &quot;skills&quot;: [&quot;Python&quot;, &quot;HTML&quot;]}
+Python</pre></div></div>
+<h4>CSV</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> csv
+
+<span class="k">with</span> open(<span class="s">&quot;marks.csv&quot;</span>, <span class="s">&quot;w&quot;</span>, newline=<span class="s">&quot;&quot;</span>) <span class="k">as</span> f:
+    writer = csv.writer(f)
+    writer.writerow([<span class="s">&quot;name&quot;</span>, <span class="s">&quot;marks&quot;</span>])
+    writer.writerow([<span class="s">&quot;Ravi&quot;</span>, <span class="n">80</span>])
+    writer.writerow([<span class="s">&quot;Meena&quot;</span>, <span class="n">91</span>])
+
+<span class="k">with</span> open(<span class="s">&quot;marks.csv&quot;</span>, newline=<span class="s">&quot;&quot;</span>) <span class="k">as</span> f:
+    <span class="k">for</span> row <span class="k">in</span> csv.DictReader(f):
+        print(row[<span class="s">&quot;name&quot;</span>], row[<span class="s">&quot;marks&quot;</span>])</code></pre><div class="out"><span>Output</span><pre tabindex="0">Ravi 80
+Meena 91</pre></div></div>
+<div class="try"><p><b>Try it:</b> Turn the JSON text <code>'{"price": 50}'</code> into Python and print the price.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> json
+data = json.loads(<span class="s">&#x27;{&quot;price&quot;: 50}&#x27;</span>)
+print(data[<span class="s">&quot;price&quot;</span>])</code></pre><div class="out"><span>Output</span><pre tabindex="0">50</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="28"> I finished this lesson</label></article>
+<h2 class="part" id="part6"><small>Part 6</small>Classes and objects</h2>
+<article id="l29"><div class="num" aria-hidden="true">29</div><h3>Classes and objects</h3>
+<p class="hi" lang="hi">Class एक नक्शा है, और object उससे बनी असली चीज़।</p>
+<p>A class is a plan. An object is a real thing made from that plan. <code>__init__</code> runs when you make an object. <code>self</code> means this object.</p>
+<p>Data inside an object is called an attribute. A function inside a class is called a method.</p>
+<h4>A bank account</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">class</span> Account:
+    <span class="k">def</span> __init__(self, owner, balance=<span class="n">0</span>):
+        self.owner = owner
+        self.balance = balance
+
+    <span class="k">def</span> deposit(self, amount):
+        self.balance += amount
+
+    <span class="k">def</span> withdraw(self, amount):
+        <span class="k">if</span> amount &gt; self.balance:
+            print(<span class="s">&quot;Not enough money&quot;</span>)
+        <span class="k">else</span>:
+            self.balance -= amount
+
+acc = Account(<span class="s">&quot;Ravi&quot;</span>, <span class="n">100</span>)
+acc.deposit(<span class="n">50</span>)
+acc.withdraw(<span class="n">500</span>)
+print(acc.owner, acc.balance)</code></pre><div class="out"><span>Output</span><pre tabindex="0">Not enough money
+Ravi 150</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a <code>Dog</code> class with a name and a <code>bark</code> method.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">class</span> Dog:
+    <span class="k">def</span> __init__(self, name):
+        self.name = name
+
+    <span class="k">def</span> bark(self):
+        print(self.name, <span class="s">&quot;says woof&quot;</span>)
+
+Dog(<span class="s">&quot;Tommy&quot;</span>).bark()</code></pre><div class="out"><span>Output</span><pre tabindex="0">Tommy says woof</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="29"> I finished this lesson</label></article>
+<article id="l30"><div class="num" aria-hidden="true">30</div><h3>Inheritance</h3>
+<p class="hi" lang="hi">एक class दूसरी class के गुण ले सकती है।</p>
+<p>A child class gets everything from its parent class. It can add new methods or change old ones. <code>super()</code> calls the parent.</p>
+<p>Different classes can have a method with the same name. This is called polymorphism.</p>
+<h4>Parent and child</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">class</span> Animal:
+    <span class="k">def</span> __init__(self, name):
+        self.name = name
+
+    <span class="k">def</span> speak(self):
+        <span class="k">return</span> <span class="s">&quot;...&quot;</span>
+
+<span class="k">class</span> Cat(Animal):
+    <span class="k">def</span> speak(self):
+        <span class="k">return</span> <span class="s">&quot;Meow&quot;</span>
+
+<span class="k">class</span> Cow(Animal):
+    <span class="k">def</span> __init__(self, name, milk):
+        super().__init__(name)
+        self.milk = milk
+
+    <span class="k">def</span> speak(self):
+        <span class="k">return</span> <span class="s">&quot;Moo&quot;</span>
+
+<span class="k">for</span> animal <span class="k">in</span> [Cat(<span class="s">&quot;Kitty&quot;</span>), Cow(<span class="s">&quot;Gauri&quot;</span>, <span class="n">10</span>)]:
+    print(animal.name, animal.speak())</code></pre><div class="out"><span>Output</span><pre tabindex="0">Kitty Meow
+Gauri Moo</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a <code>Car</code> class that inherits from <code>Vehicle</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">class</span> Vehicle:
+    <span class="k">def</span> __init__(self, wheels):
+        self.wheels = wheels
+
+<span class="k">class</span> Car(Vehicle):
+    <span class="k">def</span> __init__(self):
+        super().__init__(<span class="n">4</span>)
+
+print(Car().wheels)</code></pre><div class="out"><span>Output</span><pre tabindex="0">4</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="30"> I finished this lesson</label></article>
+<article id="l31"><div class="num" aria-hidden="true">31</div><h3>Private data and properties</h3>
+<p class="hi" lang="hi">Data को सुरक्षित रखने का तरीका।</p>
+<p>A name that starts with <code>_</code> tells other programmers: please do not touch this directly. A <code>@property</code> lets you check a value before saving it. Protecting data this way is called encapsulation.</p>
+<h4>Check before saving</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">class</span> Student:
+    <span class="k">def</span> __init__(self, marks):
+        self.marks = marks       <span class="c"># uses the setter below</span>
+
+    @property
+    <span class="k">def</span> marks(self):
+        <span class="k">return</span> self._marks
+
+    @marks.setter
+    <span class="k">def</span> marks(self, value):
+        <span class="k">if</span> <span class="k">not</span> <span class="n">0</span> &lt;= value &lt;= <span class="n">100</span>:
+            <span class="k">raise</span> ValueError(<span class="s">&quot;Marks must be 0 to 100&quot;</span>)
+        self._marks = value
+
+s = Student(<span class="n">75</span>)
+print(s.marks)
+<span class="k">try</span>:
+    s.marks = <span class="n">150</span>
+<span class="k">except</span> ValueError <span class="k">as</span> error:
+    print(error)</code></pre><div class="out"><span>Output</span><pre tabindex="0">75
+Marks must be 0 to 100</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a <code>Circle</code> class with an <code>area</code> property. Use 3.14 for pi.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">class</span> Circle:
+    <span class="k">def</span> __init__(self, radius):
+        self.radius = radius
+
+    @property
+    <span class="k">def</span> area(self):
+        <span class="k">return</span> <span class="n">3.14</span> * self.radius ** <span class="n">2</span>
+
+print(Circle(<span class="n">10</span>).area)</code></pre><div class="out"><span>Output</span><pre tabindex="0">314.0</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="31"> I finished this lesson</label></article>
+<article id="l32"><div class="num" aria-hidden="true">32</div><h3>Special methods and dataclasses</h3>
+<p class="hi" lang="hi">__str__ जैसे methods से object को print करना या जोड़ना आसान होता है।</p>
+<p>Methods with two underscores on each side are special. <code>__str__</code> controls what <code>print()</code> shows. <code>__add__</code> controls <code>+</code>.</p>
+<p><code>@dataclass</code> writes <code>__init__</code> and other methods for you.</p>
+<h4>Both together</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">from</span> dataclasses <span class="k">import</span> dataclass
+
+<span class="k">class</span> Money:
+    <span class="k">def</span> __init__(self, amount):
+        self.amount = amount
+
+    <span class="k">def</span> __add__(self, other):
+        <span class="k">return</span> Money(self.amount + other.amount)
+
+    <span class="k">def</span> __str__(self):
+        <span class="k">return</span> <span class="s">f&quot;Rs {self.amount}&quot;</span>
+
+print(Money(<span class="n">50</span>) + Money(<span class="n">25</span>))
+
+@dataclass
+<span class="k">class</span> Book:
+    title: str
+    price: int = <span class="n">100</span>
+
+print(Book(<span class="s">&quot;Python Basics&quot;</span>))</code></pre><div class="out"><span>Output</span><pre tabindex="0">Rs 75
+Book(title=&#x27;Python Basics&#x27;, price=100)</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a dataclass for a city with a name and a state.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">from</span> dataclasses <span class="k">import</span> dataclass
+
+@dataclass
+<span class="k">class</span> City:
+    name: str
+    state: str
+
+print(City(<span class="s">&quot;Pune&quot;</span>, <span class="s">&quot;Maharashtra&quot;</span>))</code></pre><div class="out"><span>Output</span><pre tabindex="0">City(name=&#x27;Pune&#x27;, state=&#x27;Maharashtra&#x27;)</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="32"> I finished this lesson</label></article>
+<h2 class="part" id="part7"><small>Part 7</small>Next level</h2>
+<article id="l33"><div class="num" aria-hidden="true">33</div><h3>Iterators and generators</h3>
+<p class="hi" lang="hi">Generator एक-एक करके value देता है, इसलिए memory बचती है।</p>
+<p>A generator gives one value at a time with <code>yield</code>. It does not keep all the values in memory, so it is good for large data. <code>next()</code> asks for the next value.</p>
+<h4>Use yield</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> count_up(limit):
+    n = <span class="n">1</span>
+    <span class="k">while</span> n &lt;= limit:
+        <span class="k">yield</span> n
+        n += <span class="n">1</span>
+
+numbers = count_up(<span class="n">3</span>)
+print(next(numbers))
+print(next(numbers))
+print(list(count_up(<span class="n">5</span>)))</code></pre><div class="out"><span>Output</span><pre tabindex="0">1
+2
+[1, 2, 3, 4, 5]</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write a generator that gives even numbers up to a limit.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> evens(limit):
+    <span class="k">for</span> n <span class="k">in</span> range(<span class="n">2</span>, limit + <span class="n">1</span>, <span class="n">2</span>):
+        <span class="k">yield</span> n
+
+print(list(evens(<span class="n">10</span>)))</code></pre><div class="out"><span>Output</span><pre tabindex="0">[2, 4, 6, 8, 10]</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="33"> I finished this lesson</label></article>
+<article id="l34"><div class="num" aria-hidden="true">34</div><h3>Decorators</h3>
+<p class="hi" lang="hi">Decorator किसी function को बिना बदले उसमें नया काम जोड़ता है।</p>
+<p>A decorator wraps a function to add something before or after it. Put <code>@name</code> above the function.</p>
+<h4>Print before and after</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">from</span> functools <span class="k">import</span> wraps
+
+<span class="k">def</span> log(func):
+    @wraps(func)
+    <span class="k">def</span> wrapper(*args, **kwargs):
+        print(<span class="s">&quot;Start&quot;</span>, func.__name__)
+        result = func(*args, **kwargs)
+        print(<span class="s">&quot;End&quot;</span>, func.__name__)
+        <span class="k">return</span> result
+    <span class="k">return</span> wrapper
+
+@log
+<span class="k">def</span> add(a, b):
+    <span class="k">return</span> a + b
+
+print(add(<span class="n">2</span>, <span class="n">3</span>))</code></pre><div class="out"><span>Output</span><pre tabindex="0">Start add
+End add
+5</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write a decorator that doubles a function's result.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> double(func):
+    <span class="k">def</span> wrapper(*args):
+        <span class="k">return</span> func(*args) * <span class="n">2</span>
+    <span class="k">return</span> wrapper
+
+@double
+<span class="k">def</span> add(a, b):
+    <span class="k">return</span> a + b
+
+print(add(<span class="n">2</span>, <span class="n">3</span>))</code></pre><div class="out"><span>Output</span><pre tabindex="0">10</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="34"> I finished this lesson</label></article>
+<article id="l35"><div class="num" aria-hidden="true">35</div><h3>Regular expressions</h3>
+<p class="hi" lang="hi">Text में pattern खोजने का तरीका, जैसे phone number।</p>
+<p>The <code>re</code> module finds patterns in text. <code>\d</code> is a digit, <code>\w</code> is a letter, digit or <code>_</code>, <code>+</code> means one or more, and <code>{4}</code> means exactly four.</p>
+<h4>Find and replace</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> re
+
+text = <span class="s">&quot;Call 98765 or 12345. Order 77.&quot;</span>
+print(re.findall(<span class="s">r&quot;\d+&quot;</span>, text))
+print(re.findall(<span class="s">r&quot;\b\d{5}\b&quot;</span>, text))
+print(re.sub(<span class="s">r&quot;\d&quot;</span>, <span class="s">&quot;*&quot;</span>, <span class="s">&quot;PIN 4821&quot;</span>))</code></pre><div class="out"><span>Output</span><pre tabindex="0">[&#x27;98765&#x27;, &#x27;12345&#x27;, &#x27;77&#x27;]
+[&#x27;98765&#x27;, &#x27;12345&#x27;]
+PIN ****</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find every word that starts with a capital letter in <code>"Ravi met Asha today"</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> re
+print(re.findall(<span class="s">r&quot;\b[A-Z]\w*&quot;</span>, <span class="s">&quot;Ravi met Asha today&quot;</span>))</code></pre><div class="out"><span>Output</span><pre tabindex="0">[&#x27;Ravi&#x27;, &#x27;Asha&#x27;]</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="35"> I finished this lesson</label></article>
+<article id="l36"><div class="num" aria-hidden="true">36</div><h3>Type hints</h3>
+<p class="hi" lang="hi">Type hints बताते हैं कि function में किस तरह की value आएगी।</p>
+<p>Type hints show which types a function expects. Python does not check them while running, but your editor can use them to warn you.</p>
+<h4>Add hints</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> average(nums: list[float]) -&gt; float:
+    <span class="k">return</span> sum(nums) / len(nums)
+
+<span class="k">def</span> find_user(user_id: int) -&gt; str | <span class="k">None</span>:
+    users = {<span class="n">1</span>: <span class="s">&quot;Ravi&quot;</span>}
+    <span class="k">return</span> users.get(user_id)
+
+print(average([<span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>]))
+print(find_user(<span class="n">2</span>))</code></pre><div class="out"><span>Output</span><pre tabindex="0">5.0
+None</pre></div></div>
+<div class="try"><p><b>Try it:</b> Add type hints to a function that repeats a word.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> repeat(word: str, times: int) -&gt; str:
+    <span class="k">return</span> word * times
+
+print(repeat(<span class="s">&quot;ha&quot;</span>, <span class="n">3</span>))</code></pre><div class="out"><span>Output</span><pre tabindex="0">hahaha</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="36"> I finished this lesson</label></article>
+<article id="l37"><div class="num" aria-hidden="true">37</div><h3>Test your code</h3>
+<p class="hi" lang="hi">Test से पता चलता है कि code सही काम कर रहा है।</p>
+<p>A test runs your function and checks the answer. <code>assert</code> raises an error if something is not true. For bigger projects, many people use the <code>pytest</code> package.</p>
+<h4>Simple tests</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> is_even(n):
+    <span class="k">return</span> n % <span class="n">2</span> == <span class="n">0</span>
+
+<span class="k">assert</span> is_even(<span class="n">4</span>)
+<span class="k">assert</span> <span class="k">not</span> is_even(<span class="n">7</span>)
+<span class="k">assert</span> is_even(<span class="n">0</span>)
+print(<span class="s">&quot;All tests passed&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">All tests passed</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write a test for a function that adds two numbers.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> add(a, b):
+    <span class="k">return</span> a + b
+
+<span class="k">assert</span> add(<span class="n">2</span>, <span class="n">3</span>) == <span class="n">5</span>
+<span class="k">assert</span> add(-<span class="n">1</span>, <span class="n">1</span>) == <span class="n">0</span>
+print(<span class="s">&quot;OK&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">OK</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="37"> I finished this lesson</label></article>
+<article id="l38"><div class="num" aria-hidden="true">38</div><h3>Databases with SQLite</h3>
+<p class="hi" lang="hi">Database में data हमेशा के लिए और सही ढंग से रखा जाता है।</p>
+<p>SQLite is a small database that comes with Python. Always use <code>?</code> for values. Never join user text into the SQL yourself, because an attacker could change your query.</p>
+<h4>Save and read rows</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> sqlite3
+
+db = sqlite3.connect(<span class="s">&quot;:memory:&quot;</span>)   <span class="c"># use &quot;shop.db&quot; to keep the data</span>
+db.execute(<span class="s">&quot;CREATE TABLE items (name TEXT, price INTEGER)&quot;</span>)
+db.execute(<span class="s">&quot;INSERT INTO items VALUES (?, ?)&quot;</span>, (<span class="s">&quot;Pen&quot;</span>, <span class="n">10</span>))
+db.execute(<span class="s">&quot;INSERT INTO items VALUES (?, ?)&quot;</span>, (<span class="s">&quot;Book&quot;</span>, <span class="n">50</span>))
+db.commit()
+
+<span class="k">for</span> row <span class="k">in</span> db.execute(<span class="s">&quot;SELECT name, price FROM items WHERE price &gt; ?&quot;</span>, (<span class="n">20</span>,)):
+    print(row)
+db.close()</code></pre><div class="out"><span>Output</span><pre tabindex="0">(&#x27;Book&#x27;, 50)</pre></div></div>
+<div class="try"><p><b>Try it:</b> Count the rows in a table.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> sqlite3
+db = sqlite3.connect(<span class="s">&quot;:memory:&quot;</span>)
+db.execute(<span class="s">&quot;CREATE TABLE names (name TEXT)&quot;</span>)
+db.execute(<span class="s">&quot;INSERT INTO names VALUES (?)&quot;</span>, (<span class="s">&quot;Asha&quot;</span>,))
+print(db.execute(<span class="s">&quot;SELECT COUNT(*) FROM names&quot;</span>).fetchone()[<span class="n">0</span>])
+db.close()</code></pre><div class="out"><span>Output</span><pre tabindex="0">1</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="38"> I finished this lesson</label></article>
+<article id="l39"><div class="num" aria-hidden="true">39</div><h3>Get data from the web</h3>
+<p class="hi" lang="hi">API से हम internet से data ले सकते हैं।</p>
+<p>An API is a way for programs to talk to each other. The <code>requests</code> package gets data from a web address. Install it first with <code>pip install requests</code>.</p>
+<p>The address below is only a sample. Put a real API address in its place.</p>
+<h4>Call an API</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> requests
+
+url = <span class="s">&quot;https://api.example.com/users/1&quot;</span>
+
+<span class="k">try</span>:
+    response = requests.get(url, timeout=<span class="n">10</span>)
+    response.raise_for_status()    <span class="c"># error if the request failed</span>
+    data = response.json()
+    print(data)
+<span class="k">except</span> requests.RequestException <span class="k">as</span> error:
+    print(<span class="s">&quot;Could not get data:&quot;</span>, error)</code></pre></div>
+<div class="try"><p><b>Try it:</b> Why do we write <code>timeout=10</code>?</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c"># Without a timeout, the program could wait forever</span>
+<span class="c"># if the website does not answer.</span>
+print(<span class="s">&quot;It stops waiting after about 10 seconds&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">It stops waiting after about 10 seconds</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="39"> I finished this lesson</label></article>
+<article id="l40"><div class="num" aria-hidden="true">40</div><h3>Do many things at once</h3>
+<p class="hi" lang="hi">async से program इंतज़ार के समय दूसरे काम कर सकता है।</p>
+<p><code>async</code> code can do other work while one task waits, for example for a website. Use <code>threading</code> for simple waiting tasks and <code>multiprocessing</code> for heavy calculations.</p>
+<h4>Two tasks together</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> asyncio
+
+<span class="k">async</span> <span class="k">def</span> cook(dish, seconds):
+    <span class="k">await</span> asyncio.sleep(seconds)
+    print(dish, <span class="s">&quot;is ready&quot;</span>)
+
+<span class="k">async</span> <span class="k">def</span> main():
+    <span class="k">await</span> asyncio.gather(
+        cook(<span class="s">&quot;Rice&quot;</span>, <span class="n">0.2</span>),
+        cook(<span class="s">&quot;Tea&quot;</span>, <span class="n">0.1</span>),
+    )
+
+asyncio.run(main())</code></pre><div class="out"><span>Output</span><pre tabindex="0">Tea is ready
+Rice is ready</pre></div></div>
+<div class="try"><p><b>Try it:</b> Which dish finished first above, and why?</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c"># Both started together, and tea needed less time.</span>
+print(<span class="s">&quot;Tea&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">Tea</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="40"> I finished this lesson</label></article>
+<h2 class="part" id="part8"><small>Part 8</small>Build projects</h2>
+<article id="l41"><div class="num" aria-hidden="true">41</div><h3>Project: number guessing game</h3>
+<p class="hi" lang="hi">Loop, if और input को जोड़कर एक game।</p>
+<p>This project uses input, a loop and conditions. In your own copy, use the <code>randint</code> line so that the number changes each time.</p>
+<h4>The full game</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">from</span> random <span class="k">import</span> randint
+
+secret = <span class="n">7</span>               <span class="c"># secret = randint(1, 10)</span>
+tries = <span class="n">0</span>
+
+<span class="k">while</span> <span class="k">True</span>:
+    guess = int(input(<span class="s">&quot;Guess 1 to 10: &quot;</span>))
+    tries += <span class="n">1</span>
+    <span class="k">if</span> guess &lt; secret:
+        print(<span class="s">&quot;Too low&quot;</span>)
+    <span class="k">elif</span> guess &gt; secret:
+        print(<span class="s">&quot;Too high&quot;</span>)
+    <span class="k">else</span>:
+        print(<span class="s">f&quot;Correct! You took {tries} tries.&quot;</span>)
+        <span class="k">break</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">Guess 1 to 10: 5
+Too low
+Guess 1 to 10: 9
+Too high
+Guess 1 to 10: 7
+Correct! You took 3 tries.</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print the right message for one guess when only 3 tries are allowed.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>tries = <span class="n">3</span>
+guessed = <span class="k">False</span>
+<span class="k">if</span> <span class="k">not</span> guessed <span class="k">and</span> tries &gt;= <span class="n">3</span>:
+    print(<span class="s">&quot;Game over&quot;</span>)</code></pre><div class="out"><span>Output</span><pre tabindex="0">Game over</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="41"> I finished this lesson</label></article>
+<article id="l42"><div class="num" aria-hidden="true">42</div><h3>Project: to-do list</h3>
+<p class="hi" lang="hi">List, function और file को जोड़कर एक काम का app।</p>
+<p>This project saves tasks in a JSON file, so they are still there when you run the program again.</p>
+<h4>Save tasks in a file</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> json
+<span class="k">from</span> pathlib <span class="k">import</span> Path
+
+FILE = Path(<span class="s">&quot;tasks.json&quot;</span>)
+
+<span class="k">def</span> load():
+    <span class="k">if</span> FILE.exists():
+        <span class="k">return</span> json.loads(FILE.read_text(encoding=<span class="s">&quot;utf-8&quot;</span>))
+    <span class="k">return</span> []
+
+<span class="k">def</span> save(tasks):
+    FILE.write_text(json.dumps(tasks), encoding=<span class="s">&quot;utf-8&quot;</span>)
+
+<span class="k">def</span> add(title):
+    tasks = load()
+    tasks.append({<span class="s">&quot;title&quot;</span>: title, <span class="s">&quot;done&quot;</span>: <span class="k">False</span>})
+    save(tasks)
+
+<span class="k">def</span> finish(number):
+    tasks = load()
+    tasks[number - <span class="n">1</span>][<span class="s">&quot;done&quot;</span>] = <span class="k">True</span>
+    save(tasks)
+
+<span class="k">def</span> show():
+    <span class="k">for</span> i, task <span class="k">in</span> enumerate(load(), start=<span class="n">1</span>):
+        mark = <span class="s">&quot;x&quot;</span> <span class="k">if</span> task[<span class="s">&quot;done&quot;</span>] <span class="k">else</span> <span class="s">&quot; &quot;</span>
+        print(<span class="s">f&quot;{i}. [{mark}] {task[&#x27;title&#x27;]}&quot;</span>)
+
+add(<span class="s">&quot;Learn loops&quot;</span>)
+add(<span class="s">&quot;Build a website&quot;</span>)
+finish(<span class="n">1</span>)
+show()</code></pre><div class="out"><span>Output</span><pre tabindex="0">1. [x] Learn loops
+2. [ ] Build a website</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write a function that counts unfinished tasks.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">def</span> pending(tasks):
+    <span class="k">return</span> len([t <span class="k">for</span> t <span class="k">in</span> tasks <span class="k">if</span> <span class="k">not</span> t[<span class="s">&quot;done&quot;</span>]])
+
+print(pending([{<span class="s">&quot;done&quot;</span>: <span class="k">True</span>}, {<span class="s">&quot;done&quot;</span>: <span class="k">False</span>}]))</code></pre><div class="out"><span>Output</span><pre tabindex="0">1</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="42"> I finished this lesson</label></article>
+<section class="next">
+<h2 class="part">What to learn next</h2>
+<p>You now know the core of Python. Pick one direction and build something small:</p>
+<ul>
+<li><b>Websites:</b> Flask or Django</li>
+<li><b>Data:</b> NumPy, pandas and Matplotlib</li>
+<li><b>AI and machine learning:</b> scikit-learn, then PyTorch</li>
+<li><b>Automation:</b> pathlib, requests and Playwright</li>
+</ul>
+<p>The official Python tutorial is at <a href="https://docs.python.org/3/tutorial/">docs.python.org</a>.</p>
+</section>
+</main>
+</div>
+</div>
+<script>
+(function(){
+  var KEY='python-course-done',done={};
+  try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  var boxes=document.querySelectorAll('.done input');
+  function show(){
+    var c=0;boxes.forEach(function(b){if(b.checked)c++});
+    document.getElementById('prog').value=c;
+    document.getElementById('count').textContent=c+' / '+boxes.length;
+  }
+  boxes.forEach(function(b){
+    b.checked=!!done[b.dataset.n];
+    b.addEventListener('change',function(){
+      done[b.dataset.n]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+      show();
+    });
+  });
+  show();
+  var small=window.matchMedia('(max-width:959px)').matches,menu=document.getElementById('menu');
+  if(small){
+    menu.open=false;
+    menu.addEventListener('click',function(e){if(e.target.tagName==='A')setTimeout(function(){menu.open=false;var t=document.querySelector(e.target.getAttribute('href'));if(t)t.scrollIntoView()},0)});
+  }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var code=btn.parentNode.querySelector('code');
+      function say(t){btn.textContent=t;setTimeout(function(){btn.textContent='Copy'},1500)}
+      function pick(){var r=document.createRange();r.selectNodeContents(code);var s=getSelection();s.removeAllRanges();s.addRange(r);say('Selected')}
+      if(navigator.clipboard)navigator.clipboard.writeText(code.textContent).then(function(){say('Copied')},pick);else pick();
+    });
+  });
+})();
+</script>
+</body>
+</html>
