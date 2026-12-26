@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML Full Course for Beginners</title>
+<meta name="description" content="Learn HTML from zero in simple English with Hindi notes. 42 lessons with examples, live results and practice.">
+<style>
+:root{--bg:#f3f7f5;--card:#fff;--ink:#16302b;--soft:#4b635d;--line:#cfddd8;--acc:#0b6b57;--mark:#f2b632;--code:#12241f;--tint:#e3efea}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a17;--card:#152520;--ink:#e3eeea;--soft:#a3b8b1;--line:#2b4039;--acc:#6fd3b8;--mark:#f2b632;--code:#091210;--tint:#1c312a}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:15px}
+.bar a{font-weight:700;text-decoration:none;padding:8px 0;white-space:nowrap}
+.bar progress{flex:1;min-width:40px;height:8px;accent-color:var(--acc)}
+.bar span{white-space:nowrap}
+.wrap{max-width:1120px;margin:auto;padding:0 16px 64px}
+header{padding:40px 0 24px;max-width:680px}
+h1{font-size:clamp(2.1rem,8vw,3.4rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+header p{margin:0 0 10px;color:var(--soft)}
+nav{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 16px}
+nav summary{font-weight:700;padding:12px 0;cursor:pointer}
+nav h3{font-size:.95rem;margin:14px 0 2px}
+nav ol{margin:0 0 10px;padding-left:2em;color:var(--soft)}
+nav li a{display:block;padding:5px 0;text-decoration:none}
+nav li a:hover{text-decoration:underline}
+main{min-width:0;max-width:720px}
+.part{font-size:1.9rem;line-height:1.2;margin:56px 0 8px;padding-top:16px;border-top:4px solid var(--mark)}
+.part small{display:block;font-size:.95rem;font-weight:600;color:var(--soft)}
+article{position:relative;padding:28px 0 24px;border-bottom:1px solid var(--line)}
+article h3{font-size:1.45rem;line-height:1.25;margin:0 0 8px;padding-left:46px;min-height:34px;display:flex;align-items:center}
+.num{position:absolute;left:0;top:28px;width:34px;height:34px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:700;display:grid;place-items:center}
+.hi{background:var(--tint);border-radius:8px;padding:10px 14px;margin:12px 0}
+article p{margin:10px 0}
+h4{margin:20px 0 6px;font-size:1rem}
+p code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:.9em;white-space:pre-wrap;overflow-wrap:anywhere}
+pre,code{font-family:ui-monospace,Consolas,Menlo,"Roboto Mono",monospace}
+.ex{position:relative;border-radius:10px;overflow:hidden;background:var(--code);border:1px solid var(--line)}
+.ex pre{margin:0;overflow-x:auto;font-size:14px;line-height:1.6}
+.code{padding:44px 16px 16px;color:#e6f0ec}
+.k{color:#7fd6bd}.s{color:#f5cb6b}.c{color:#93aaa2}.n{color:#f4a58a}
+.copy{position:absolute;top:0;right:0;min-height:40px;min-width:64px;padding:0 14px;background:none;border:0;color:#cfe2db;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.copy:hover{color:#fff;text-decoration:underline}
+.out{background:var(--card);padding:10px 16px 14px}
+.out span{font-size:13px;font-weight:600;color:var(--soft)}
+.out iframe{display:block;width:100%;margin-top:6px;border:0;border-radius:6px;background:#fff;color-scheme:light}
+.out pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.try{margin:22px 0 10px;padding:4px 16px 12px;border:1px dashed var(--acc);border-radius:10px}
+.try summary{cursor:pointer;color:var(--acc);font-weight:600;padding:8px 0}
+.done{display:inline-flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--acc)}
+.next{padding-top:8px}
+.next li{margin:6px 0}
+@media (min-width:960px){.cols{display:grid;grid-template-columns:290px 1fr;gap:56px;align-items:start}nav{position:sticky;top:72px;max-height:calc(100vh - 90px);overflow:auto}.part:first-child{margin-top:0}}
+@media print{.bar,nav,.copy,.done{display:none}}
+</style>
+</head>
+<body id="top">
+<div class="bar"><a href="index.html">Home</a><progress id="prog" max="42" value="0" aria-label="Lessons finished"></progress><span id="count">0 / 42</span></div>
+<div class="wrap">
+<header>
+<h1>Learn HTML from zero</h1>
+<p>42 short lessons in simple English. Each one has an example, its result and a practice question.</p>
+<p lang="hi">हर lesson की शुरुआत में हिंदी में एक आसान line है। रोज़ एक या दो lesson कीजिए और code खुद लिखकर browser में देखिए।</p>
+</header>
+<div class="cols">
+<nav aria-label="Lessons"><details id="menu" open><summary>All lessons</summary>
+<h3>Start here</h3><ol start="1">
+<li><a href="#l1">What is HTML?</a></li>
+<li><a href="#l2">Make and open a page</a></li>
+<li><a href="#l3">Page structure</a></li>
+<li><a href="#l4">Tags, elements and attributes</a></li>
+<li><a href="#l5">Comments and spaces</a></li>
+</ol>
+<h3>Work with text</h3><ol start="6">
+<li><a href="#l6">Headings</a></li>
+<li><a href="#l7">Paragraphs and line breaks</a></li>
+<li><a href="#l8">Important and styled text</a></li>
+<li><a href="#l9">Quotes and code</a></li>
+<li><a href="#l10">Special characters</a></li>
+<li><a href="#l11">Lists</a></li>
+<li><a href="#l12">Nested and description lists</a></li>
+</ol>
+<h3>Links and media</h3><ol start="13">
+<li><a href="#l13">Links</a></li>
+<li><a href="#l14">File paths and page links</a></li>
+<li><a href="#l15">Images</a></li>
+<li><a href="#l16">Captions and responsive images</a></li>
+<li><a href="#l17">Audio and video</a></li>
+<li><a href="#l18">Show another page with iframe</a></li>
+</ol>
+<h3>Tables</h3><ol start="19">
+<li><a href="#l19">Tables</a></li>
+<li><a href="#l20">Join cells and add a caption</a></li>
+</ol>
+<h3>Forms</h3><ol start="21">
+<li><a href="#l21">Your first form</a></li>
+<li><a href="#l22">Input types</a></li>
+<li><a href="#l23">Checkbox, radio and select</a></li>
+<li><a href="#l24">Long text, hints and groups</a></li>
+<li><a href="#l25">Check the form</a></li>
+<li><a href="#l26">How a form sends data</a></li>
+</ol>
+<h3>Page layout</h3><ol start="27">
+<li><a href="#l27">div, span, id and class</a></li>
+<li><a href="#l28">header, nav, main and footer</a></li>
+<li><a href="#l29">article, section and aside</a></li>
+</ol>
+<h3>Next level</h3><ol start="30">
+<li><a href="#l30">The head of a page</a></li>
+<li><a href="#l31">Search and sharing</a></li>
+<li><a href="#l32">Add CSS</a></li>
+<li><a href="#l33">Add JavaScript</a></li>
+<li><a href="#l34">Open and close boxes</a></li>
+<li><a href="#l35">Progress, meter and time</a></li>
+<li><a href="#l36">Pages for everyone</a></li>
+<li><a href="#l37">Draw with SVG</a></li>
+<li><a href="#l38">Data attributes and template</a></li>
+<li><a href="#l39">Make pages fast</a></li>
+<li><a href="#l40">Find and fix mistakes</a></li>
+</ol>
+<h3>Build projects</h3><ol start="41">
+<li><a href="#l41">Project: my profile page</a></li>
+<li><a href="#l42">Project: event sign-up form</a></li>
+</ol>
+</details></nav>
+<main>
+<h2 class="part" id="part1"><small>Part 1</small>Start here</h2>
+<article id="l1"><div class="num" aria-hidden="true">1</div><h3>What is HTML?</h3>
+<p class="hi" lang="hi">HTML वह भाषा है जिससे web page का ढाँचा बनता है।</p>
+<p>HTML tells a web browser what is on a page: a heading, some text, a picture, a link. Every website you open uses HTML.</p>
+<p>HTML stands for HyperText Markup Language. It is a markup language, not a programming language. It describes content. CSS adds the style, and JavaScript adds actions.</p>
+<p>The boxes named Result show the code working in your own browser.</p>
+<h4>Your first HTML</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">h1</span>&gt;Hello, world!&lt;/<span class="k">h1</span>&gt;
+&lt;<span class="k">p</span>&gt;This is my first web page.&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:114px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;h1&gt;Hello, world!&lt;/h1&gt;
+&lt;p&gt;This is my first web page.&lt;/p&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Show your own name as a big heading.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">h1</span>&gt;Asha&lt;/<span class="k">h1</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:80px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;h1&gt;Asha&lt;/h1&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="1"> I finished this lesson</label></article>
+<article id="l2"><div class="num" aria-hidden="true">2</div><h3>Make and open a page</h3>
+<p class="hi" lang="hi">अपना code .html file में save करें और उसे browser में खोलें।</p>
+<p>1. Install a code editor, such as VS Code. A simple text editor also works.</p>
+<p>2. Make a new file named <code>index.html</code>. The name must end with <code>.html</code>.</p>
+<p>3. Type your code and save the file.</p>
+<p>4. Double-click the file. It opens in your browser.</p>
+<p>5. After every change, save the file and refresh the browser.</p>
+<p>On a phone, you can practise in an online HTML editor, or in a code editor app.</p>
+<h4>Put this in index.html</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">h1</span>&gt;My page&lt;/<span class="k">h1</span>&gt;
+&lt;<span class="k">p</span>&gt;I made this file myself.&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:114px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;h1&gt;My page&lt;/h1&gt;
+&lt;p&gt;I made this file myself.&lt;/p&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Add a second paragraph to the page above.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">h1</span>&gt;My page&lt;/<span class="k">h1</span>&gt;
+&lt;<span class="k">p</span>&gt;I made this file myself.&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;I can add more lines.&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:148px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;h1&gt;My page&lt;/h1&gt;
+&lt;p&gt;I made this file myself.&lt;/p&gt;
+&lt;p&gt;I can add more lines.&lt;/p&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="2"> I finished this lesson</label></article>
+<article id="l3"><div class="num" aria-hidden="true">3</div><h3>Page structure</h3>
+<p class="hi" lang="hi">हर page का एक तय ढाँचा होता है: head में जानकारी, body में दिखने वाली चीज़ें।</p>
+<p>A full page has these parts:</p>
+<p><code>&lt;!DOCTYPE html&gt;</code> says that this is a modern HTML page. It is always the first line.</p>
+<p><code>&lt;html lang="en"&gt;</code> holds the whole page. <code>lang</code> is the language: <code>en</code> for English, <code>hi</code> for Hindi.</p>
+<p><code>&lt;head&gt;</code> holds information about the page. The title in it shows on the browser tab.</p>
+<p><code>&lt;body&gt;</code> holds everything that people see on the page.</p>
+<p><code>&lt;meta charset="utf-8"&gt;</code> lets the page show Hindi and all other languages correctly.</p>
+<h4>A complete page</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;!<span class="k">DOCTYPE</span> html&gt;
+&lt;<span class="k">html</span> lang=<span class="s">&quot;en&quot;</span>&gt;
+&lt;<span class="k">head</span>&gt;
+  &lt;<span class="k">meta</span> charset=<span class="s">&quot;utf-8&quot;</span>&gt;
+  &lt;<span class="k">meta</span> name=<span class="s">&quot;viewport&quot;</span> content=<span class="s">&quot;width=device-width, initial-scale=1&quot;</span>&gt;
+  &lt;<span class="k">title</span>&gt;My first page&lt;/<span class="k">title</span>&gt;
+&lt;/<span class="k">head</span>&gt;
+&lt;<span class="k">body</span>&gt;
+  &lt;<span class="k">h1</span>&gt;Namaste&lt;/<span class="k">h1</span>&gt;
+  &lt;<span class="k">p</span>&gt;नमस्ते! This text is in the body.&lt;/<span class="k">p</span>&gt;
+&lt;/<span class="k">body</span>&gt;
+&lt;/<span class="k">html</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:114px" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;base target=&quot;_blank&quot;&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;My first page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Namaste&lt;/h1&gt;
+  &lt;p&gt;नमस्ते! This text is in the body.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Write a complete page in Hindi. Which <code>lang</code> value will you use?</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;!<span class="k">DOCTYPE</span> html&gt;
+&lt;<span class="k">html</span> lang=<span class="s">&quot;hi&quot;</span>&gt;
+&lt;<span class="k">head</span>&gt;
+  &lt;<span class="k">meta</span> charset=<span class="s">&quot;utf-8&quot;</span>&gt;
+  &lt;<span class="k">title</span>&gt;मेरा पेज&lt;/<span class="k">title</span>&gt;
+&lt;/<span class="k">head</span>&gt;
+&lt;<span class="k">body</span>&gt;
+  &lt;<span class="k">h1</span>&gt;मेरा पहला पेज&lt;/<span class="k">h1</span>&gt;
+&lt;/<span class="k">body</span>&gt;
+&lt;/<span class="k">html</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:80px" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;hi&quot;&gt;
+&lt;head&gt;&lt;base target=&quot;_blank&quot;&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;मेरा पेज&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;मेरा पहला पेज&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="3"> I finished this lesson</label></article>
+<article id="l4"><div class="num" aria-hidden="true">4</div><h3>Tags, elements and attributes</h3>
+<p class="hi" lang="hi">Tag से चीज़ शुरू और बंद होती है। Attribute उस tag को और जानकारी देता है।</p>
+<p><code>&lt;p&gt;</code> is an opening tag and <code>&lt;/p&gt;</code> is a closing tag. The two tags and the content between them make one element.</p>
+<p>An attribute gives extra information. It goes inside the opening tag, like <code>name="value"</code>.</p>
+<p>Some elements have no content and no closing tag, such as <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;img&gt;</code> and <code>&lt;input&gt;</code>. They are called void elements.</p>
+<p>You can put one element inside another. Close the inner one first.</p>
+<h4>An attribute at work</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span> title=<span class="s">&quot;I am a small tip&quot;</span>&gt;On a computer, keep the mouse on this line.&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:50px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p title=&quot;I am a small tip&quot;&gt;On a computer, keep the mouse on this line.&lt;/p&gt;"></iframe></div></div>
+<h4>One element inside another</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span>&gt;Tea is &lt;<span class="k">strong</span>&gt;very &lt;<span class="k">em</span>&gt;hot&lt;/<span class="k">em</span>&gt;&lt;/<span class="k">strong</span>&gt; today.&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:50px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p&gt;Tea is &lt;strong&gt;very &lt;em&gt;hot&lt;/em&gt;&lt;/strong&gt; today.&lt;/p&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> This code closes the tags in the wrong order. Fix it: <code>&lt;p&gt;&lt;b&gt;Hi&lt;/p&gt;&lt;/b&gt;</code></p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span>&gt;&lt;<span class="k">b</span>&gt;Hi&lt;/<span class="k">b</span>&gt;&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:50px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p&gt;&lt;b&gt;Hi&lt;/b&gt;&lt;/p&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="4"> I finished this lesson</label></article>
+<article id="l5"><div class="num" aria-hidden="true">5</div><h3>Comments and spaces</h3>
+<p class="hi" lang="hi">Comment page पर नहीं दिखता। कई spaces को browser एक ही space मानता है।</p>
+<p>A comment starts with <code>&lt;!--</code> and ends with <code>--&gt;</code>. The browser does not show it on the page. Anyone can still read it in the page source, so never write a password in it.</p>
+<p>The browser joins many spaces and new lines into one space. So you can use spaces at the start of lines to keep your code neat.</p>
+<h4>Comments and extra spaces</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c">&lt;!-- This note is for me --&gt;</span>
+&lt;<span class="k">p</span>&gt;One      two
+   three&lt;/<span class="k">p</span>&gt;
+<span class="c">&lt;!-- &lt;p&gt;This line is switched off&lt;/p&gt; --&gt;</span></code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:50px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;!-- This note is for me --&gt;
+&lt;p&gt;One      two
+   three&lt;/p&gt;
+&lt;!-- &lt;p&gt;This line is switched off&lt;/p&gt; --&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Write a paragraph, then hide it with a comment and show a new one.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c">&lt;!-- &lt;p&gt;Old price: 50&lt;/p&gt; --&gt;</span>
+&lt;<span class="k">p</span>&gt;New price: 40&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:50px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;!-- &lt;p&gt;Old price: 50&lt;/p&gt; --&gt;
+&lt;p&gt;New price: 40&lt;/p&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="5"> I finished this lesson</label></article>
+<h2 class="part" id="part2"><small>Part 2</small>Work with text</h2>
+<article id="l6"><div class="num" aria-hidden="true">6</div><h3>Headings</h3>
+<p class="hi" lang="hi">h1 सबसे बड़ी heading है और h6 सबसे छोटी।</p>
+<p>There are six heading levels, from <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>. Use one <code>&lt;h1&gt;</code> for the main title of the page.</p>
+<p>Go down in order: <code>&lt;h2&gt;</code> for each big topic, then <code>&lt;h3&gt;</code> for the smaller topics inside it. Do not choose a heading only for its size. You can change the size with CSS.</p>
+<h4>Heading levels</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">h1</span>&gt;Indian food&lt;/<span class="k">h1</span>&gt;
+&lt;<span class="k">h2</span>&gt;North India&lt;/<span class="k">h2</span>&gt;
+&lt;<span class="k">h3</span>&gt;Chole bhature&lt;/<span class="k">h3</span>&gt;
+&lt;<span class="k">h2</span>&gt;South India&lt;/<span class="k">h2</span>&gt;
+&lt;<span class="k">h3</span>&gt;Dosa&lt;/<span class="k">h3</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:257px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;h1&gt;Indian food&lt;/h1&gt;
+&lt;h2&gt;North India&lt;/h2&gt;
+&lt;h3&gt;Chole bhature&lt;/h3&gt;
+&lt;h2&gt;South India&lt;/h2&gt;
+&lt;h3&gt;Dosa&lt;/h3&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Write headings for a page about sports, with two games under it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">h1</span>&gt;Sports&lt;/<span class="k">h1</span>&gt;
+&lt;<span class="k">h2</span>&gt;Cricket&lt;/<span class="k">h2</span>&gt;
+&lt;<span class="k">h2</span>&gt;Kabaddi&lt;/<span class="k">h2</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:174px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;h1&gt;Sports&lt;/h1&gt;
+&lt;h2&gt;Cricket&lt;/h2&gt;
+&lt;h2&gt;Kabaddi&lt;/h2&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="6"> I finished this lesson</label></article>
+<article id="l7"><div class="num" aria-hidden="true">7</div><h3>Paragraphs and line breaks</h3>
+<p class="hi" lang="hi">p से paragraph बनता है, br से नई line, और hr से एक लकीर।</p>
+<p><code>&lt;p&gt;</code> makes a paragraph, with some space above and below it.</p>
+<p><code>&lt;br&gt;</code> starts a new line inside the same paragraph. Use it for an address or a poem, not to make empty space.</p>
+<p><code>&lt;hr&gt;</code> draws a line between two topics.</p>
+<p><code>&lt;pre&gt;</code> keeps all spaces and new lines exactly as you typed them.</p>
+<h4>Paragraph, break and line</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span>&gt;Ravi Kumar&lt;<span class="k">br</span>&gt;12 Lake Road&lt;<span class="k">br</span>&gt;Pune&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">hr</span>&gt;
+&lt;<span class="k">p</span>&gt;Office is open from 10 to 5.&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:138px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p&gt;Ravi Kumar&lt;br&gt;12 Lake Road&lt;br&gt;Pune&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;Office is open from 10 to 5.&lt;/p&gt;"></iframe></div></div>
+<h4>Keep the spaces with pre</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">pre</span>&gt;Item     Price
+Tea         10
+Samosa      15&lt;/<span class="k">pre</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:71px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;pre&gt;Item     Price
+Tea         10
+Samosa      15&lt;/pre&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Write your school or office address on three lines.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span>&gt;City Library&lt;<span class="k">br</span>&gt;Station Road&lt;<span class="k">br</span>&gt;Jaipur&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:86px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p&gt;City Library&lt;br&gt;Station Road&lt;br&gt;Jaipur&lt;/p&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="7"> I finished this lesson</label></article>
+<article id="l8"><div class="num" aria-hidden="true">8</div><h3>Important and styled text</h3>
+<p class="hi" lang="hi">strong ज़रूरी बात के लिए है, em ज़ोर देने के लिए।</p>
+<p><code>&lt;strong&gt;</code> means important, and it looks bold. <code>&lt;em&gt;</code> puts stress on a word, and it looks slanted.</p>
+<p><code>&lt;b&gt;</code> and <code>&lt;i&gt;</code> look the same, but they do not add the meaning of importance or stress.</p>
+<p>More tags: <code>&lt;mark&gt;</code> highlights, <code>&lt;small&gt;</code> is for small print, <code>&lt;del&gt;</code> is removed text, <code>&lt;ins&gt;</code> is added text, <code>&lt;sub&gt;</code> goes low and <code>&lt;sup&gt;</code> goes high.</p>
+<h4>Strong and em</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span>&gt;&lt;<span class="k">strong</span>&gt;Warning:&lt;/<span class="k">strong</span>&gt; the plate is hot.&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;I &lt;<span class="k">em</span>&gt;really&lt;/<span class="k">em</span>&gt; like mangoes.&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:84px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p&gt;&lt;strong&gt;Warning:&lt;/strong&gt; the plate is hot.&lt;/p&gt;
+&lt;p&gt;I &lt;em&gt;really&lt;/em&gt; like mangoes.&lt;/p&gt;"></iframe></div></div>
+<h4>More text tags</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span>&gt;&lt;<span class="k">mark</span>&gt;Sale today&lt;/<span class="k">mark</span>&gt;: &lt;<span class="k">del</span>&gt;Rs 500&lt;/<span class="k">del</span>&gt; &lt;<span class="k">ins</span>&gt;Rs 350&lt;/<span class="k">ins</span>&gt;&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;Water is H&lt;<span class="k">sub</span>&gt;2&lt;/<span class="k">sub</span>&gt;O. 5&lt;<span class="k">sup</span>&gt;2&lt;/<span class="k">sup</span>&gt; is 25.&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;&lt;<span class="k">small</span>&gt;Offer ends on Sunday.&lt;/<span class="k">small</span>&gt;&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:127px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p&gt;&lt;mark&gt;Sale today&lt;/mark&gt;: &lt;del&gt;Rs 500&lt;/del&gt; &lt;ins&gt;Rs 350&lt;/ins&gt;&lt;/p&gt;
+&lt;p&gt;Water is H&lt;sub&gt;2&lt;/sub&gt;O. 5&lt;sup&gt;2&lt;/sup&gt; is 25.&lt;/p&gt;
+&lt;p&gt;&lt;small&gt;Offer ends on Sunday.&lt;/small&gt;&lt;/p&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Write x² + y² with the correct tag.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span>&gt;x&lt;<span class="k">sup</span>&gt;2&lt;/<span class="k">sup</span>&gt; + y&lt;<span class="k">sup</span>&gt;2&lt;/<span class="k">sup</span>&gt;&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:55px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p&gt;x&lt;sup&gt;2&lt;/sup&gt; + y&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="8"> I finished this lesson</label></article>
+<article id="l9"><div class="num" aria-hidden="true">9</div><h3>Quotes and code</h3>
+<p class="hi" lang="hi">किसी की बात दिखाने के लिए blockquote, और code दिखाने के लिए code tag।</p>
+<p><code>&lt;blockquote&gt;</code> is for a long quote. <code>&lt;q&gt;</code> is for a short quote inside a sentence, and the browser adds the quote marks.</p>
+<p><code>&lt;cite&gt;</code> is for the name of a book, film or song. <code>&lt;abbr&gt;</code> explains a short form.</p>
+<p><code>&lt;code&gt;</code> shows computer code. <code>&lt;kbd&gt;</code> shows a key on the keyboard.</p>
+<h4>Quotes</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">blockquote</span>&gt;
+  &lt;<span class="k">p</span>&gt;Practice a little every day.&lt;/<span class="k">p</span>&gt;
+&lt;/<span class="k">blockquote</span>&gt;
+&lt;<span class="k">p</span>&gt;My teacher said, &lt;<span class="k">q</span>&gt;Read the error first.&lt;/<span class="k">q</span>&gt;&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;I am reading &lt;<span class="k">cite</span>&gt;Godan&lt;/<span class="k">cite</span>&gt;.&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:118px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;blockquote&gt;
+  &lt;p&gt;Practice a little every day.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;My teacher said, &lt;q&gt;Read the error first.&lt;/q&gt;&lt;/p&gt;
+&lt;p&gt;I am reading &lt;cite&gt;Godan&lt;/cite&gt;.&lt;/p&gt;"></iframe></div></div>
+<h4>Code and keys</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span>&gt;Use &lt;<span class="k">code</span>&gt;print()&lt;/<span class="k">code</span>&gt; in Python.&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;Press &lt;<span class="k">kbd</span>&gt;Ctrl&lt;/<span class="k">kbd</span>&gt; + &lt;<span class="k">kbd</span>&gt;S&lt;/<span class="k">kbd</span>&gt; to save.&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;&lt;<span class="k">abbr</span> title=<span class="s">&quot;HyperText Markup Language&quot;</span>&gt;HTML&lt;/<span class="k">abbr</span>&gt; is easy.&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:118px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p&gt;Use &lt;code&gt;print()&lt;/code&gt; in Python.&lt;/p&gt;
+&lt;p&gt;Press &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;S&lt;/kbd&gt; to save.&lt;/p&gt;
+&lt;p&gt;&lt;abbr title=&quot;HyperText Markup Language&quot;&gt;HTML&lt;/abbr&gt; is easy.&lt;/p&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Tell the reader to press Ctrl + C to copy.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span>&gt;Press &lt;<span class="k">kbd</span>&gt;Ctrl&lt;/<span class="k">kbd</span>&gt; + &lt;<span class="k">kbd</span>&gt;C&lt;/<span class="k">kbd</span>&gt; to copy.&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:50px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p&gt;Press &lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;C&lt;/kbd&gt; to copy.&lt;/p&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="9"> I finished this lesson</label></article>
+<article id="l10"><div class="num" aria-hidden="true">10</div><h3>Special characters</h3>
+<p class="hi" lang="hi">&lt; और &amp; जैसे निशान दिखाने के लिए खास code लिखते हैं।</p>
+<p>The browser thinks that <code>&lt;</code> starts a tag. To show the sign itself, write a character code called an entity.</p>
+<p><code>&amp;lt;</code> is &lt;, <code>&amp;gt;</code> is &gt;, <code>&amp;amp;</code> is &amp;, and <code>&amp;quot;</code> is a double quote.</p>
+<p><code>&amp;nbsp;</code> is a space that does not break into a new line. <code>&amp;copy;</code> is the copyright sign.</p>
+<p>You can type ₹, emoji and Hindi letters directly when the page has <code>&lt;meta charset="utf-8"&gt;</code>.</p>
+<h4>Show signs on the page</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span>&gt;5 <span class="n">&amp;lt;</span> 10 and 10 <span class="n">&amp;gt;</span> 5&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;Salt <span class="n">&amp;amp;</span> pepper&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;The tag <span class="n">&amp;lt;</span>p<span class="n">&amp;gt;</span> makes a paragraph.&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;Price: ₹99 <span class="n">&amp;copy;</span> 2026 My Shop 😊&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:154px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p&gt;5 &amp;lt; 10 and 10 &amp;gt; 5&lt;/p&gt;
+&lt;p&gt;Salt &amp;amp; pepper&lt;/p&gt;
+&lt;p&gt;The tag &amp;lt;p&amp;gt; makes a paragraph.&lt;/p&gt;
+&lt;p&gt;Price: ₹99 &amp;copy; 2026 My Shop 😊&lt;/p&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Show the text <code>&lt;br&gt;</code> on a page, without making a real line break.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span>&gt;<span class="n">&amp;lt;</span>br<span class="n">&amp;gt;</span>&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:50px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p&gt;&amp;lt;br&amp;gt;&lt;/p&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="10"> I finished this lesson</label></article>
+<article id="l11"><div class="num" aria-hidden="true">11</div><h3>Lists</h3>
+<p class="hi" lang="hi">ul में बिंदु वाली list बनती है और ol में नंबर वाली।</p>
+<p><code>&lt;ul&gt;</code> is a list with dots. Use it when the order is not important.</p>
+<p><code>&lt;ol&gt;</code> is a list with numbers. Use it for steps.</p>
+<p>Each item goes in <code>&lt;li&gt;</code>. Put only <code>&lt;li&gt;</code> directly inside <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code>.</p>
+<h4>Dots and numbers</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">ul</span>&gt;
+  &lt;<span class="k">li</span>&gt;Milk&lt;/<span class="k">li</span>&gt;
+  &lt;<span class="k">li</span>&gt;Bread&lt;/<span class="k">li</span>&gt;
+&lt;/<span class="k">ul</span>&gt;
+&lt;<span class="k">ol</span>&gt;
+  &lt;<span class="k">li</span>&gt;Boil water&lt;/<span class="k">li</span>&gt;
+  &lt;<span class="k">li</span>&gt;Add tea&lt;/<span class="k">li</span>&gt;
+  &lt;<span class="k">li</span>&gt;Add milk&lt;/<span class="k">li</span>&gt;
+&lt;/<span class="k">ol</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:138px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;ul&gt;
+  &lt;li&gt;Milk&lt;/li&gt;
+  &lt;li&gt;Bread&lt;/li&gt;
+&lt;/ul&gt;
+&lt;ol&gt;
+  &lt;li&gt;Boil water&lt;/li&gt;
+  &lt;li&gt;Add tea&lt;/li&gt;
+  &lt;li&gt;Add milk&lt;/li&gt;
+&lt;/ol&gt;"></iframe></div></div>
+<h4>Change the numbers</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">ol</span> start=<span class="s">&quot;5&quot;</span>&gt;
+  &lt;<span class="k">li</span>&gt;Fifth&lt;/<span class="k">li</span>&gt;
+  &lt;<span class="k">li</span>&gt;Sixth&lt;/<span class="k">li</span>&gt;
+&lt;/<span class="k">ol</span>&gt;
+&lt;<span class="k">ol</span> type=<span class="s">&quot;A&quot;</span>&gt;
+  &lt;<span class="k">li</span>&gt;Delhi&lt;/<span class="k">li</span>&gt;
+  &lt;<span class="k">li</span>&gt;Mumbai&lt;/<span class="k">li</span>&gt;
+&lt;/<span class="k">ol</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:120px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;ol start=&quot;5&quot;&gt;
+  &lt;li&gt;Fifth&lt;/li&gt;
+  &lt;li&gt;Sixth&lt;/li&gt;
+&lt;/ol&gt;
+&lt;ol type=&quot;A&quot;&gt;
+  &lt;li&gt;Delhi&lt;/li&gt;
+  &lt;li&gt;Mumbai&lt;/li&gt;
+&lt;/ol&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Write the three steps to charge a phone.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">ol</span>&gt;
+  &lt;<span class="k">li</span>&gt;Take the charger&lt;/<span class="k">li</span>&gt;
+  &lt;<span class="k">li</span>&gt;Plug it in&lt;/<span class="k">li</span>&gt;
+  &lt;<span class="k">li</span>&gt;Connect the phone&lt;/<span class="k">li</span>&gt;
+&lt;/<span class="k">ol</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:86px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;ol&gt;
+  &lt;li&gt;Take the charger&lt;/li&gt;
+  &lt;li&gt;Plug it in&lt;/li&gt;
+  &lt;li&gt;Connect the phone&lt;/li&gt;
+&lt;/ol&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="11"> I finished this lesson</label></article>
+<article id="l12"><div class="num" aria-hidden="true">12</div><h3>Nested and description lists</h3>
+<p class="hi" lang="hi">एक list के अंदर दूसरी list, और शब्द के साथ उसका मतलब।</p>
+<p>To put a list inside a list, write the new list inside an <code>&lt;li&gt;</code>, before you close that <code>&lt;/li&gt;</code>.</p>
+<p><code>&lt;dl&gt;</code> is a description list. <code>&lt;dt&gt;</code> is the word and <code>&lt;dd&gt;</code> is its meaning. It is good for a glossary or for contact details.</p>
+<h4>A list inside a list</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">ul</span>&gt;
+  &lt;<span class="k">li</span>&gt;Fruit
+    &lt;<span class="k">ul</span>&gt;
+      &lt;<span class="k">li</span>&gt;Mango&lt;/<span class="k">li</span>&gt;
+      &lt;<span class="k">li</span>&gt;Banana&lt;/<span class="k">li</span>&gt;
+    &lt;/<span class="k">ul</span>&gt;
+  &lt;/<span class="k">li</span>&gt;
+  &lt;<span class="k">li</span>&gt;Vegetables&lt;/<span class="k">li</span>&gt;
+&lt;/<span class="k">ul</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:104px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;ul&gt;
+  &lt;li&gt;Fruit
+    &lt;ul&gt;
+      &lt;li&gt;Mango&lt;/li&gt;
+      &lt;li&gt;Banana&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Vegetables&lt;/li&gt;
+&lt;/ul&gt;"></iframe></div></div>
+<h4>Words and meanings</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">dl</span>&gt;
+  &lt;<span class="k">dt</span>&gt;HTML&lt;/<span class="k">dt</span>&gt;
+  &lt;<span class="k">dd</span>&gt;The structure of a page&lt;/<span class="k">dd</span>&gt;
+  &lt;<span class="k">dt</span>&gt;CSS&lt;/<span class="k">dt</span>&gt;
+  &lt;<span class="k">dd</span>&gt;The style of a page&lt;/<span class="k">dd</span>&gt;
+&lt;/<span class="k">dl</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:104px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;The structure of a page&lt;/dd&gt;
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;The style of a page&lt;/dd&gt;
+&lt;/dl&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Make a description list for a shop: its opening time and its phone number.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">dl</span>&gt;
+  &lt;<span class="k">dt</span>&gt;Open&lt;/<span class="k">dt</span>&gt;
+  &lt;<span class="k">dd</span>&gt;10 am to 8 pm&lt;/<span class="k">dd</span>&gt;
+  &lt;<span class="k">dt</span>&gt;Phone&lt;/<span class="k">dt</span>&gt;
+  &lt;<span class="k">dd</span>&gt;00000 00000&lt;/<span class="k">dd</span>&gt;
+&lt;/<span class="k">dl</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:104px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;dl&gt;
+  &lt;dt&gt;Open&lt;/dt&gt;
+  &lt;dd&gt;10 am to 8 pm&lt;/dd&gt;
+  &lt;dt&gt;Phone&lt;/dt&gt;
+  &lt;dd&gt;00000 00000&lt;/dd&gt;
+&lt;/dl&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="12"> I finished this lesson</label></article>
+<h2 class="part" id="part3"><small>Part 3</small>Links and media</h2>
+<article id="l13"><div class="num" aria-hidden="true">13</div><h3>Links</h3>
+<p class="hi" lang="hi">a tag से link बनता है। href में पता लिखते हैं।</p>
+<p><code>&lt;a&gt;</code> makes a link. <code>href</code> is the address where it goes.</p>
+<p>Write clear link text. "See our price list" is better than "Click here".</p>
+<p><code>target="_blank"</code> opens the link in a new tab. Add <code>rel="noopener"</code> with it, so the new page cannot control your page.</p>
+<p><code>mailto:</code> starts an email and <code>tel:</code> starts a phone call. Links do not open inside the Result boxes here. Try them in your own file.</p>
+<h4>Three kinds of links</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span>&gt;&lt;<span class="k">a</span> href=<span class="s">&quot;https://www.wikipedia.org&quot;</span>&gt;Visit Wikipedia&lt;/<span class="k">a</span>&gt;&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;&lt;<span class="k">a</span> href=<span class="s">&quot;https://www.wikipedia.org&quot;</span> target=<span class="s">&quot;_blank&quot;</span> rel=<span class="s">&quot;noopener&quot;</span>&gt;Wikipedia in a new tab&lt;/<span class="k">a</span>&gt;&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;&lt;<span class="k">a</span> href=<span class="s">&quot;mailto:hello@example.com&quot;</span>&gt;Email us&lt;/<span class="k">a</span>&gt;&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:118px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p&gt;&lt;a href=&quot;https://www.wikipedia.org&quot;&gt;Visit Wikipedia&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.wikipedia.org&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Wikipedia in a new tab&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;mailto:hello@example.com&quot;&gt;Email us&lt;/a&gt;&lt;/p&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Make a link that calls the number 00000 00000.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">a</span> href=<span class="s">&quot;tel:0000000000&quot;</span>&gt;Call our shop&lt;/<span class="k">a</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:34px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;a href=&quot;tel:0000000000&quot;&gt;Call our shop&lt;/a&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="13"> I finished this lesson</label></article>
+<article id="l14"><div class="num" aria-hidden="true">14</div><h3>File paths and page links</h3>
+<p class="hi" lang="hi">अपनी site की दूसरी files तक पहुँचने का रास्ता path कहलाता है।</p>
+<p>For a file in your own website, write its path. <code>about.html</code> is in the same folder. <code>images/tea.jpg</code> is inside the folder <code>images</code>. <code>../index.html</code> is one folder up.</p>
+<p>Use small letters and no spaces in file names. On many servers, <code>About.html</code> and <code>about.html</code> are two different files.</p>
+<p>To jump to a place on the same page, give that place an <code>id</code>. Then link to <code>#</code> plus the id. A link to <code>#top</code> goes to the top of the page.</p>
+<h4>A small website folder</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>my-site/
+  index.html
+  about.html
+  images/
+    tea.jpg
+  blog/
+    first.html</code></pre></div>
+<h4>Links between these files</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c">&lt;!-- In index.html --&gt;</span>
+&lt;<span class="k">a</span> href=<span class="s">&quot;about.html&quot;</span>&gt;About&lt;/<span class="k">a</span>&gt;
+&lt;<span class="k">a</span> href=<span class="s">&quot;blog/first.html&quot;</span>&gt;First post&lt;/<span class="k">a</span>&gt;
+
+<span class="c">&lt;!-- In blog/first.html --&gt;</span>
+&lt;<span class="k">a</span> href=<span class="s">&quot;../index.html&quot;</span>&gt;Home&lt;/<span class="k">a</span>&gt;</code></pre><div class="out"><span>Result</span><pre tabindex="0">In index.html you see two links: About and First post.
+In blog/first.html you see one link: Home.</pre></div></div>
+<h4>Jump inside a page</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">a</span> href=<span class="s">&quot;#contact&quot;</span>&gt;Go to contact&lt;/<span class="k">a</span>&gt;
+&lt;<span class="k">h2</span>&gt;About us&lt;/<span class="k">h2</span>&gt;
+&lt;<span class="k">p</span>&gt;We sell fresh tea.&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">h2</span> id=<span class="s">&quot;contact&quot;</span>&gt;Contact&lt;/<span class="k">h2</span>&gt;
+&lt;<span class="k">p</span>&gt;Visit our shop in Pune.&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:212px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;a href=&quot;#contact&quot;&gt;Go to contact&lt;/a&gt;
+&lt;h2&gt;About us&lt;/h2&gt;
+&lt;p&gt;We sell fresh tea.&lt;/p&gt;
+&lt;h2 id=&quot;contact&quot;&gt;Contact&lt;/h2&gt;
+&lt;p&gt;Visit our shop in Pune.&lt;/p&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> You are in <code>blog/first.html</code>. Write a link to <code>about.html</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">a</span> href=<span class="s">&quot;../about.html&quot;</span>&gt;About&lt;/<span class="k">a</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:34px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;a href=&quot;../about.html&quot;&gt;About&lt;/a&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="14"> I finished this lesson</label></article>
+<article id="l15"><div class="num" aria-hidden="true">15</div><h3>Images</h3>
+<p class="hi" lang="hi">img से तस्वीर दिखती है। alt में लिखें कि तस्वीर में क्या है।</p>
+<p><code>&lt;img&gt;</code> shows a picture. <code>src</code> is the path of the picture file.</p>
+<p><code>alt</code> describes the picture in words. Screen readers read it to people who cannot see the picture. It also shows when the picture does not load.</p>
+<p><code>width</code> and <code>height</code> give the size of the picture. The browser then keeps the right space, and the page does not jump.</p>
+<p>If a picture is only for decoration, write <code>alt=""</code>.</p>
+<p>Use JPG or WebP for photos, PNG for screenshots and SVG for icons. In the Result boxes here, a small sample drawing takes the place of your picture file.</p>
+<h4>Show a picture</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">img</span> src=<span class="s">&quot;river.jpg&quot;</span> alt=<span class="s">&quot;A river between green hills&quot;</span> width=<span class="s">&quot;240&quot;</span> height=<span class="s">&quot;140&quot;</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:160px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 240 140&#x27;%3E%3Crect width=&#x27;240&#x27; height=&#x27;140&#x27; fill=&#x27;%23bfe3ee&#x27;/%3E%3Ccircle cx=&#x27;195&#x27; cy=&#x27;30&#x27; r=&#x27;14&#x27; fill=&#x27;%23f2b632&#x27;/%3E%3Cpath d=&#x27;M0 90 60 35 120 85 170 45 240 90V140H0Z&#x27; fill=&#x27;%234d9a6a&#x27;/%3E%3Cpath d=&#x27;M112 80C140 95 80 110 60 140H180C150 115 150 95 124 80Z&#x27; fill=&#x27;%233f8fc0&#x27;/%3E%3C/svg%3E&quot; alt=&quot;A river between green hills&quot; width=&quot;240&quot; height=&quot;140&quot;&gt;"></iframe></div></div>
+<h4>When the file is missing</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">img</span> src=<span class="s">&quot;wrong-name.jpg&quot;</span> alt=<span class="s">&quot;A cup of tea&quot;</span>&gt;</code></pre><div class="out"><span>Result</span><pre tabindex="0">The browser cannot find the file, so it shows a small broken picture sign and the alt text: A cup of tea</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a picture that is also a link to <code>trip.html</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">a</span> href=<span class="s">&quot;trip.html&quot;</span>&gt;
+  &lt;<span class="k">img</span> src=<span class="s">&quot;river.jpg&quot;</span> alt=<span class="s">&quot;Read about our river trip&quot;</span> width=<span class="s">&quot;240&quot;</span> height=<span class="s">&quot;140&quot;</span>&gt;
+&lt;/<span class="k">a</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:160px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;a href=&quot;trip.html&quot;&gt;
+  &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 240 140&#x27;%3E%3Crect width=&#x27;240&#x27; height=&#x27;140&#x27; fill=&#x27;%23bfe3ee&#x27;/%3E%3Ccircle cx=&#x27;195&#x27; cy=&#x27;30&#x27; r=&#x27;14&#x27; fill=&#x27;%23f2b632&#x27;/%3E%3Cpath d=&#x27;M0 90 60 35 120 85 170 45 240 90V140H0Z&#x27; fill=&#x27;%234d9a6a&#x27;/%3E%3Cpath d=&#x27;M112 80C140 95 80 110 60 140H180C150 115 150 95 124 80Z&#x27; fill=&#x27;%233f8fc0&#x27;/%3E%3C/svg%3E&quot; alt=&quot;Read about our river trip&quot; width=&quot;240&quot; height=&quot;140&quot;&gt;
+&lt;/a&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="15"> I finished this lesson</label></article>
+<article id="l16"><div class="num" aria-hidden="true">16</div><h3>Captions and responsive images</h3>
+<p class="hi" lang="hi">figure से तस्वीर के नीचे caption आता है। srcset से phone पर छोटी तस्वीर आती है।</p>
+<p><code>&lt;figure&gt;</code> holds a picture, and <code>&lt;figcaption&gt;</code> is the text for it.</p>
+<p>A phone does not need a very big picture. With <code>srcset</code> you list files of different widths, and <code>sizes</code> tells how wide the picture will look. The browser picks the best file and saves data.</p>
+<p><code>&lt;picture&gt;</code> lets you give a different file for a phone and a computer, or a newer format first. The <code>&lt;img&gt;</code> inside it is always needed.</p>
+<h4>Picture with a caption</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">figure</span>&gt;
+  &lt;<span class="k">img</span> src=<span class="s">&quot;river.jpg&quot;</span> alt=<span class="s">&quot;A river between green hills&quot;</span> width=<span class="s">&quot;240&quot;</span> height=<span class="s">&quot;140&quot;</span>&gt;
+  &lt;<span class="k">figcaption</span>&gt;Morning at the river&lt;/<span class="k">figcaption</span>&gt;
+&lt;/<span class="k">figure</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:194px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;figure&gt;
+  &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 240 140&#x27;%3E%3Crect width=&#x27;240&#x27; height=&#x27;140&#x27; fill=&#x27;%23bfe3ee&#x27;/%3E%3Ccircle cx=&#x27;195&#x27; cy=&#x27;30&#x27; r=&#x27;14&#x27; fill=&#x27;%23f2b632&#x27;/%3E%3Cpath d=&#x27;M0 90 60 35 120 85 170 45 240 90V140H0Z&#x27; fill=&#x27;%234d9a6a&#x27;/%3E%3Cpath d=&#x27;M112 80C140 95 80 110 60 140H180C150 115 150 95 124 80Z&#x27; fill=&#x27;%233f8fc0&#x27;/%3E%3C/svg%3E&quot; alt=&quot;A river between green hills&quot; width=&quot;240&quot; height=&quot;140&quot;&gt;
+  &lt;figcaption&gt;Morning at the river&lt;/figcaption&gt;
+&lt;/figure&gt;"></iframe></div></div>
+<h4>Let the browser choose</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">img</span> src=<span class="s">&quot;river-800.jpg&quot;</span>
+     srcset=<span class="s">&quot;river-400.jpg 400w, river-800.jpg 800w&quot;</span>
+     sizes=<span class="s">&quot;(max-width: 600px) 100vw, 600px&quot;</span>
+     alt=<span class="s">&quot;A river between green hills&quot;</span>&gt;
+
+&lt;<span class="k">picture</span>&gt;
+  &lt;<span class="k">source</span> media=<span class="s">&quot;(max-width: 600px)&quot;</span> srcset=<span class="s">&quot;river-tall.jpg&quot;</span>&gt;
+  &lt;<span class="k">img</span> src=<span class="s">&quot;river-wide.jpg&quot;</span> alt=<span class="s">&quot;A river between green hills&quot;</span>&gt;
+&lt;/<span class="k">picture</span>&gt;</code></pre><div class="out"><span>Result</span><pre tabindex="0">First picture: the browser picks the 400 or the 800 file, based on the screen.
+Second picture: up to 600px wide, the tall picture shows.
+On wider screens, the wide picture shows.</pre></div></div>
+<div class="try"><p><b>Try it:</b> Add the caption "Our river trip, 2026" to a picture.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">figure</span>&gt;
+  &lt;<span class="k">img</span> src=<span class="s">&quot;river.jpg&quot;</span> alt=<span class="s">&quot;A river between green hills&quot;</span> width=<span class="s">&quot;240&quot;</span> height=<span class="s">&quot;140&quot;</span>&gt;
+  &lt;<span class="k">figcaption</span>&gt;Our river trip, 2026&lt;/<span class="k">figcaption</span>&gt;
+&lt;/<span class="k">figure</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:194px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;figure&gt;
+  &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 240 140&#x27;%3E%3Crect width=&#x27;240&#x27; height=&#x27;140&#x27; fill=&#x27;%23bfe3ee&#x27;/%3E%3Ccircle cx=&#x27;195&#x27; cy=&#x27;30&#x27; r=&#x27;14&#x27; fill=&#x27;%23f2b632&#x27;/%3E%3Cpath d=&#x27;M0 90 60 35 120 85 170 45 240 90V140H0Z&#x27; fill=&#x27;%234d9a6a&#x27;/%3E%3Cpath d=&#x27;M112 80C140 95 80 110 60 140H180C150 115 150 95 124 80Z&#x27; fill=&#x27;%233f8fc0&#x27;/%3E%3C/svg%3E&quot; alt=&quot;A river between green hills&quot; width=&quot;240&quot; height=&quot;140&quot;&gt;
+  &lt;figcaption&gt;Our river trip, 2026&lt;/figcaption&gt;
+&lt;/figure&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="16"> I finished this lesson</label></article>
+<article id="l17"><div class="num" aria-hidden="true">17</div><h3>Audio and video</h3>
+<p class="hi" lang="hi">audio और video tag से page पर गाना और video चलते हैं।</p>
+<p><code>controls</code> shows the play button. Without it, people cannot start the sound.</p>
+<p>Put more than one <code>&lt;source&gt;</code> if you have different formats. The browser plays the first one it can. The text inside shows only in very old browsers.</p>
+<p>For video, <code>poster</code> is the picture before the video starts. <code>&lt;track&gt;</code> adds captions, which help people who cannot hear.</p>
+<p>Most browsers stop a video from starting by itself with sound. Let people press play.</p>
+<h4>A sound player</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">audio</span> controls src=<span class="s">&quot;bell.wav&quot;</span>&gt;&lt;/<span class="k">audio</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:74px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;audio controls src=&quot;data:audio/wav;base64,UklGRqQMAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YYAMAACAudjOoGQ0J0J6tNbQpWk4Jz90r9PRqm88KDxvqtHSrnVAKTlqpM7TsnpFKjdln8rTtn9JLDVgmsfTuYVOLjNclMPTvIpTMDJXj7/Sv49YMzFTirvRwpRdNjFQhbfQxJliOTBMgLPOxp1nPDBJeq7Nx6FsPzFGdqrKyaVxQzFDcaXIyql2RzJBbKDFyq17SzM/aJzCy7CATzU9ZJe/yrOEUzc7YJK8yraJWDk6XI25yrmNXDs5WIm1ybuSYD05VYSxyL2WZUA5UoCtxr6aaUM5T3upxMCebkY5THelw8Ghckk5SnKhwMKld006R26dvsKoe1A7RmqZu8Orf1Q9RGeUucOuhFg+Q2OQtsKwiFxAQl+Ms8KzjGBCQVyIr8G1kGREQFmErMC2lGhHQFZ/qb+4l2xJQFR7pb25m3BMQFF4obu6nnRPQU90nrq7oXhSQk1wmre7pHxVQ0xtlrW8pn9ZREppkrO8qYNcRUlmjrC7q4dfR0hji627rYtjSUdgh6q6r45nS0ddg6e5sZFqTUdbgKS4spVuT0dYfKG3s5hxUkdWeJ61tJt1VEdUdZqztZ15V0hTcpeytaB8WklRb5SvtaJ/XUpQa5CttaWDYEtPaY2rtaeGY01OZomotaiJZk5NY4amtKqNaVBNYYOjs6uQbFJNX4Cgsq2ScFRNXHyesa6Vc1ZNW3mbsK6YdllNWXaYrq+aeVtOV3OVrK+dfF5PVnCSqrCff2BQVW6PqLChg2NRVGuLpq+ihmZSU2mIpK+kiGlUU2aFoq6mi2xVUmSCn66njm5XUmJ/na2okHFZUmB9mqypk3RbUl56mKqplXddU113lamql3pfU1x0kqiqmX1hVFpykKarm4BkVVlvjaSrnYJmVlhtiqKqn4VpV1hrh6CqoIdrWFdphZ6qoopuWldngpypo4xwW1dlgJqopI9zXVdjfZinpJF1X1diepWmpZN4YFdheJOlppV6YlhfdpCjppd9ZFhec46ipph/Z1ldcYygppqCaVpdb4mfppuEa1tcbYedpp2HbVxca4SbpZ6JcF5baoKZpJ+Lcl9baICXpKCNdGBbZn2Vo6GPdmJbZXuToqGReWRcZHmRoaKTe2VcY3ePoKKUfWddYnWMnqKWf2ldYXOKnaKXgmteYHGIm6KZhG1fYG+GmqKahm9gX22EmKGbiHFhX2yClqGcinNiX2qAlaCcjHVkX2l9k5+djXdlX2h7kZ6ej3lnX2d5j52ekXtoYGZ4jZyekn5qYGV2i5uek39sYWR0iZqelYFtYmRyh5ieloNvYmNxhZeel4VxY2Nvg5aemIdzZGJugZSdmYl1ZWJtgJKdmYp2Z2JrfpGcmox4aGJqfI+bmo16aWNpeo2am498a2NoeIyZm5B+bGNod4qYm5F/bmRndYiXm5OBb2VmdIaWm5SDcWVmcoWVm5SFcmZmcYOTmpWGdGdmcIGSmpaIdmhlb4CQmZeJd2llbn6PmZeLeWpmbXyNmJiMe2xmbHuMl5iNfG1ma3mKlpiOfm5maniJlpiQf3BnanaHlZiRgXFoaXWGk5iRg3JoaXSEkpiShHRpaHODkZiThXVqaHGBkJeUh3draHB/j5eUiHhsaG9+jZaViXptaG99jJaVi3tuaG57i5WVjH1vaW16iZSWjX5waWx5iJOWjn9xamx3hpKWj4Fyamt2hZGWkIJ0a2t1hJCVkIR1a2t0go+VkYV2bGtzgY6VkoZ4bWtyf42Ukod5bmtxfoyUkoh6b2twfYuTk4l8cGtwfImTk4p9cWtveoiSk4t+cmtueYeRk4yAc2xueIaQk42BdGxud4SPk46CdW1tdoOPk4+Ddm1tdYKOk4+Ed25tdIGNkpCFeG9tc4CMkpCGenBtc36LkpCHe3Btcn2JkZGIfHFtcXyIkZGJfXJtcXuHkJGKfnNucHqGj5GLgHRucHmFj5GMgXVub3iEjpGMgnZvb3eDjZGNg3dvb3aCjJGNhHhwb3WBi5COhXlxb3WAipCOhnpxb3R+iZCPh3tyb3N9iI+Ph3xzb3N8h4+PiH10b3J7ho6PiX50b3J7hY6Pin91cHF6hI2PioB2cHF5g4yPi4F3cXF4goyPjIJ4cXF3gYuPjIN5cnF2gIqPjIR6cnF2gImOjYV7c3F1f4iOjYZ8c3F1foeOjYd9dHF0fYeNjYd+dXF0fIaNjoh/dnFze4WMjol/dnFzeoSMjomAd3JzeYOLjoqBeHJyeYKKjYqCeXNyeIGKjYuDenNyd4CJjYuEenRyd4CIjYuEe3Rydn+HjYyFfHVydn6HjIyGfXVydX2GjIyHfnZydXyFi4yHf3dzdXuEi4yIgHdzdHuDioyIgHhzdHqDioyJgXl0dHmCiYyJgnl0dHmBiYyKg3p0dHiAiIyKg3t1dHiAh4uKhHx1dHd/h4uKhX12dHd+houLhX12dHZ9hYqLhn53dHZ9hIqLhn94dHZ8hIqLh394dHV7g4mLh4B5dHV7gomLiIF5dXV6goiLiIJ6dXV6gYiLiIJ7dnV5gIeKiYN7dnV5gIaKiYN8dnV4f4aKiYR9d3V4foWKiYV+d3V3foWJioV+eHV3fYSJioZ/eHV3fIOJioZ/eXV2fIOIioaAenZ2e4KIioeBenZ2e4GHioeBe3Z2eoGHiYiCe3d2eoCGiYiDfHd2eYCGiYiDfXd2eX+FiYiEfXh2eX6FiYiEfnh2eH6EiIiFfnl2eH2DiImFf3l2eH2DiImFf3p2d3yCh4mGgHp3d3yCh4mGgXt3d3uBhoiGgXt3d3uBhoiHgnx3d3qAhoiHgnx4d3qAhYiHg314d3p/hYiHg315d3l+hIiHhH55d3l+hIeIhH55d3l9g4eIhH96d3h9g4eIhX96d3h8goaIhYB7eHh8goaIhYF7eHh8gYaIhoF8eHh7gIWHhoF8eHh7gIWHhoJ9eXh7gISHhoJ9eXh6f4SHhoN+eXh6f4SHh4N+enh6foOHh4R/enh5foOGh4R/enh5fYKGh4R/e3h5fYKGh4WAe3h5fIGFh4WAfHl5fIGFh4WBfHl5fICFh4WBfHl5e4CEhoWCfXl5e4CEhoaCfXp5e3+EhoaCfnp5e3+DhoaDfnp5en6DhoaDf3t5en6ChoaDf3t5en2ChYaEgHt5en2ChYaEgHx5en2BhYaEgHx5eXyBhIaEgXx6eXyAhIaFgX16eXyAhIaFgX16eXx/g4aFgn56eXt/g4WFgn57eXt/g4WFgn57eXt+goWFg397eXt+goWFg397enp+goWFg4B8enp9gYSFhIB8enp9gYSFhIB8enp9gYSFhIF9enp8gISFhIF9enp8gIOFhIF9e3p8gIOFhIJ+e3p8f4OFhIJ+e3p7f4KFhYJ+e3p7foKFhYJ/fHp7foKEhYN/fHp7foGEhYOAfHp7foGEhYOAfHp7fYGEhYOAfXt7fYCDhYOAfXt7fYCDhYSBfXt7fYCDhYSBfnt7fH+DhISBfnt7fH+ChISCfnx7fH+ChISCf3x7fH+ChISCf3x7fH6ChISCf3x7e36BhISDgHx7e36Bg4SDgH17e36Bg4SDgH17e32Ag4SDgH17e32Ag4SDgX57e32Ag4SDgX58e31/goSDgX58e3x/goSEgX58e3x/goSEgn98e3x/goSEgn98e3x+gYOEgn99e3x+gYOEgn99e3x+gYOEgoB9e3x+gYOEg4B9fHx+gIOEg4B+fHx9gIKEg4F+fHx9gIKEg4F+fHx9gIKDg4F+fHx9f4KDg4F/fHx9f4KDg4F/fHx8f4GDg4J/fXx8f4GDg4J/fXx8foGDg4KAfXx8foGDg4KAfXx8foCDg4KAfnx8foCCg4KAfnx8foCCg4KAfnx8fYCCg4OBfnx8fX+Cg4OBfnx8fX+Cg4OBf318fX+Bg4OBf318fX+Bg4OBf318fX+Bg4OCf318fX6BgoOCf318fX6BgoOCgH58fH6AgoOCgH58fH6AgoOCgH58fH6AgoOCgH59fH6AgoOCgH59fH2AgoOCgX99fH1/gYOCgX99fH1/gYKCgX99fH1/gYKCgX99fH1/gYKCgX99fH1/gYKCgYB+fX1+gIKCgoB+fX1+gIKCgoB+fX1+gIKCgoB+fX1+gIKCgoB+fX1+gIGCgoB+fX1+gIGCgoF/fX1+f4GCgoF/fX19f4GCgoF/fX19f4GCgoF/fX19f4GCgoF/fn19f4GCgoF/fn19f4CCgoGAfn19foCCgoGAfn19foCCgoKAfn19foCBgoKAfn19foCBgoKAf319fg==&quot;&gt;&lt;/audio&gt;"></iframe></div></div>
+<h4>A video player</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">video</span> controls width=<span class="s">&quot;320&quot;</span> poster=<span class="s">&quot;river.jpg&quot;</span>&gt;
+  &lt;<span class="k">source</span> src=<span class="s">&quot;trip.webm&quot;</span> type=<span class="s">&quot;video/webm&quot;</span>&gt;
+  &lt;<span class="k">source</span> src=<span class="s">&quot;trip.mp4&quot;</span> type=<span class="s">&quot;video/mp4&quot;</span>&gt;
+  &lt;<span class="k">track</span> kind=<span class="s">&quot;captions&quot;</span> src=<span class="s">&quot;trip-en.vtt&quot;</span> srclang=<span class="s">&quot;en&quot;</span> label=<span class="s">&quot;English&quot;</span>&gt;
+  Your browser cannot play this video.
+&lt;/<span class="k">video</span>&gt;</code></pre><div class="out"><span>Result</span><pre tabindex="0">A video player, 320 pixels wide. It shows the river picture first, with play, sound and full screen buttons.</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a video play again and again, without sound.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">video</span> controls loop muted width=<span class="s">&quot;320&quot;</span> src=<span class="s">&quot;trip.mp4&quot;</span>&gt;&lt;/<span class="k">video</span>&gt;</code></pre><div class="out"><span>Result</span><pre tabindex="0">A video player that starts again when it ends.
+Its sound is off until the user turns it on.</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="17"> I finished this lesson</label></article>
+<article id="l18"><div class="num" aria-hidden="true">18</div><h3>Show another page with iframe</h3>
+<p class="hi" lang="hi">iframe से एक page के अंदर दूसरा page दिखता है, जैसे map या video।</p>
+<p><code>&lt;iframe&gt;</code> shows another web page inside your page. Maps and video sites give you ready iframe code: look for Share, then Embed.</p>
+<p>Always add a <code>title</code>, so screen readers can say what is inside. <code>loading="lazy"</code> loads it only when the user comes near it.</p>
+<p>Some websites do not allow others to show them in an iframe. Then the box stays empty or shows an error.</p>
+<p><code>sandbox</code> limits what the inner page can do. Use it for pages you do not fully trust.</p>
+<h4>A page inside a page</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">h2</span>&gt;My page&lt;/<span class="k">h2</span>&gt;
+&lt;<span class="k">iframe</span> title=<span class="s">&quot;Small note&quot;</span> width=<span class="s">&quot;240&quot;</span> height=<span class="s">&quot;90&quot;</span>
+  srcdoc=<span class="s">&quot;&lt;p&gt;I am another page.&lt;/p&gt;&quot;</span>&gt;&lt;/<span class="k">iframe</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:173px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;h2&gt;My page&lt;/h2&gt;
+&lt;iframe title=&quot;Small note&quot; width=&quot;240&quot; height=&quot;90&quot;
+  srcdoc=&quot;&lt;p&gt;I am another page.&lt;/p&gt;&quot;&gt;&lt;/iframe&gt;"></iframe></div></div>
+<h4>The usual form</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">iframe</span>
+  src=<span class="s">&quot;https://www.example.com&quot;</span>
+  title=<span class="s">&quot;Example website&quot;</span>
+  width=<span class="s">&quot;300&quot;</span> height=<span class="s">&quot;200&quot;</span>
+  loading=<span class="s">&quot;lazy&quot;</span>&gt;&lt;/<span class="k">iframe</span>&gt;</code></pre><div class="out"><span>Result</span><pre tabindex="0">A box, 300 by 200 pixels, with the example.com page inside it.</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write an iframe for <code>menu.html</code> with the title "Food menu".</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">iframe</span> src=<span class="s">&quot;menu.html&quot;</span> title=<span class="s">&quot;Food menu&quot;</span> width=<span class="s">&quot;300&quot;</span> height=<span class="s">&quot;200&quot;</span>&gt;&lt;/<span class="k">iframe</span>&gt;</code></pre><div class="out"><span>Result</span><pre tabindex="0">A box, 300 by 200 pixels, with the page menu.html inside it.</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="18"> I finished this lesson</label></article>
+<h2 class="part" id="part4"><small>Part 4</small>Tables</h2>
+<article id="l19"><div class="num" aria-hidden="true">19</div><h3>Tables</h3>
+<p class="hi" lang="hi">Table में data rows और columns में दिखता है।</p>
+<p><code>&lt;table&gt;</code> makes a table. <code>&lt;tr&gt;</code> is a row, <code>&lt;th&gt;</code> is a heading cell and <code>&lt;td&gt;</code> is a data cell.</p>
+<p><code>&lt;thead&gt;</code> holds the heading row and <code>&lt;tbody&gt;</code> holds the data rows.</p>
+<p>A table has no lines at first. You add them with CSS. The examples here use one small <code>&lt;style&gt;</code> line for that.</p>
+<p>Use tables only for data, such as marks or prices. Do not use them to place parts of a page.</p>
+<h4>A marks table</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">style</span>&gt;table{border-collapse:collapse} th,td{border:1px solid gray;padding:6px}&lt;/<span class="k">style</span>&gt;
+&lt;<span class="k">table</span>&gt;
+  &lt;<span class="k">thead</span>&gt;
+    &lt;<span class="k">tr</span>&gt;&lt;<span class="k">th</span>&gt;Name&lt;/<span class="k">th</span>&gt;&lt;<span class="k">th</span>&gt;Marks&lt;/<span class="k">th</span>&gt;&lt;/<span class="k">tr</span>&gt;
+  &lt;/<span class="k">thead</span>&gt;
+  &lt;<span class="k">tbody</span>&gt;
+    &lt;<span class="k">tr</span>&gt;&lt;<span class="k">td</span>&gt;Ravi&lt;/<span class="k">td</span>&gt;&lt;<span class="k">td</span>&gt;80&lt;/<span class="k">td</span>&gt;&lt;/<span class="k">tr</span>&gt;
+    &lt;<span class="k">tr</span>&gt;&lt;<span class="k">td</span>&gt;Meena&lt;/<span class="k">td</span>&gt;&lt;<span class="k">td</span>&gt;91&lt;/<span class="k">td</span>&gt;&lt;/<span class="k">tr</span>&gt;
+  &lt;/<span class="k">tbody</span>&gt;
+&lt;/<span class="k">table</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:110px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;table{border-collapse:collapse} th,td{border:1px solid gray;padding:6px}&lt;/style&gt;
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;Marks&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Ravi&lt;/td&gt;&lt;td&gt;80&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Meena&lt;/td&gt;&lt;td&gt;91&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Make a table with two items and their prices.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">table</span>&gt;
+  &lt;<span class="k">tr</span>&gt;&lt;<span class="k">th</span>&gt;Item&lt;/<span class="k">th</span>&gt;&lt;<span class="k">th</span>&gt;Price&lt;/<span class="k">th</span>&gt;&lt;/<span class="k">tr</span>&gt;
+  &lt;<span class="k">tr</span>&gt;&lt;<span class="k">td</span>&gt;Pen&lt;/<span class="k">td</span>&gt;&lt;<span class="k">td</span>&gt;10&lt;/<span class="k">td</span>&gt;&lt;/<span class="k">tr</span>&gt;
+  &lt;<span class="k">tr</span>&gt;&lt;<span class="k">td</span>&gt;Book&lt;/<span class="k">td</span>&gt;&lt;<span class="k">td</span>&gt;50&lt;/<span class="k">td</span>&gt;&lt;/<span class="k">tr</span>&gt;
+&lt;/<span class="k">table</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:84px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th&gt;Price&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Pen&lt;/td&gt;&lt;td&gt;10&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Book&lt;/td&gt;&lt;td&gt;50&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="19"> I finished this lesson</label></article>
+<article id="l20"><div class="num" aria-hidden="true">20</div><h3>Join cells and add a caption</h3>
+<p class="hi" lang="hi">colspan से cell चौड़ा होता है और rowspan से लंबा।</p>
+<p><code>colspan="2"</code> makes a cell cover two columns. <code>rowspan="2"</code> makes a cell cover two rows. Then write fewer cells in the other rows.</p>
+<p><code>&lt;caption&gt;</code> is the title of the table. <code>&lt;tfoot&gt;</code> is for the last row, such as a total.</p>
+<p><code>scope="col"</code> says that a heading is for a column, and <code>scope="row"</code> says it is for a row. This helps screen readers.</p>
+<h4>A bill with a total</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">style</span>&gt;table{border-collapse:collapse} th,td{border:1px solid gray;padding:6px}&lt;/<span class="k">style</span>&gt;
+&lt;<span class="k">table</span>&gt;
+  &lt;<span class="k">caption</span>&gt;Tea shop bill&lt;/<span class="k">caption</span>&gt;
+  &lt;<span class="k">thead</span>&gt;
+    &lt;<span class="k">tr</span>&gt;&lt;<span class="k">th</span> scope=<span class="s">&quot;col&quot;</span>&gt;Item&lt;/<span class="k">th</span>&gt;&lt;<span class="k">th</span> scope=<span class="s">&quot;col&quot;</span>&gt;Count&lt;/<span class="k">th</span>&gt;&lt;<span class="k">th</span> scope=<span class="s">&quot;col&quot;</span>&gt;Price&lt;/<span class="k">th</span>&gt;&lt;/<span class="k">tr</span>&gt;
+  &lt;/<span class="k">thead</span>&gt;
+  &lt;<span class="k">tbody</span>&gt;
+    &lt;<span class="k">tr</span>&gt;&lt;<span class="k">td</span>&gt;Tea&lt;/<span class="k">td</span>&gt;&lt;<span class="k">td</span>&gt;2&lt;/<span class="k">td</span>&gt;&lt;<span class="k">td</span>&gt;20&lt;/<span class="k">td</span>&gt;&lt;/<span class="k">tr</span>&gt;
+    &lt;<span class="k">tr</span>&gt;&lt;<span class="k">td</span>&gt;Samosa&lt;/<span class="k">td</span>&gt;&lt;<span class="k">td</span>&gt;3&lt;/<span class="k">td</span>&gt;&lt;<span class="k">td</span>&gt;45&lt;/<span class="k">td</span>&gt;&lt;/<span class="k">tr</span>&gt;
+  &lt;/<span class="k">tbody</span>&gt;
+  &lt;<span class="k">tfoot</span>&gt;
+    &lt;<span class="k">tr</span>&gt;&lt;<span class="k">th</span> scope=<span class="s">&quot;row&quot;</span> colspan=<span class="s">&quot;2&quot;</span>&gt;Total&lt;/<span class="k">th</span>&gt;&lt;<span class="k">td</span>&gt;65&lt;/<span class="k">td</span>&gt;&lt;/<span class="k">tr</span>&gt;
+  &lt;/<span class="k">tfoot</span>&gt;
+&lt;/<span class="k">table</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:159px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;table{border-collapse:collapse} th,td{border:1px solid gray;padding:6px}&lt;/style&gt;
+&lt;table&gt;
+  &lt;caption&gt;Tea shop bill&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Item&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Count&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Price&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Tea&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Samosa&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;45&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;&lt;th scope=&quot;row&quot; colspan=&quot;2&quot;&gt;Total&lt;/th&gt;&lt;td&gt;65&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;"></iframe></div></div>
+<h4>One cell for two rows</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">style</span>&gt;table{border-collapse:collapse} th,td{border:1px solid gray;padding:6px}&lt;/<span class="k">style</span>&gt;
+&lt;<span class="k">table</span>&gt;
+  &lt;<span class="k">tr</span>&gt;&lt;<span class="k">th</span> rowspan=<span class="s">&quot;2&quot;</span>&gt;Monday&lt;/<span class="k">th</span>&gt;&lt;<span class="k">td</span>&gt;Maths&lt;/<span class="k">td</span>&gt;&lt;/<span class="k">tr</span>&gt;
+  &lt;<span class="k">tr</span>&gt;&lt;<span class="k">td</span>&gt;Hindi&lt;/<span class="k">td</span>&gt;&lt;/<span class="k">tr</span>&gt;
+&lt;/<span class="k">table</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:79px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;table{border-collapse:collapse} th,td{border:1px solid gray;padding:6px}&lt;/style&gt;
+&lt;table&gt;
+  &lt;tr&gt;&lt;th rowspan=&quot;2&quot;&gt;Monday&lt;/th&gt;&lt;td&gt;Maths&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Hindi&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Make a table where the heading "Contact" covers two columns: Phone and Email.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">style</span>&gt;table{border-collapse:collapse} th,td{border:1px solid gray;padding:6px}&lt;/<span class="k">style</span>&gt;
+&lt;<span class="k">table</span>&gt;
+  &lt;<span class="k">tr</span>&gt;&lt;<span class="k">th</span> colspan=<span class="s">&quot;2&quot;</span>&gt;Contact&lt;/<span class="k">th</span>&gt;&lt;/<span class="k">tr</span>&gt;
+  &lt;<span class="k">tr</span>&gt;&lt;<span class="k">td</span>&gt;Phone&lt;/<span class="k">td</span>&gt;&lt;<span class="k">td</span>&gt;Email&lt;/<span class="k">td</span>&gt;&lt;/<span class="k">tr</span>&gt;
+&lt;/<span class="k">table</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:79px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;table{border-collapse:collapse} th,td{border:1px solid gray;padding:6px}&lt;/style&gt;
+&lt;table&gt;
+  &lt;tr&gt;&lt;th colspan=&quot;2&quot;&gt;Contact&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Phone&lt;/td&gt;&lt;td&gt;Email&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="20"> I finished this lesson</label></article>
+<h2 class="part" id="part5"><small>Part 5</small>Forms</h2>
+<article id="l21"><div class="num" aria-hidden="true">21</div><h3>Your first form</h3>
+<p class="hi" lang="hi">Form से user अपनी जानकारी भरकर भेजता है।</p>
+<p><code>&lt;form&gt;</code> holds the fields. <code>action</code> is the address that gets the data.</p>
+<p><code>&lt;input&gt;</code> is a box to type in. <code>name</code> is the label for the data when it is sent. A field without a <code>name</code> is not sent.</p>
+<p><code>&lt;label&gt;</code> tells what the box is for. Its <code>for</code> must be the same as the <code>id</code> of the input. When you tap the label, the box is selected.</p>
+<p><code>&lt;button type="submit"&gt;</code> sends the form. HTML cannot save the data itself. For that you need a server program, which you can write in Python, PHP or JavaScript.</p>
+<h4>Ask for a name</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">form</span> action=<span class="s">&quot;/save&quot;</span>&gt;
+  &lt;<span class="k">label</span> for=<span class="s">&quot;name&quot;</span>&gt;Your name&lt;/<span class="k">label</span>&gt;&lt;<span class="k">br</span>&gt;
+  &lt;<span class="k">input</span> id=<span class="s">&quot;name&quot;</span> name=<span class="s">&quot;name&quot;</span> type=<span class="s">&quot;text&quot;</span>&gt;
+  &lt;<span class="k">button</span> type=<span class="s">&quot;submit&quot;</span>&gt;Send&lt;/<span class="k">button</span>&gt;
+&lt;/<span class="k">form</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:55px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;form action=&quot;/save&quot;&gt;
+  &lt;label for=&quot;name&quot;&gt;Your name&lt;/label&gt;&lt;br&gt;
+  &lt;input id=&quot;name&quot; name=&quot;name&quot; type=&quot;text&quot;&gt;
+  &lt;button type=&quot;submit&quot;&gt;Send&lt;/button&gt;
+&lt;/form&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Make a form that asks for a city.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">form</span> action=<span class="s">&quot;/save&quot;</span>&gt;
+  &lt;<span class="k">label</span> for=<span class="s">&quot;city&quot;</span>&gt;Your city&lt;/<span class="k">label</span>&gt;&lt;<span class="k">br</span>&gt;
+  &lt;<span class="k">input</span> id=<span class="s">&quot;city&quot;</span> name=<span class="s">&quot;city&quot;</span> type=<span class="s">&quot;text&quot;</span>&gt;
+  &lt;<span class="k">button</span> type=<span class="s">&quot;submit&quot;</span>&gt;Send&lt;/<span class="k">button</span>&gt;
+&lt;/<span class="k">form</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:55px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;form action=&quot;/save&quot;&gt;
+  &lt;label for=&quot;city&quot;&gt;Your city&lt;/label&gt;&lt;br&gt;
+  &lt;input id=&quot;city&quot; name=&quot;city&quot; type=&quot;text&quot;&gt;
+  &lt;button type=&quot;submit&quot;&gt;Send&lt;/button&gt;
+&lt;/form&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="21"> I finished this lesson</label></article>
+<article id="l22"><div class="num" aria-hidden="true">22</div><h3>Input types</h3>
+<p class="hi" lang="hi">type बदलने से सही keyboard और सही box मिलता है।</p>
+<p>The <code>type</code> changes how an input works. On a phone, <code>email</code>, <code>tel</code> and <code>number</code> open the right keyboard.</p>
+<p><code>password</code> hides the letters. <code>date</code> opens a calendar. <code>range</code> is a slider. <code>color</code> picks a colour. <code>file</code> lets the user choose a file.</p>
+<p><code>placeholder</code> is a light hint inside the box. It goes away when you type, so it cannot replace the label.</p>
+<p>Use <code>tel</code> for phone numbers and PIN codes, because <code>number</code> is only for amounts.</p>
+<h4>Common types</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span>&gt;&lt;<span class="k">label</span>&gt;Email &lt;<span class="k">input</span> type=<span class="s">&quot;email&quot;</span> name=<span class="s">&quot;email&quot;</span> placeholder=<span class="s">&quot;you@example.com&quot;</span>&gt;&lt;/<span class="k">label</span>&gt;&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;&lt;<span class="k">label</span>&gt;Password &lt;<span class="k">input</span> type=<span class="s">&quot;password&quot;</span> name=<span class="s">&quot;pass&quot;</span>&gt;&lt;/<span class="k">label</span>&gt;&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;&lt;<span class="k">label</span>&gt;Phone &lt;<span class="k">input</span> type=<span class="s">&quot;tel&quot;</span> name=<span class="s">&quot;phone&quot;</span>&gt;&lt;/<span class="k">label</span>&gt;&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;&lt;<span class="k">label</span>&gt;Age &lt;<span class="k">input</span> type=<span class="s">&quot;number&quot;</span> name=<span class="s">&quot;age&quot;</span> min=<span class="s">&quot;1&quot;</span> max=<span class="s">&quot;120&quot;</span>&gt;&lt;/<span class="k">label</span>&gt;&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:164px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p&gt;&lt;label&gt;Email &lt;input type=&quot;email&quot; name=&quot;email&quot; placeholder=&quot;you@example.com&quot;&gt;&lt;/label&gt;&lt;/p&gt;
+&lt;p&gt;&lt;label&gt;Password &lt;input type=&quot;password&quot; name=&quot;pass&quot;&gt;&lt;/label&gt;&lt;/p&gt;
+&lt;p&gt;&lt;label&gt;Phone &lt;input type=&quot;tel&quot; name=&quot;phone&quot;&gt;&lt;/label&gt;&lt;/p&gt;
+&lt;p&gt;&lt;label&gt;Age &lt;input type=&quot;number&quot; name=&quot;age&quot; min=&quot;1&quot; max=&quot;120&quot;&gt;&lt;/label&gt;&lt;/p&gt;"></iframe></div></div>
+<h4>More types</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span>&gt;&lt;<span class="k">label</span>&gt;Birthday &lt;<span class="k">input</span> type=<span class="s">&quot;date&quot;</span> name=<span class="s">&quot;dob&quot;</span>&gt;&lt;/<span class="k">label</span>&gt;&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;&lt;<span class="k">label</span>&gt;Volume &lt;<span class="k">input</span> type=<span class="s">&quot;range&quot;</span> name=<span class="s">&quot;vol&quot;</span> min=<span class="s">&quot;0&quot;</span> max=<span class="s">&quot;10&quot;</span> value=<span class="s">&quot;7&quot;</span>&gt;&lt;/<span class="k">label</span>&gt;&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;&lt;<span class="k">label</span>&gt;Colour &lt;<span class="k">input</span> type=<span class="s">&quot;color&quot;</span> name=<span class="s">&quot;col&quot;</span> value=<span class="s">&quot;#0b6b57&quot;</span>&gt;&lt;/<span class="k">label</span>&gt;&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:135px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p&gt;&lt;label&gt;Birthday &lt;input type=&quot;date&quot; name=&quot;dob&quot;&gt;&lt;/label&gt;&lt;/p&gt;
+&lt;p&gt;&lt;label&gt;Volume &lt;input type=&quot;range&quot; name=&quot;vol&quot; min=&quot;0&quot; max=&quot;10&quot; value=&quot;7&quot;&gt;&lt;/label&gt;&lt;/p&gt;
+&lt;p&gt;&lt;label&gt;Colour &lt;input type=&quot;color&quot; name=&quot;col&quot; value=&quot;#0b6b57&quot;&gt;&lt;/label&gt;&lt;/p&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Make an input for the number of tickets, from 1 to 6.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">label</span>&gt;Tickets &lt;<span class="k">input</span> type=<span class="s">&quot;number&quot;</span> name=<span class="s">&quot;tickets&quot;</span> min=<span class="s">&quot;1&quot;</span> max=<span class="s">&quot;6&quot;</span> value=<span class="s">&quot;1&quot;</span>&gt;&lt;/<span class="k">label</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:37px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;label&gt;Tickets &lt;input type=&quot;number&quot; name=&quot;tickets&quot; min=&quot;1&quot; max=&quot;6&quot; value=&quot;1&quot;&gt;&lt;/label&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="22"> I finished this lesson</label></article>
+<article id="l23"><div class="num" aria-hidden="true">23</div><h3>Checkbox, radio and select</h3>
+<p class="hi" lang="hi">Checkbox से कई चीज़ें चुनें, radio से सिर्फ़ एक।</p>
+<p><code>checkbox</code> is for yes or no, or for choosing many things.</p>
+<p><code>radio</code> is for choosing only one. All the radio buttons in a group must have the same <code>name</code>.</p>
+<p><code>&lt;select&gt;</code> is a drop-down list, and each choice is an <code>&lt;option&gt;</code>. <code>&lt;optgroup&gt;</code> puts choices in groups.</p>
+<p><code>value</code> is the data that is sent. <code>checked</code> and <code>selected</code> set the first choice.</p>
+<h4>Many or one</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span>&gt;Hobbies:
+  &lt;<span class="k">label</span>&gt;&lt;<span class="k">input</span> type=<span class="s">&quot;checkbox&quot;</span> name=<span class="s">&quot;hobby&quot;</span> value=<span class="s">&quot;music&quot;</span> checked&gt; Music&lt;/<span class="k">label</span>&gt;
+  &lt;<span class="k">label</span>&gt;&lt;<span class="k">input</span> type=<span class="s">&quot;checkbox&quot;</span> name=<span class="s">&quot;hobby&quot;</span> value=<span class="s">&quot;cricket&quot;</span>&gt; Cricket&lt;/<span class="k">label</span>&gt;
+&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;Size:
+  &lt;<span class="k">label</span>&gt;&lt;<span class="k">input</span> type=<span class="s">&quot;radio&quot;</span> name=<span class="s">&quot;size&quot;</span> value=<span class="s">&quot;s&quot;</span>&gt; Small&lt;/<span class="k">label</span>&gt;
+  &lt;<span class="k">label</span>&gt;&lt;<span class="k">input</span> type=<span class="s">&quot;radio&quot;</span> name=<span class="s">&quot;size&quot;</span> value=<span class="s">&quot;l&quot;</span> checked&gt; Large&lt;/<span class="k">label</span>&gt;
+&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:88px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p&gt;Hobbies:
+  &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;hobby&quot; value=&quot;music&quot; checked&gt; Music&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;hobby&quot; value=&quot;cricket&quot;&gt; Cricket&lt;/label&gt;
+&lt;/p&gt;
+&lt;p&gt;Size:
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;size&quot; value=&quot;s&quot;&gt; Small&lt;/label&gt;
+  &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;size&quot; value=&quot;l&quot; checked&gt; Large&lt;/label&gt;
+&lt;/p&gt;"></iframe></div></div>
+<h4>Drop-down list</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">label</span> for=<span class="s">&quot;city&quot;</span>&gt;City&lt;/<span class="k">label</span>&gt;
+&lt;<span class="k">select</span> id=<span class="s">&quot;city&quot;</span> name=<span class="s">&quot;city&quot;</span>&gt;
+  &lt;<span class="k">option</span> value=<span class="s">&quot;&quot;</span>&gt;Choose one&lt;/<span class="k">option</span>&gt;
+  &lt;<span class="k">optgroup</span> label=<span class="s">&quot;North&quot;</span>&gt;
+    &lt;<span class="k">option</span> value=<span class="s">&quot;delhi&quot;</span>&gt;Delhi&lt;/<span class="k">option</span>&gt;
+  &lt;/<span class="k">optgroup</span>&gt;
+  &lt;<span class="k">optgroup</span> label=<span class="s">&quot;West&quot;</span>&gt;
+    &lt;<span class="k">option</span> value=<span class="s">&quot;pune&quot;</span> selected&gt;Pune&lt;/<span class="k">option</span>&gt;
+    &lt;<span class="k">option</span> value=<span class="s">&quot;surat&quot;</span>&gt;Surat&lt;/<span class="k">option</span>&gt;
+  &lt;/<span class="k">optgroup</span>&gt;
+&lt;/<span class="k">select</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:35px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;label for=&quot;city&quot;&gt;City&lt;/label&gt;
+&lt;select id=&quot;city&quot; name=&quot;city&quot;&gt;
+  &lt;option value=&quot;&quot;&gt;Choose one&lt;/option&gt;
+  &lt;optgroup label=&quot;North&quot;&gt;
+    &lt;option value=&quot;delhi&quot;&gt;Delhi&lt;/option&gt;
+  &lt;/optgroup&gt;
+  &lt;optgroup label=&quot;West&quot;&gt;
+    &lt;option value=&quot;pune&quot; selected&gt;Pune&lt;/option&gt;
+    &lt;option value=&quot;surat&quot;&gt;Surat&lt;/option&gt;
+  &lt;/optgroup&gt;
+&lt;/select&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Ask the user to choose tea or coffee, only one.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">label</span>&gt;&lt;<span class="k">input</span> type=<span class="s">&quot;radio&quot;</span> name=<span class="s">&quot;drink&quot;</span> value=<span class="s">&quot;tea&quot;</span>&gt; Tea&lt;/<span class="k">label</span>&gt;
+&lt;<span class="k">label</span>&gt;&lt;<span class="k">input</span> type=<span class="s">&quot;radio&quot;</span> name=<span class="s">&quot;drink&quot;</span> value=<span class="s">&quot;coffee&quot;</span>&gt; Coffee&lt;/<span class="k">label</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:36px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;drink&quot; value=&quot;tea&quot;&gt; Tea&lt;/label&gt;
+&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;drink&quot; value=&quot;coffee&quot;&gt; Coffee&lt;/label&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="23"> I finished this lesson</label></article>
+<article id="l24"><div class="num" aria-hidden="true">24</div><h3>Long text, hints and groups</h3>
+<p class="hi" lang="hi">textarea लंबे text के लिए है, और fieldset fields का group बनाता है।</p>
+<p><code>&lt;textarea&gt;</code> is a box for many lines. <code>rows</code> sets its height.</p>
+<p><code>&lt;datalist&gt;</code> gives ideas while the user types. The user can still type something else. The input's <code>list</code> must match the <code>id</code> of the datalist.</p>
+<p><code>&lt;fieldset&gt;</code> puts related fields in one group, and <code>&lt;legend&gt;</code> is the title of that group.</p>
+<h4>A feedback form</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">form</span> action=<span class="s">&quot;/feedback&quot;</span>&gt;
+  &lt;<span class="k">fieldset</span>&gt;
+    &lt;<span class="k">legend</span>&gt;Feedback&lt;/<span class="k">legend</span>&gt;
+    &lt;<span class="k">p</span>&gt;&lt;<span class="k">label</span> for=<span class="s">&quot;dish&quot;</span>&gt;Dish&lt;/<span class="k">label</span>&gt;&lt;<span class="k">br</span>&gt;
+    &lt;<span class="k">input</span> id=<span class="s">&quot;dish&quot;</span> name=<span class="s">&quot;dish&quot;</span> list=<span class="s">&quot;dishes&quot;</span>&gt;&lt;/<span class="k">p</span>&gt;
+    &lt;<span class="k">datalist</span> id=<span class="s">&quot;dishes&quot;</span>&gt;
+      &lt;<span class="k">option</span> value=<span class="s">&quot;Dosa&quot;</span>&gt;&lt;/<span class="k">option</span>&gt;
+      &lt;<span class="k">option</span> value=<span class="s">&quot;Idli&quot;</span>&gt;&lt;/<span class="k">option</span>&gt;
+      &lt;<span class="k">option</span> value=<span class="s">&quot;Poha&quot;</span>&gt;&lt;/<span class="k">option</span>&gt;
+    &lt;/<span class="k">datalist</span>&gt;
+    &lt;<span class="k">p</span>&gt;&lt;<span class="k">label</span> for=<span class="s">&quot;msg&quot;</span>&gt;Message&lt;/<span class="k">label</span>&gt;&lt;<span class="k">br</span>&gt;
+    &lt;<span class="k">textarea</span> id=<span class="s">&quot;msg&quot;</span> name=<span class="s">&quot;msg&quot;</span> rows=<span class="s">&quot;3&quot;</span>&gt;&lt;/<span class="k">textarea</span>&gt;&lt;/<span class="k">p</span>&gt;
+    &lt;<span class="k">button</span>&gt;Send&lt;/<span class="k">button</span>&gt;
+  &lt;/<span class="k">fieldset</span>&gt;
+&lt;/<span class="k">form</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:233px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;form action=&quot;/feedback&quot;&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Feedback&lt;/legend&gt;
+    &lt;p&gt;&lt;label for=&quot;dish&quot;&gt;Dish&lt;/label&gt;&lt;br&gt;
+    &lt;input id=&quot;dish&quot; name=&quot;dish&quot; list=&quot;dishes&quot;&gt;&lt;/p&gt;
+    &lt;datalist id=&quot;dishes&quot;&gt;
+      &lt;option value=&quot;Dosa&quot;&gt;&lt;/option&gt;
+      &lt;option value=&quot;Idli&quot;&gt;&lt;/option&gt;
+      &lt;option value=&quot;Poha&quot;&gt;&lt;/option&gt;
+    &lt;/datalist&gt;
+    &lt;p&gt;&lt;label for=&quot;msg&quot;&gt;Message&lt;/label&gt;&lt;br&gt;
+    &lt;textarea id=&quot;msg&quot; name=&quot;msg&quot; rows=&quot;3&quot;&gt;&lt;/textarea&gt;&lt;/p&gt;
+    &lt;button&gt;Send&lt;/button&gt;
+  &lt;/fieldset&gt;
+&lt;/form&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Make a text box with 5 lines for an address.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">label</span> for=<span class="s">&quot;addr&quot;</span>&gt;Address&lt;/<span class="k">label</span>&gt;&lt;<span class="k">br</span>&gt;
+&lt;<span class="k">textarea</span> id=<span class="s">&quot;addr&quot;</span> name=<span class="s">&quot;addr&quot;</span> rows=<span class="s">&quot;5&quot;</span>&gt;&lt;/<span class="k">textarea</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:119px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;label for=&quot;addr&quot;&gt;Address&lt;/label&gt;&lt;br&gt;
+&lt;textarea id=&quot;addr&quot; name=&quot;addr&quot; rows=&quot;5&quot;&gt;&lt;/textarea&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="24"> I finished this lesson</label></article>
+<article id="l25"><div class="num" aria-hidden="true">25</div><h3>Check the form</h3>
+<p class="hi" lang="hi">required और pattern से browser खुद गलत जानकारी रोक देता है।</p>
+<p><code>required</code> means the field cannot be empty. <code>minlength</code> and <code>maxlength</code> limit the letters. <code>min</code> and <code>max</code> limit numbers.</p>
+<p><code>pattern</code> checks the text with a rule. <code>[0-9]{6}</code> means exactly six digits. Write the rule in <code>title</code> too, because the browser shows it in the error.</p>
+<p>If something is wrong, the browser does not send the form and shows a message. Try to send the empty form below.</p>
+<p>The server must check the data again, because people can skip the checks in the browser.</p>
+<h4>Rules for each field</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">form</span> action=<span class="s">&quot;/join&quot;</span>&gt;
+  &lt;<span class="k">p</span>&gt;&lt;<span class="k">label</span>&gt;Name &lt;<span class="k">input</span> name=<span class="s">&quot;name&quot;</span> required minlength=<span class="s">&quot;2&quot;</span>&gt;&lt;/<span class="k">label</span>&gt;&lt;/<span class="k">p</span>&gt;
+  &lt;<span class="k">p</span>&gt;&lt;<span class="k">label</span>&gt;Email &lt;<span class="k">input</span> type=<span class="s">&quot;email&quot;</span> name=<span class="s">&quot;email&quot;</span> required&gt;&lt;/<span class="k">label</span>&gt;&lt;/<span class="k">p</span>&gt;
+  &lt;<span class="k">p</span>&gt;&lt;<span class="k">label</span>&gt;PIN code &lt;<span class="k">input</span> name=<span class="s">&quot;pin&quot;</span> inputmode=<span class="s">&quot;numeric&quot;</span> required
+    pattern=<span class="s">&quot;[0-9]{6}&quot;</span> title=<span class="s">&quot;6 digits&quot;</span>&gt;&lt;/<span class="k">label</span>&gt;&lt;/<span class="k">p</span>&gt;
+  &lt;<span class="k">button</span>&gt;Join&lt;/<span class="k">button</span>&gt;
+&lt;/<span class="k">form</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:156px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;form action=&quot;/join&quot;&gt;
+  &lt;p&gt;&lt;label&gt;Name &lt;input name=&quot;name&quot; required minlength=&quot;2&quot;&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Email &lt;input type=&quot;email&quot; name=&quot;email&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;PIN code &lt;input name=&quot;pin&quot; inputmode=&quot;numeric&quot; required
+    pattern=&quot;[0-9]{6}&quot; title=&quot;6 digits&quot;&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;button&gt;Join&lt;/button&gt;
+&lt;/form&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Make a phone field that accepts exactly 10 digits.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">form</span> action=<span class="s">&quot;/call&quot;</span>&gt;
+  &lt;<span class="k">label</span>&gt;Phone &lt;<span class="k">input</span> type=<span class="s">&quot;tel&quot;</span> name=<span class="s">&quot;phone&quot;</span> required
+    pattern=<span class="s">&quot;[0-9]{10}&quot;</span> title=<span class="s">&quot;10 digits&quot;</span>&gt;&lt;/<span class="k">label</span>&gt;
+  &lt;<span class="k">button</span>&gt;Send&lt;/<span class="k">button</span>&gt;
+&lt;/<span class="k">form</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:58px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;form action=&quot;/call&quot;&gt;
+  &lt;label&gt;Phone &lt;input type=&quot;tel&quot; name=&quot;phone&quot; required
+    pattern=&quot;[0-9]{10}&quot; title=&quot;10 digits&quot;&gt;&lt;/label&gt;
+  &lt;button&gt;Send&lt;/button&gt;
+&lt;/form&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="25"> I finished this lesson</label></article>
+<article id="l26"><div class="num" aria-hidden="true">26</div><h3>How a form sends data</h3>
+<p class="hi" lang="hi">GET में data पते में दिखता है, POST में नहीं दिखता।</p>
+<p><code>method="get"</code> puts the data in the address. It is good for search, because you can save or share the link.</p>
+<p><code>method="post"</code> sends the data inside the request, not in the address. Use it for login, sign up and anything that changes data. Your site also needs HTTPS to keep the data private on the way.</p>
+<p>To send a file, use <code>post</code> and add <code>enctype="multipart/form-data"</code>.</p>
+<p><code>&lt;input type="hidden"&gt;</code> sends a value that is not shown. It is not secret, because anyone can see it in the page source.</p>
+<h4>A search form with GET</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">form</span> action=<span class="s">&quot;search.html&quot;</span> method=<span class="s">&quot;get&quot;</span>&gt;
+  &lt;<span class="k">input</span> type=<span class="s">&quot;hidden&quot;</span> name=<span class="s">&quot;page&quot;</span> value=<span class="s">&quot;1&quot;</span>&gt;
+  &lt;<span class="k">label</span>&gt;Search &lt;<span class="k">input</span> name=<span class="s">&quot;q&quot;</span> value=<span class="s">&quot;green tea&quot;</span>&gt;&lt;/<span class="k">label</span>&gt;
+  &lt;<span class="k">button</span>&gt;Go&lt;/<span class="k">button</span>&gt;
+&lt;/<span class="k">form</span>&gt;</code></pre><div class="out"><span>Result</span><pre tabindex="0">When you press Go, the browser opens this address:
+search.html?page=1&amp;q=green+tea</pre></div></div>
+<h4>Send a photo with POST</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">form</span> action=<span class="s">&quot;/upload&quot;</span> method=<span class="s">&quot;post&quot;</span> enctype=<span class="s">&quot;multipart/form-data&quot;</span>&gt;
+  &lt;<span class="k">label</span>&gt;Photo &lt;<span class="k">input</span> type=<span class="s">&quot;file&quot;</span> name=<span class="s">&quot;photo&quot;</span> accept=<span class="s">&quot;image/*&quot;</span>&gt;&lt;/<span class="k">label</span>&gt;
+  &lt;<span class="k">button</span>&gt;Upload&lt;/<span class="k">button</span>&gt;
+&lt;/<span class="k">form</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:58px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;form action=&quot;/upload&quot; method=&quot;post&quot; enctype=&quot;multipart/form-data&quot;&gt;
+  &lt;label&gt;Photo &lt;input type=&quot;file&quot; name=&quot;photo&quot; accept=&quot;image/*&quot;&gt;&lt;/label&gt;
+  &lt;button&gt;Upload&lt;/button&gt;
+&lt;/form&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Which method is right for a login form? Write its form.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c">&lt;!-- POST, so the password does not show in the address --&gt;</span>
+&lt;<span class="k">form</span> action=<span class="s">&quot;/login&quot;</span> method=<span class="s">&quot;post&quot;</span>&gt;
+  &lt;<span class="k">p</span>&gt;&lt;<span class="k">label</span>&gt;User &lt;<span class="k">input</span> name=<span class="s">&quot;user&quot;</span> autocomplete=<span class="s">&quot;username&quot;</span> required&gt;&lt;/<span class="k">label</span>&gt;&lt;/<span class="k">p</span>&gt;
+  &lt;<span class="k">p</span>&gt;&lt;<span class="k">label</span>&gt;Password &lt;<span class="k">input</span> type=<span class="s">&quot;password&quot;</span> name=<span class="s">&quot;pass&quot;</span>
+    autocomplete=<span class="s">&quot;current-password&quot;</span> required&gt;&lt;/<span class="k">label</span>&gt;&lt;/<span class="k">p</span>&gt;
+  &lt;<span class="k">button</span>&gt;Log in&lt;/<span class="k">button</span>&gt;
+&lt;/<span class="k">form</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:119px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;!-- POST, so the password does not show in the address --&gt;
+&lt;form action=&quot;/login&quot; method=&quot;post&quot;&gt;
+  &lt;p&gt;&lt;label&gt;User &lt;input name=&quot;user&quot; autocomplete=&quot;username&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;Password &lt;input type=&quot;password&quot; name=&quot;pass&quot;
+    autocomplete=&quot;current-password&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;button&gt;Log in&lt;/button&gt;
+&lt;/form&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="26"> I finished this lesson</label></article>
+<h2 class="part" id="part6"><small>Part 6</small>Page layout</h2>
+<article id="l27"><div class="num" aria-hidden="true">27</div><h3>div, span, id and class</h3>
+<p class="hi" lang="hi">div एक डिब्बा है, span line के अंदर का छोटा हिस्सा।</p>
+<p><code>&lt;div&gt;</code> is a block. It starts on a new line and takes the full width. <code>&lt;span&gt;</code> is inline: it stays inside the line. Both have no meaning of their own. They help you group things.</p>
+<p><code>class</code> is a name you can use on many elements. One element can have many classes, with spaces between them.</p>
+<p><code>id</code> is a name for only one element on the page. CSS and JavaScript use these names to find elements.</p>
+<h4>Group with names</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">style</span>&gt;
+  .card { border: 2px solid green; padding: 8px; margin-bottom: 8px; }
+  .price { color: crimson; }
+&lt;/<span class="k">style</span>&gt;
+&lt;<span class="k">div</span> class=<span class="s">&quot;card&quot;</span> id=<span class="s">&quot;offer&quot;</span>&gt;Tea &lt;<span class="k">span</span> class=<span class="s">&quot;price&quot;</span>&gt;Rs 10&lt;/<span class="k">span</span>&gt;&lt;/<span class="k">div</span>&gt;
+&lt;<span class="k">div</span> class=<span class="s">&quot;card&quot;</span>&gt;Coffee &lt;<span class="k">span</span> class=<span class="s">&quot;price&quot;</span>&gt;Rs 20&lt;/<span class="k">span</span>&gt;&lt;/<span class="k">div</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:100px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;
+  .card { border: 2px solid green; padding: 8px; margin-bottom: 8px; }
+  .price { color: crimson; }
+&lt;/style&gt;
+&lt;div class=&quot;card&quot; id=&quot;offer&quot;&gt;Tea &lt;span class=&quot;price&quot;&gt;Rs 10&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;card&quot;&gt;Coffee &lt;span class=&quot;price&quot;&gt;Rs 20&lt;/span&gt;&lt;/div&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Make only the word "free" green in a sentence.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">style</span>&gt;.good { color: green; }&lt;/<span class="k">style</span>&gt;
+&lt;<span class="k">p</span>&gt;Delivery is &lt;<span class="k">span</span> class=<span class="s">&quot;good&quot;</span>&gt;free&lt;/<span class="k">span</span>&gt; today.&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:50px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;.good { color: green; }&lt;/style&gt;
+&lt;p&gt;Delivery is &lt;span class=&quot;good&quot;&gt;free&lt;/span&gt; today.&lt;/p&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="27"> I finished this lesson</label></article>
+<article id="l28"><div class="num" aria-hidden="true">28</div><h3>header, nav, main and footer</h3>
+<p class="hi" lang="hi">इन tags से page के बड़े हिस्से साफ़ पता चलते हैं।</p>
+<p>You can build a page only with <code>&lt;div&gt;</code>, but tags with a meaning are better. Search engines and screen readers understand them. This is called semantic HTML.</p>
+<p><code>&lt;header&gt;</code> is the top part. <code>&lt;nav&gt;</code> holds the main links. <code>&lt;main&gt;</code> is the main content, and a page shows only one. <code>&lt;footer&gt;</code> is the last part.</p>
+<p>These tags do not change the look. You add the style with CSS.</p>
+<h4>Parts of a page</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">header</span>&gt;
+  &lt;<span class="k">h1</span>&gt;Green Tea Shop&lt;/<span class="k">h1</span>&gt;
+  &lt;<span class="k">nav</span> aria-label=<span class="s">&quot;Main&quot;</span>&gt;
+    &lt;<span class="k">a</span> href=<span class="s">&quot;index.html&quot;</span>&gt;Home&lt;/<span class="k">a</span>&gt;
+    &lt;<span class="k">a</span> href=<span class="s">&quot;contact.html&quot;</span>&gt;Contact&lt;/<span class="k">a</span>&gt;
+  &lt;/<span class="k">nav</span>&gt;
+&lt;/<span class="k">header</span>&gt;
+&lt;<span class="k">main</span>&gt;
+  &lt;<span class="k">h2</span>&gt;Welcome&lt;/<span class="k">h2</span>&gt;
+  &lt;<span class="k">p</span>&gt;Fresh tea from Assam.&lt;/<span class="k">p</span>&gt;
+&lt;/<span class="k">main</span>&gt;
+&lt;<span class="k">footer</span>&gt;
+  &lt;<span class="k">p</span>&gt;<span class="n">&amp;copy;</span> 2026 Green Tea Shop&lt;/<span class="k">p</span>&gt;
+&lt;/<span class="k">footer</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:233px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;header&gt;
+  &lt;h1&gt;Green Tea Shop&lt;/h1&gt;
+  &lt;nav aria-label=&quot;Main&quot;&gt;
+    &lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;
+    &lt;a href=&quot;contact.html&quot;&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+&lt;main&gt;
+  &lt;h2&gt;Welcome&lt;/h2&gt;
+  &lt;p&gt;Fresh tea from Assam.&lt;/p&gt;
+&lt;/main&gt;
+&lt;footer&gt;
+  &lt;p&gt;&amp;copy; 2026 Green Tea Shop&lt;/p&gt;
+&lt;/footer&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Which tag is best for the links Home, Courses and Help? Write it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">nav</span> aria-label=<span class="s">&quot;Main&quot;</span>&gt;
+  &lt;<span class="k">a</span> href=<span class="s">&quot;index.html&quot;</span>&gt;Home&lt;/<span class="k">a</span>&gt;
+  &lt;<span class="k">a</span> href=<span class="s">&quot;courses.html&quot;</span>&gt;Courses&lt;/<span class="k">a</span>&gt;
+  &lt;<span class="k">a</span> href=<span class="s">&quot;help.html&quot;</span>&gt;Help&lt;/<span class="k">a</span>&gt;
+&lt;/<span class="k">nav</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:34px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;nav aria-label=&quot;Main&quot;&gt;
+  &lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;
+  &lt;a href=&quot;courses.html&quot;&gt;Courses&lt;/a&gt;
+  &lt;a href=&quot;help.html&quot;&gt;Help&lt;/a&gt;
+&lt;/nav&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="28"> I finished this lesson</label></article>
+<article id="l29"><div class="num" aria-hidden="true">29</div><h3>article, section and aside</h3>
+<p class="hi" lang="hi">article अपने आप में पूरा होता है, section page का एक हिस्सा है।</p>
+<p><code>&lt;article&gt;</code> is complete by itself, such as a news story, a blog post or a comment.</p>
+<p><code>&lt;section&gt;</code> is one topic of a page. It should have a heading.</p>
+<p><code>&lt;aside&gt;</code> is extra content, such as related links. <code>&lt;address&gt;</code> is for contact details.</p>
+<p>If no tag with a meaning fits, use <code>&lt;div&gt;</code>.</p>
+<h4>A blog page</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">main</span>&gt;
+  &lt;<span class="k">article</span>&gt;
+    &lt;<span class="k">h2</span>&gt;My first trip&lt;/<span class="k">h2</span>&gt;
+    &lt;<span class="k">p</span>&gt;Posted on &lt;<span class="k">time</span> datetime=<span class="s">&quot;2026-12-20&quot;</span>&gt;20 December 2026&lt;/<span class="k">time</span>&gt;&lt;/<span class="k">p</span>&gt;
+    &lt;<span class="k">section</span>&gt;
+      &lt;<span class="k">h3</span>&gt;The train&lt;/<span class="k">h3</span>&gt;
+      &lt;<span class="k">p</span>&gt;We left at 6 in the morning.&lt;/<span class="k">p</span>&gt;
+    &lt;/<span class="k">section</span>&gt;
+    &lt;<span class="k">section</span>&gt;
+      &lt;<span class="k">h3</span>&gt;The food&lt;/<span class="k">h3</span>&gt;
+      &lt;<span class="k">p</span>&gt;We ate hot poha.&lt;/<span class="k">p</span>&gt;
+    &lt;/<span class="k">section</span>&gt;
+  &lt;/<span class="k">article</span>&gt;
+  &lt;<span class="k">aside</span>&gt;
+    &lt;<span class="k">h2</span>&gt;Read more&lt;/<span class="k">h2</span>&gt;
+    &lt;<span class="k">a</span> href=<span class="s">&quot;trip2.html&quot;</span>&gt;My second trip&lt;/<span class="k">a</span>&gt;
+  &lt;/<span class="k">aside</span>&gt;
+&lt;/<span class="k">main</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:333px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;My first trip&lt;/h2&gt;
+    &lt;p&gt;Posted on &lt;time datetime=&quot;2026-12-20&quot;&gt;20 December 2026&lt;/time&gt;&lt;/p&gt;
+    &lt;section&gt;
+      &lt;h3&gt;The train&lt;/h3&gt;
+      &lt;p&gt;We left at 6 in the morning.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section&gt;
+      &lt;h3&gt;The food&lt;/h3&gt;
+      &lt;p&gt;We ate hot poha.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+  &lt;aside&gt;
+    &lt;h2&gt;Read more&lt;/h2&gt;
+    &lt;a href=&quot;trip2.html&quot;&gt;My second trip&lt;/a&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Write an article with a heading and one section.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">article</span>&gt;
+  &lt;<span class="k">h2</span>&gt;How to grow tulsi&lt;/<span class="k">h2</span>&gt;
+  &lt;<span class="k">section</span>&gt;
+    &lt;<span class="k">h3</span>&gt;Water&lt;/<span class="k">h3</span>&gt;
+    &lt;<span class="k">p</span>&gt;Give a little water every morning.&lt;/<span class="k">p</span>&gt;
+  &lt;/<span class="k">section</span>&gt;
+&lt;/<span class="k">article</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:142px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;article&gt;
+  &lt;h2&gt;How to grow tulsi&lt;/h2&gt;
+  &lt;section&gt;
+    &lt;h3&gt;Water&lt;/h3&gt;
+    &lt;p&gt;Give a little water every morning.&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/article&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="29"> I finished this lesson</label></article>
+<h2 class="part" id="part7"><small>Part 7</small>Next level</h2>
+<article id="l30"><div class="num" aria-hidden="true">30</div><h3>The head of a page</h3>
+<p class="hi" lang="hi">head में page की जानकारी रहती है, जो सीधे page पर नहीं दिखती।</p>
+<p>The <code>&lt;head&gt;</code> helps browsers and search engines. You have seen <code>charset</code> and <code>&lt;title&gt;</code>.</p>
+<p><code>viewport</code> makes the page fit a phone screen. Without it, the page looks very small on phones.</p>
+<p><code>&lt;link rel="icon"&gt;</code> is the small picture on the browser tab. <code>&lt;link rel="stylesheet"&gt;</code> adds a CSS file.</p>
+<p><code>theme-color</code> can change the colour of the browser bar on some phones.</p>
+<h4>A good head</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;!<span class="k">DOCTYPE</span> html&gt;
+&lt;<span class="k">html</span> lang=<span class="s">&quot;en&quot;</span>&gt;
+&lt;<span class="k">head</span>&gt;
+  &lt;<span class="k">meta</span> charset=<span class="s">&quot;utf-8&quot;</span>&gt;
+  &lt;<span class="k">meta</span> name=<span class="s">&quot;viewport&quot;</span> content=<span class="s">&quot;width=device-width, initial-scale=1&quot;</span>&gt;
+  &lt;<span class="k">title</span>&gt;Green Tea Shop, Pune&lt;/<span class="k">title</span>&gt;
+  &lt;<span class="k">meta</span> name=<span class="s">&quot;description&quot;</span> content=<span class="s">&quot;Buy fresh green tea in Pune.&quot;</span>&gt;
+  &lt;<span class="k">meta</span> name=<span class="s">&quot;theme-color&quot;</span> content=<span class="s">&quot;#0b6b57&quot;</span>&gt;
+  &lt;<span class="k">link</span> rel=<span class="s">&quot;icon&quot;</span> href=<span class="s">&quot;icon.png&quot;</span>&gt;
+  &lt;<span class="k">link</span> rel=<span class="s">&quot;stylesheet&quot;</span> href=<span class="s">&quot;style.css&quot;</span>&gt;
+&lt;/<span class="k">head</span>&gt;
+&lt;<span class="k">body</span>&gt;
+  &lt;<span class="k">h1</span>&gt;Green Tea Shop&lt;/<span class="k">h1</span>&gt;
+&lt;/<span class="k">body</span>&gt;
+&lt;/<span class="k">html</span>&gt;</code></pre><div class="out"><span>Result</span><pre tabindex="0">On the page: Green Tea Shop
+On the browser tab: Green Tea Shop, Pune</pre></div></div>
+<div class="try"><p><b>Try it:</b> Which line makes a page fit a phone screen?</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">meta</span> name=<span class="s">&quot;viewport&quot;</span> content=<span class="s">&quot;width=device-width, initial-scale=1&quot;</span>&gt;</code></pre><div class="out"><span>Result</span><pre tabindex="0">Nothing shows on the page, but the page now fits the phone.</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="30"> I finished this lesson</label></article>
+<article id="l31"><div class="num" aria-hidden="true">31</div><h3>Search and sharing</h3>
+<p class="hi" lang="hi">सही title और description से लोग आपका page आसानी से खोज पाते हैं।</p>
+<p>Search engines read your <code>&lt;title&gt;</code>, headings, text and links. Give each page its own clear title and its own <code>description</code>.</p>
+<p><code>&lt;link rel="canonical"&gt;</code> tells the main address when the same page opens from many addresses.</p>
+<p>Open Graph tags, which start with <code>og:</code>, set the title and picture that show when someone shares your link in a chat app. Use full addresses in them.</p>
+<p>Good, useful content matters most. No tag can promise the first place in search results.</p>
+<h4>Tags for search and sharing</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">title</span>&gt;Easy poha recipe in 15 minutes&lt;/<span class="k">title</span>&gt;
+&lt;<span class="k">meta</span> name=<span class="s">&quot;description&quot;</span> content=<span class="s">&quot;Make soft poha with simple steps.&quot;</span>&gt;
+&lt;<span class="k">link</span> rel=<span class="s">&quot;canonical&quot;</span> href=<span class="s">&quot;https://www.example.com/poha.html&quot;</span>&gt;
+
+&lt;<span class="k">meta</span> property=<span class="s">&quot;og:title&quot;</span> content=<span class="s">&quot;Easy poha recipe&quot;</span>&gt;
+&lt;<span class="k">meta</span> property=<span class="s">&quot;og:description&quot;</span> content=<span class="s">&quot;Ready in 15 minutes.&quot;</span>&gt;
+&lt;<span class="k">meta</span> property=<span class="s">&quot;og:image&quot;</span> content=<span class="s">&quot;https://www.example.com/poha.jpg&quot;</span>&gt;
+&lt;<span class="k">meta</span> property=<span class="s">&quot;og:url&quot;</span> content=<span class="s">&quot;https://www.example.com/poha.html&quot;</span>&gt;</code></pre><div class="out"><span>Result</span><pre tabindex="0">Nothing shows on the page itself.
+A search engine or a chat app can use this text to show a title, a short description and a picture.</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write a title and description for a page about a cycle repair shop.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">title</span>&gt;Cycle repair in Jaipur | Raju Cycles&lt;/<span class="k">title</span>&gt;
+&lt;<span class="k">meta</span> name=<span class="s">&quot;description&quot;</span> content=<span class="s">&quot;Same-day cycle repair near the station.&quot;</span>&gt;</code></pre><div class="out"><span>Result</span><pre tabindex="0">Nothing shows on the page itself. The title shows on the browser tab.</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="31"> I finished this lesson</label></article>
+<article id="l32"><div class="num" aria-hidden="true">32</div><h3>Add CSS</h3>
+<p class="hi" lang="hi">CSS से रंग, आकार और दूरी बदलते हैं।</p>
+<p>There are three ways to add CSS. A separate file is best, because many pages can use it: <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> in the head.</p>
+<p>You can also write CSS inside <code>&lt;style&gt;</code> in the head, or in a <code>style</code> attribute on one element.</p>
+<p>A CSS rule has a selector and some properties. <code>p</code> selects all paragraphs, <code>.note</code> selects a class, and <code>#top</code> selects an id.</p>
+<h4>Style a page</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">style</span>&gt;
+  body { font-family: sans-serif; }
+  h1 { color: teal; }
+  .note { background: lightyellow; padding: 10px; }
+&lt;/<span class="k">style</span>&gt;
+&lt;<span class="k">h1</span>&gt;Class notes&lt;/<span class="k">h1</span>&gt;
+&lt;<span class="k">p</span> class=<span class="s">&quot;note&quot;</span>&gt;Bring your book tomorrow.&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span> style=<span class="s">&quot;font-size: 20px&quot;</span>&gt;This line is bigger.&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:181px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;
+  body { font-family: sans-serif; }
+  h1 { color: teal; }
+  .note { background: lightyellow; padding: 10px; }
+&lt;/style&gt;
+&lt;h1&gt;Class notes&lt;/h1&gt;
+&lt;p class=&quot;note&quot;&gt;Bring your book tomorrow.&lt;/p&gt;
+&lt;p style=&quot;font-size: 20px&quot;&gt;This line is bigger.&lt;/p&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Make every <code>h2</code> orange with a <code>&lt;style&gt;</code> tag.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">style</span>&gt;
+  h2 { color: darkorange; }
+&lt;/<span class="k">style</span>&gt;
+&lt;<span class="k">h2</span>&gt;Today&lt;/<span class="k">h2</span>&gt;
+&lt;<span class="k">h2</span>&gt;Tomorrow&lt;/<span class="k">h2</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:114px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;
+  h2 { color: darkorange; }
+&lt;/style&gt;
+&lt;h2&gt;Today&lt;/h2&gt;
+&lt;h2&gt;Tomorrow&lt;/h2&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="32"> I finished this lesson</label></article>
+<article id="l33"><div class="num" aria-hidden="true">33</div><h3>Add JavaScript</h3>
+<p class="hi" lang="hi">JavaScript से page user के काम पर जवाब देता है।</p>
+<p>JavaScript makes a page do things, such as change text when you tap a button.</p>
+<p>Put it in a separate file: <code>&lt;script src="app.js" defer&gt;&lt;/script&gt;</code> in the head. <code>defer</code> waits until the page has been read. You can also write code between <code>&lt;script&gt;</code> and <code>&lt;/script&gt;</code>.</p>
+<p>A <code>&lt;button&gt;</code> inside a form sends the form. For other buttons, write <code>type="button"</code>.</p>
+<h4>Count the taps</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">button</span> type=<span class="s">&quot;button&quot;</span> id=<span class="s">&quot;add&quot;</span>&gt;Tap me&lt;/<span class="k">button</span>&gt;
+&lt;<span class="k">p</span>&gt;Taps: &lt;<span class="k">span</span> id=<span class="s">&quot;count&quot;</span>&gt;0&lt;/<span class="k">span</span>&gt;&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">script</span>&gt;
+  <span class="k">let</span> count = <span class="n">0</span>;
+  document.getElementById(<span class="s">&quot;add&quot;</span>).addEventListener(<span class="s">&quot;click&quot;</span>, <span class="k">function</span> () {
+    count = count + <span class="n">1</span>;
+    document.getElementById(<span class="s">&quot;count&quot;</span>).textContent = count;
+  });
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-scripts allow-forms" style="height:83px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;add&quot;&gt;Tap me&lt;/button&gt;
+&lt;p&gt;Taps: &lt;span id=&quot;count&quot;&gt;0&lt;/span&gt;&lt;/p&gt;
+&lt;script&gt;
+  let count = 0;
+  document.getElementById(&quot;add&quot;).addEventListener(&quot;click&quot;, function () {
+    count = count + 1;
+    document.getElementById(&quot;count&quot;).textContent = count;
+  });
+&lt;/script&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Make a button that changes the text "Hello" to "Namaste".</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span> id=<span class="s">&quot;msg&quot;</span>&gt;Hello&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">button</span> type=<span class="s">&quot;button&quot;</span> id=<span class="s">&quot;change&quot;</span>&gt;Change&lt;/<span class="k">button</span>&gt;
+&lt;<span class="k">script</span>&gt;
+  document.getElementById(<span class="s">&quot;change&quot;</span>).addEventListener(<span class="s">&quot;click&quot;</span>, <span class="k">function</span> () {
+    document.getElementById(<span class="s">&quot;msg&quot;</span>).textContent = <span class="s">&quot;Namaste&quot;</span>;
+  });
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-scripts allow-forms" style="height:83px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p id=&quot;msg&quot;&gt;Hello&lt;/p&gt;
+&lt;button type=&quot;button&quot; id=&quot;change&quot;&gt;Change&lt;/button&gt;
+&lt;script&gt;
+  document.getElementById(&quot;change&quot;).addEventListener(&quot;click&quot;, function () {
+    document.getElementById(&quot;msg&quot;).textContent = &quot;Namaste&quot;;
+  });
+&lt;/script&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="33"> I finished this lesson</label></article>
+<article id="l34"><div class="num" aria-hidden="true">34</div><h3>Open and close boxes</h3>
+<p class="hi" lang="hi">details, popover और dialog से चीज़ें खुलती और बंद होती हैं।</p>
+<p><code>&lt;details&gt;</code> hides text until the user taps the <code>&lt;summary&gt;</code>. It needs no JavaScript. The answers on this page use it.</p>
+<p><code>popover</code> makes a small box that opens from a button. The button's <code>popovertarget</code> must match the <code>id</code> of the box. Tap outside the box to close it.</p>
+<p><code>&lt;dialog&gt;</code> is a window on top of the page. Open it with <code>showModal()</code> in JavaScript. A form with <code>method="dialog"</code> closes it.</p>
+<p>Popover needs a newer browser. All the main browsers have had it since 2024.</p>
+<h4>Questions and answers</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">details</span>&gt;
+  &lt;<span class="k">summary</span>&gt;When do you open?&lt;/<span class="k">summary</span>&gt;
+  &lt;<span class="k">p</span>&gt;We open at 10 am.&lt;/<span class="k">p</span>&gt;
+&lt;/<span class="k">details</span>&gt;
+&lt;<span class="k">details</span> open&gt;
+  &lt;<span class="k">summary</span>&gt;Do you deliver?&lt;/<span class="k">summary</span>&gt;
+  &lt;<span class="k">p</span>&gt;Yes, in Pune.&lt;/<span class="k">p</span>&gt;
+&lt;/<span class="k">details</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:94px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;details&gt;
+  &lt;summary&gt;When do you open?&lt;/summary&gt;
+  &lt;p&gt;We open at 10 am.&lt;/p&gt;
+&lt;/details&gt;
+&lt;details open&gt;
+  &lt;summary&gt;Do you deliver?&lt;/summary&gt;
+  &lt;p&gt;Yes, in Pune.&lt;/p&gt;
+&lt;/details&gt;"></iframe></div></div>
+<h4>A popover</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">button</span> type=<span class="s">&quot;button&quot;</span> popovertarget=<span class="s">&quot;tip&quot;</span>&gt;Show tip&lt;/<span class="k">button</span>&gt;
+&lt;<span class="k">div</span> id=<span class="s">&quot;tip&quot;</span> popover&gt;Drink water every hour.&lt;/<span class="k">div</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:110px;min-height:110px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;button type=&quot;button&quot; popovertarget=&quot;tip&quot;&gt;Show tip&lt;/button&gt;
+&lt;div id=&quot;tip&quot; popover&gt;Drink water every hour.&lt;/div&gt;"></iframe></div></div>
+<h4>A dialog</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">button</span> type=<span class="s">&quot;button&quot;</span> id=<span class="s">&quot;open&quot;</span>&gt;Delete photo&lt;/<span class="k">button</span>&gt;
+&lt;<span class="k">dialog</span> id=<span class="s">&quot;box&quot;</span>&gt;
+  &lt;<span class="k">p</span>&gt;Are you sure?&lt;/<span class="k">p</span>&gt;
+  &lt;<span class="k">form</span> method=<span class="s">&quot;dialog&quot;</span>&gt;
+    &lt;<span class="k">button</span>&gt;No&lt;/<span class="k">button</span>&gt;
+    &lt;<span class="k">button</span>&gt;Yes&lt;/<span class="k">button</span>&gt;
+  &lt;/<span class="k">form</span>&gt;
+&lt;/<span class="k">dialog</span>&gt;
+&lt;<span class="k">script</span>&gt;
+  document.getElementById(<span class="s">&quot;open&quot;</span>).addEventListener(<span class="s">&quot;click&quot;</span>, <span class="k">function</span> () {
+    document.getElementById(<span class="s">&quot;box&quot;</span>).showModal();
+  });
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-scripts allow-forms" style="height:170px;min-height:170px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;open&quot;&gt;Delete photo&lt;/button&gt;
+&lt;dialog id=&quot;box&quot;&gt;
+  &lt;p&gt;Are you sure?&lt;/p&gt;
+  &lt;form method=&quot;dialog&quot;&gt;
+    &lt;button&gt;No&lt;/button&gt;
+    &lt;button&gt;Yes&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+&lt;script&gt;
+  document.getElementById(&quot;open&quot;).addEventListener(&quot;click&quot;, function () {
+    document.getElementById(&quot;box&quot;).showModal();
+  });
+&lt;/script&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Hide the answer of a riddle until the user taps it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">details</span>&gt;
+  &lt;<span class="k">summary</span>&gt;What has hands but cannot clap?&lt;/<span class="k">summary</span>&gt;
+  &lt;<span class="k">p</span>&gt;A clock.&lt;/<span class="k">p</span>&gt;
+&lt;/<span class="k">details</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:34px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;details&gt;
+  &lt;summary&gt;What has hands but cannot clap?&lt;/summary&gt;
+  &lt;p&gt;A clock.&lt;/p&gt;
+&lt;/details&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="34"> I finished this lesson</label></article>
+<article id="l35"><div class="num" aria-hidden="true">35</div><h3>Progress, meter and time</h3>
+<p class="hi" lang="hi">काम कितना हुआ, यह progress दिखाता है।</p>
+<p><code>&lt;progress&gt;</code> shows how much of a task is finished. Without a <code>value</code>, it shows that work is going on.</p>
+<p><code>&lt;meter&gt;</code> shows an amount in a known range, such as battery or marks. <code>low</code>, <code>high</code> and <code>optimum</code> can change its colour.</p>
+<p><code>&lt;time&gt;</code> gives a date in a form that computers understand. People see the text inside it.</p>
+<p><code>&lt;output&gt;</code> is for the result of a calculation.</p>
+<h4>Three small tags</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span>&gt;&lt;<span class="k">label</span>&gt;Download &lt;<span class="k">progress</span> value=<span class="s">&quot;60&quot;</span> max=<span class="s">&quot;100&quot;</span>&gt;60%&lt;/<span class="k">progress</span>&gt;&lt;/<span class="k">label</span>&gt;&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;&lt;<span class="k">label</span>&gt;Battery &lt;<span class="k">meter</span> value=<span class="s">&quot;0.2&quot;</span> min=<span class="s">&quot;0&quot;</span> max=<span class="s">&quot;1&quot;</span> low=<span class="s">&quot;0.3&quot;</span> high=<span class="s">&quot;0.7&quot;</span> optimum=<span class="s">&quot;1&quot;</span>&gt;20%&lt;/<span class="k">meter</span>&gt;&lt;/<span class="k">label</span>&gt;&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;Class starts on &lt;<span class="k">time</span> datetime=<span class="s">&quot;2027-01-05T10:00&quot;</span>&gt;5 January, 10 am&lt;/<span class="k">time</span>&gt;.&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:118px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p&gt;&lt;label&gt;Download &lt;progress value=&quot;60&quot; max=&quot;100&quot;&gt;60%&lt;/progress&gt;&lt;/label&gt;&lt;/p&gt;
+&lt;p&gt;&lt;label&gt;Battery &lt;meter value=&quot;0.2&quot; min=&quot;0&quot; max=&quot;1&quot; low=&quot;0.3&quot; high=&quot;0.7&quot; optimum=&quot;1&quot;&gt;20%&lt;/meter&gt;&lt;/label&gt;&lt;/p&gt;
+&lt;p&gt;Class starts on &lt;time datetime=&quot;2027-01-05T10:00&quot;&gt;5 January, 10 am&lt;/time&gt;.&lt;/p&gt;"></iframe></div></div>
+<h4>Show a total</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">form</span> id=<span class="s">&quot;sum&quot;</span>&gt;
+  &lt;<span class="k">input</span> type=<span class="s">&quot;number&quot;</span> id=<span class="s">&quot;a&quot;</span> value=<span class="s">&quot;5&quot;</span> aria-label=<span class="s">&quot;First number&quot;</span>&gt; +
+  &lt;<span class="k">input</span> type=<span class="s">&quot;number&quot;</span> id=<span class="s">&quot;b&quot;</span> value=<span class="s">&quot;7&quot;</span> aria-label=<span class="s">&quot;Second number&quot;</span>&gt; =
+  &lt;<span class="k">output</span> id=<span class="s">&quot;total&quot;</span> for=<span class="s">&quot;a b&quot;</span>&gt;12&lt;/<span class="k">output</span>&gt;
+&lt;/<span class="k">form</span>&gt;
+&lt;<span class="k">script</span>&gt;
+  document.getElementById(<span class="s">&quot;sum&quot;</span>).addEventListener(<span class="s">&quot;input&quot;</span>, <span class="k">function</span> () {
+    <span class="k">const</span> a = Number(document.getElementById(<span class="s">&quot;a&quot;</span>).value);
+    <span class="k">const</span> b = Number(document.getElementById(<span class="s">&quot;b&quot;</span>).value);
+    document.getElementById(<span class="s">&quot;total&quot;</span>).textContent = a + b;
+  });
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-scripts allow-forms" style="height:62px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;form id=&quot;sum&quot;&gt;
+  &lt;input type=&quot;number&quot; id=&quot;a&quot; value=&quot;5&quot; aria-label=&quot;First number&quot;&gt; +
+  &lt;input type=&quot;number&quot; id=&quot;b&quot; value=&quot;7&quot; aria-label=&quot;Second number&quot;&gt; =
+  &lt;output id=&quot;total&quot; for=&quot;a b&quot;&gt;12&lt;/output&gt;
+&lt;/form&gt;
+&lt;script&gt;
+  document.getElementById(&quot;sum&quot;).addEventListener(&quot;input&quot;, function () {
+    const a = Number(document.getElementById(&quot;a&quot;).value);
+    const b = Number(document.getElementById(&quot;b&quot;).value);
+    document.getElementById(&quot;total&quot;).textContent = a + b;
+  });
+&lt;/script&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Show that 7 of 10 lessons are finished.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">label</span>&gt;Lessons &lt;<span class="k">progress</span> value=<span class="s">&quot;7&quot;</span> max=<span class="s">&quot;10&quot;</span>&gt;7 of 10&lt;/<span class="k">progress</span>&gt;&lt;/<span class="k">label</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:34px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;label&gt;Lessons &lt;progress value=&quot;7&quot; max=&quot;10&quot;&gt;7 of 10&lt;/progress&gt;&lt;/label&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="35"> I finished this lesson</label></article>
+<article id="l36"><div class="num" aria-hidden="true">36</div><h3>Pages for everyone</h3>
+<p class="hi" lang="hi">ऐसा page बनाएँ जिसे हर कोई इस्तेमाल कर सके।</p>
+<p>Some people use a screen reader, which reads the page aloud. Some use only a keyboard. Making pages that work for them is called accessibility.</p>
+<p>Simple rules: use the right tag, put <code>alt</code> on pictures, give every input a label, keep headings in order, and set <code>lang</code>. Do not use only colour to give a message.</p>
+<p>Use <code>&lt;button&gt;</code> for actions and <code>&lt;a&gt;</code> for links. A <code>&lt;div&gt;</code> with a click does not work with the keyboard.</p>
+<p><code>aria-label</code> gives a name when there is no text, for example on an icon button. Use ARIA only when plain HTML cannot do the job.</p>
+<p>Test it: put the phone away and use only the Tab and Enter keys on a computer.</p>
+<h4>Easy to use for all</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">a</span> href=<span class="s">&quot;#main&quot;</span>&gt;Skip to content&lt;/<span class="k">a</span>&gt;
+&lt;<span class="k">nav</span> aria-label=<span class="s">&quot;Main&quot;</span>&gt;&lt;<span class="k">a</span> href=<span class="s">&quot;index.html&quot;</span>&gt;Home&lt;/<span class="k">a</span>&gt;&lt;/<span class="k">nav</span>&gt;
+&lt;<span class="k">main</span> id=<span class="s">&quot;main&quot;</span>&gt;
+  &lt;<span class="k">h1</span>&gt;Contact&lt;/<span class="k">h1</span>&gt;
+  &lt;<span class="k">button</span> type=<span class="s">&quot;button&quot;</span> aria-label=<span class="s">&quot;Close&quot;</span>&gt;✕&lt;/<span class="k">button</span>&gt;
+  &lt;<span class="k">p</span> lang=<span class="s">&quot;hi&quot;</span>&gt;धन्यवाद&lt;/<span class="k">p</span>&gt;
+  &lt;<span class="k">p</span>&gt;&lt;<span class="k">label</span> for=<span class="s">&quot;mail&quot;</span>&gt;Email&lt;/<span class="k">label</span>&gt;
+  &lt;<span class="k">input</span> id=<span class="s">&quot;mail&quot;</span> type=<span class="s">&quot;email&quot;</span> aria-describedby=<span class="s">&quot;help&quot;</span>&gt;&lt;/<span class="k">p</span>&gt;
+  &lt;<span class="k">p</span> id=<span class="s">&quot;help&quot;</span>&gt;We will not share your email.&lt;/<span class="k">p</span>&gt;
+&lt;/<span class="k">main</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:266px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;a href=&quot;#main&quot;&gt;Skip to content&lt;/a&gt;
+&lt;nav aria-label=&quot;Main&quot;&gt;&lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;/nav&gt;
+&lt;main id=&quot;main&quot;&gt;
+  &lt;h1&gt;Contact&lt;/h1&gt;
+  &lt;button type=&quot;button&quot; aria-label=&quot;Close&quot;&gt;✕&lt;/button&gt;
+  &lt;p lang=&quot;hi&quot;&gt;धन्यवाद&lt;/p&gt;
+  &lt;p&gt;&lt;label for=&quot;mail&quot;&gt;Email&lt;/label&gt;
+  &lt;input id=&quot;mail&quot; type=&quot;email&quot; aria-describedby=&quot;help&quot;&gt;&lt;/p&gt;
+  &lt;p id=&quot;help&quot;&gt;We will not share your email.&lt;/p&gt;
+&lt;/main&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Fix this code: <code>&lt;div onclick="save()"&gt;Save&lt;/div&gt;</code></p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">button</span> type=<span class="s">&quot;button&quot;</span> onclick=<span class="s">&quot;save()&quot;</span>&gt;Save&lt;/<span class="k">button</span>&gt;</code></pre><div class="out"><span>Result</span><pre tabindex="0">A real Save button. It works with touch, a mouse and the Enter key on a keyboard.</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="36"> I finished this lesson</label></article>
+<article id="l37"><div class="num" aria-hidden="true">37</div><h3>Draw with SVG</h3>
+<p class="hi" lang="hi">SVG से आकार बनते हैं, जो बड़ा करने पर भी साफ़ रहते हैं।</p>
+<p>SVG draws shapes with tags. The picture stays sharp at any size, so it is good for icons and logos.</p>
+<p><code>viewBox="0 0 100 100"</code> sets the drawing area. <code>x</code> goes right and <code>y</code> goes down. Common shapes are <code>&lt;rect&gt;</code>, <code>&lt;circle&gt;</code>, <code>&lt;line&gt;</code>, <code>&lt;path&gt;</code> and <code>&lt;text&gt;</code>.</p>
+<p>Shapes that come later are drawn on top. Add <code>role="img"</code> and a label, so screen readers can describe the picture.</p>
+<p>For drawing with JavaScript, such as games, there is also <code>&lt;canvas&gt;</code>.</p>
+<h4>Draw a sun and a house</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">svg</span> viewBox=<span class="s">&quot;0 0 200 120&quot;</span> width=<span class="s">&quot;200&quot;</span> height=<span class="s">&quot;120&quot;</span> role=<span class="s">&quot;img&quot;</span> aria-label=<span class="s">&quot;A house and the sun&quot;</span>&gt;
+  &lt;<span class="k">rect</span> width=<span class="s">&quot;200&quot;</span> height=<span class="s">&quot;120&quot;</span> fill=<span class="s">&quot;lightblue&quot;</span>/&gt;
+  &lt;<span class="k">circle</span> cx=<span class="s">&quot;165&quot;</span> cy=<span class="s">&quot;30&quot;</span> r=<span class="s">&quot;16&quot;</span> fill=<span class="s">&quot;gold&quot;</span>/&gt;
+  &lt;<span class="k">rect</span> x=<span class="s">&quot;50&quot;</span> y=<span class="s">&quot;60&quot;</span> width=<span class="s">&quot;70&quot;</span> height=<span class="s">&quot;60&quot;</span> fill=<span class="s">&quot;peru&quot;</span>/&gt;
+  &lt;<span class="k">path</span> d=<span class="s">&quot;M40 60 L85 25 L130 60 Z&quot;</span> fill=<span class="s">&quot;brown&quot;</span>/&gt;
+  &lt;<span class="k">rect</span> x=<span class="s">&quot;75&quot;</span> y=<span class="s">&quot;85&quot;</span> width=<span class="s">&quot;20&quot;</span> height=<span class="s">&quot;35&quot;</span> fill=<span class="s">&quot;white&quot;</span>/&gt;
+&lt;/<span class="k">svg</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:140px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;svg viewBox=&quot;0 0 200 120&quot; width=&quot;200&quot; height=&quot;120&quot; role=&quot;img&quot; aria-label=&quot;A house and the sun&quot;&gt;
+  &lt;rect width=&quot;200&quot; height=&quot;120&quot; fill=&quot;lightblue&quot;/&gt;
+  &lt;circle cx=&quot;165&quot; cy=&quot;30&quot; r=&quot;16&quot; fill=&quot;gold&quot;/&gt;
+  &lt;rect x=&quot;50&quot; y=&quot;60&quot; width=&quot;70&quot; height=&quot;60&quot; fill=&quot;peru&quot;/&gt;
+  &lt;path d=&quot;M40 60 L85 25 L130 60 Z&quot; fill=&quot;brown&quot;/&gt;
+  &lt;rect x=&quot;75&quot; y=&quot;85&quot; width=&quot;20&quot; height=&quot;35&quot; fill=&quot;white&quot;/&gt;
+&lt;/svg&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Draw a red circle in the middle of a 100 by 100 area.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">svg</span> viewBox=<span class="s">&quot;0 0 100 100&quot;</span> width=<span class="s">&quot;100&quot;</span> height=<span class="s">&quot;100&quot;</span> role=<span class="s">&quot;img&quot;</span> aria-label=<span class="s">&quot;Red circle&quot;</span>&gt;
+  &lt;<span class="k">circle</span> cx=<span class="s">&quot;50&quot;</span> cy=<span class="s">&quot;50&quot;</span> r=<span class="s">&quot;30&quot;</span> fill=<span class="s">&quot;red&quot;</span>/&gt;
+&lt;/<span class="k">svg</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:120px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;svg viewBox=&quot;0 0 100 100&quot; width=&quot;100&quot; height=&quot;100&quot; role=&quot;img&quot; aria-label=&quot;Red circle&quot;&gt;
+  &lt;circle cx=&quot;50&quot; cy=&quot;50&quot; r=&quot;30&quot; fill=&quot;red&quot;/&gt;
+&lt;/svg&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="37"> I finished this lesson</label></article>
+<article id="l38"><div class="num" aria-hidden="true">38</div><h3>Data attributes and template</h3>
+<p class="hi" lang="hi">data- से element पर अपनी जानकारी रखें। template से एक जैसा HTML बार-बार बनाएँ।</p>
+<p>You can keep your own data on an element with a name that starts with <code>data-</code>. JavaScript reads <code>data-price</code> as <code>dataset.price</code>.</p>
+<p><code>&lt;template&gt;</code> holds HTML that does not show on the page. JavaScript copies it and fills it. This is useful for lists of products or messages.</p>
+<p>Use <code>textContent</code> to put text in the page. If you put text from users in <code>innerHTML</code>, an attacker could add harmful code.</p>
+<h4>Read your own data</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">button</span> type=<span class="s">&quot;button&quot;</span> id=<span class="s">&quot;buy&quot;</span> data-item=<span class="s">&quot;Pen&quot;</span> data-price=<span class="s">&quot;10&quot;</span>&gt;Buy&lt;/<span class="k">button</span>&gt;
+&lt;<span class="k">p</span> id=<span class="s">&quot;info&quot;</span>&gt;Tap Buy&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">script</span>&gt;
+  <span class="k">const</span> buy = document.getElementById(<span class="s">&quot;buy&quot;</span>);
+  buy.addEventListener(<span class="s">&quot;click&quot;</span>, <span class="k">function</span> () {
+    document.getElementById(<span class="s">&quot;info&quot;</span>).textContent =
+      buy.dataset.item + <span class="s">&quot; costs Rs &quot;</span> + buy.dataset.price;
+  });
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-scripts allow-forms" style="height:83px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;button type=&quot;button&quot; id=&quot;buy&quot; data-item=&quot;Pen&quot; data-price=&quot;10&quot;&gt;Buy&lt;/button&gt;
+&lt;p id=&quot;info&quot;&gt;Tap Buy&lt;/p&gt;
+&lt;script&gt;
+  const buy = document.getElementById(&quot;buy&quot;);
+  buy.addEventListener(&quot;click&quot;, function () {
+    document.getElementById(&quot;info&quot;).textContent =
+      buy.dataset.item + &quot; costs Rs &quot; + buy.dataset.price;
+  });
+&lt;/script&gt;"></iframe></div></div>
+<h4>Copy a template</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">ul</span> id=<span class="s">&quot;list&quot;</span>&gt;&lt;/<span class="k">ul</span>&gt;
+&lt;<span class="k">template</span> id=<span class="s">&quot;row&quot;</span>&gt;
+  &lt;<span class="k">li</span>&gt;&lt;<span class="k">b</span>&gt;&lt;/<span class="k">b</span>&gt; &lt;<span class="k">span</span>&gt;&lt;/<span class="k">span</span>&gt;&lt;/<span class="k">li</span>&gt;
+&lt;/<span class="k">template</span>&gt;
+&lt;<span class="k">script</span>&gt;
+  <span class="k">const</span> items = [[<span class="s">&quot;Tea&quot;</span>, <span class="s">&quot;Rs 10&quot;</span>], [<span class="s">&quot;Samosa&quot;</span>, <span class="s">&quot;Rs 15&quot;</span>]];
+  <span class="k">for</span> (<span class="k">const</span> [name, price] <span class="k">of</span> items) {
+    <span class="k">const</span> copy = document.getElementById(<span class="s">&quot;row&quot;</span>).content.cloneNode(<span class="k">true</span>);
+    copy.querySelector(<span class="s">&quot;b&quot;</span>).textContent = name;
+    copy.querySelector(<span class="s">&quot;span&quot;</span>).textContent = price;
+    document.getElementById(<span class="s">&quot;list&quot;</span>).append(copy);
+  }
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-scripts allow-forms" style="height:72px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;ul id=&quot;list&quot;&gt;&lt;/ul&gt;
+&lt;template id=&quot;row&quot;&gt;
+  &lt;li&gt;&lt;b&gt;&lt;/b&gt; &lt;span&gt;&lt;/span&gt;&lt;/li&gt;
+&lt;/template&gt;
+&lt;script&gt;
+  const items = [[&quot;Tea&quot;, &quot;Rs 10&quot;], [&quot;Samosa&quot;, &quot;Rs 15&quot;]];
+  for (const [name, price] of items) {
+    const copy = document.getElementById(&quot;row&quot;).content.cloneNode(true);
+    copy.querySelector(&quot;b&quot;).textContent = name;
+    copy.querySelector(&quot;span&quot;).textContent = price;
+    document.getElementById(&quot;list&quot;).append(copy);
+  }
+&lt;/script&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Store the marks 85 on a paragraph and show them with JavaScript.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span> id=<span class="s">&quot;student&quot;</span> data-marks=<span class="s">&quot;85&quot;</span>&gt;Asha&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">script</span>&gt;
+  <span class="k">const</span> p = document.getElementById(<span class="s">&quot;student&quot;</span>);
+  p.textContent = p.textContent + <span class="s">&quot;: &quot;</span> + p.dataset.marks;
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-scripts allow-forms" style="height:54px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p id=&quot;student&quot; data-marks=&quot;85&quot;&gt;Asha&lt;/p&gt;
+&lt;script&gt;
+  const p = document.getElementById(&quot;student&quot;);
+  p.textContent = p.textContent + &quot;: &quot; + p.dataset.marks;
+&lt;/script&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="38"> I finished this lesson</label></article>
+<article id="l39"><div class="num" aria-hidden="true">39</div><h3>Make pages fast</h3>
+<p class="hi" lang="hi">छोटी files और lazy loading से page जल्दी खुलता है।</p>
+<p>Many people use slow mobile internet, so keep pages light. Pictures are usually the heaviest part. Make them smaller before you upload them.</p>
+<p><code>loading="lazy"</code> loads a picture only when the user comes near it. Do not use it for the first picture on the screen.</p>
+<p>Always give <code>width</code> and <code>height</code>, so the page does not jump. Use <code>defer</code> on scripts, so they do not stop the page from showing.</p>
+<p><code>preload</code> asks the browser to get an important file early. Use it for very few files.</p>
+<h4>A light page</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">head</span>&gt;
+  &lt;<span class="k">meta</span> charset=<span class="s">&quot;utf-8&quot;</span>&gt;
+  &lt;<span class="k">title</span>&gt;Fast page&lt;/<span class="k">title</span>&gt;
+  &lt;<span class="k">link</span> rel=<span class="s">&quot;preload&quot;</span> href=<span class="s">&quot;top.webp&quot;</span> as=<span class="s">&quot;image&quot;</span>&gt;
+  &lt;<span class="k">link</span> rel=<span class="s">&quot;stylesheet&quot;</span> href=<span class="s">&quot;style.css&quot;</span>&gt;
+  &lt;<span class="k">script</span> src=<span class="s">&quot;app.js&quot;</span> defer&gt;&lt;/<span class="k">script</span>&gt;
+&lt;/<span class="k">head</span>&gt;
+&lt;<span class="k">body</span>&gt;
+  &lt;<span class="k">img</span> src=<span class="s">&quot;top.webp&quot;</span> alt=<span class="s">&quot;Our shop&quot;</span> width=<span class="s">&quot;600&quot;</span> height=<span class="s">&quot;300&quot;</span> fetchpriority=<span class="s">&quot;high&quot;</span>&gt;
+  &lt;<span class="k">p</span>&gt;Long text here.&lt;/<span class="k">p</span>&gt;
+  &lt;<span class="k">img</span> src=<span class="s">&quot;map.webp&quot;</span> alt=<span class="s">&quot;Map to our shop&quot;</span> width=<span class="s">&quot;600&quot;</span> height=<span class="s">&quot;300&quot;</span> loading=<span class="s">&quot;lazy&quot;</span>&gt;
+&lt;/<span class="k">body</span>&gt;</code></pre><div class="out"><span>Result</span><pre tabindex="0">The top picture loads first.
+The map can wait until the user scrolls near it.
+The script runs after the page has been read.</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write an image tag for a picture at the bottom of a long page.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">img</span> src=<span class="s">&quot;river.jpg&quot;</span> alt=<span class="s">&quot;A river between green hills&quot;</span> width=<span class="s">&quot;240&quot;</span> height=<span class="s">&quot;140&quot;</span> loading=<span class="s">&quot;lazy&quot;</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:160px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 240 140&#x27;%3E%3Crect width=&#x27;240&#x27; height=&#x27;140&#x27; fill=&#x27;%23bfe3ee&#x27;/%3E%3Ccircle cx=&#x27;195&#x27; cy=&#x27;30&#x27; r=&#x27;14&#x27; fill=&#x27;%23f2b632&#x27;/%3E%3Cpath d=&#x27;M0 90 60 35 120 85 170 45 240 90V140H0Z&#x27; fill=&#x27;%234d9a6a&#x27;/%3E%3Cpath d=&#x27;M112 80C140 95 80 110 60 140H180C150 115 150 95 124 80Z&#x27; fill=&#x27;%233f8fc0&#x27;/%3E%3C/svg%3E&quot; alt=&quot;A river between green hills&quot; width=&quot;240&quot; height=&quot;140&quot; loading=&quot;lazy&quot;&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="39"> I finished this lesson</label></article>
+<article id="l40"><div class="num" aria-hidden="true">40</div><h3>Find and fix mistakes</h3>
+<p class="hi" lang="hi">Browser गलती पर error नहीं दिखाता, इसलिए code खुद जाँचें।</p>
+<p>HTML does not stop when you make a mistake. The browser guesses what you want, and the page may look wrong.</p>
+<p>Common mistakes: a missing closing tag, a missing quote mark, the same <code>id</code> twice, a wrong file name, and a <code>&lt;div&gt;</code> inside a <code>&lt;p&gt;</code>.</p>
+<p>Paste your page in the free checker at validator.w3.org. It lists the mistakes with line numbers.</p>
+<p>On a computer, right-click the page and choose Inspect. You can see the HTML the browser really made. The Console tab shows JavaScript errors and missing files.</p>
+<h4>One missing slash</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span>&gt;This is &lt;<span class="k">b</span>&gt;bold&lt;<span class="k">b</span>&gt; text.&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;Why is this line bold too?&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:84px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p&gt;This is &lt;b&gt;bold&lt;b&gt; text.&lt;/p&gt;
+&lt;p&gt;Why is this line bold too?&lt;/p&gt;"></iframe></div></div>
+<h4>The correct code</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span>&gt;This is &lt;<span class="k">b</span>&gt;bold&lt;/<span class="k">b</span>&gt; text.&lt;/<span class="k">p</span>&gt;
+&lt;<span class="k">p</span>&gt;This line is normal.&lt;/<span class="k">p</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:84px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;p&gt;This is &lt;b&gt;bold&lt;/b&gt; text.&lt;/p&gt;
+&lt;p&gt;This line is normal.&lt;/p&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Find two mistakes: <code>&lt;img src="river.jpg alt="River&gt;</code></p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c">&lt;!-- Two quote marks were missing: after river.jpg and after River --&gt;</span>
+&lt;<span class="k">img</span> src=<span class="s">&quot;river.jpg&quot;</span> alt=<span class="s">&quot;River&quot;</span> width=<span class="s">&quot;240&quot;</span> height=<span class="s">&quot;140&quot;</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:160px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;!-- Two quote marks were missing: after river.jpg and after River --&gt;
+&lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 240 140&#x27;%3E%3Crect width=&#x27;240&#x27; height=&#x27;140&#x27; fill=&#x27;%23bfe3ee&#x27;/%3E%3Ccircle cx=&#x27;195&#x27; cy=&#x27;30&#x27; r=&#x27;14&#x27; fill=&#x27;%23f2b632&#x27;/%3E%3Cpath d=&#x27;M0 90 60 35 120 85 170 45 240 90V140H0Z&#x27; fill=&#x27;%234d9a6a&#x27;/%3E%3Cpath d=&#x27;M112 80C140 95 80 110 60 140H180C150 115 150 95 124 80Z&#x27; fill=&#x27;%233f8fc0&#x27;/%3E%3C/svg%3E&quot; alt=&quot;River&quot; width=&quot;240&quot; height=&quot;140&quot;&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="40"> I finished this lesson</label></article>
+<h2 class="part" id="part8"><small>Part 8</small>Build projects</h2>
+<article id="l41"><div class="num" aria-hidden="true">41</div><h3>Project: my profile page</h3>
+<p class="hi" lang="hi">अब तक सीखे tags से अपना profile page बनाएँ।</p>
+<p>This page uses headings, a picture, lists, a table, links and a little CSS. Save it as <code>index.html</code>, then change the name and details to your own.</p>
+<p>Do not put your home address or personal phone number on a public page.</p>
+<h4>The full page</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;!<span class="k">DOCTYPE</span> html&gt;
+&lt;<span class="k">html</span> lang=<span class="s">&quot;en&quot;</span>&gt;
+&lt;<span class="k">head</span>&gt;
+  &lt;<span class="k">meta</span> charset=<span class="s">&quot;utf-8&quot;</span>&gt;
+  &lt;<span class="k">meta</span> name=<span class="s">&quot;viewport&quot;</span> content=<span class="s">&quot;width=device-width, initial-scale=1&quot;</span>&gt;
+  &lt;<span class="k">title</span>&gt;Asha Verma, web learner&lt;/<span class="k">title</span>&gt;
+  &lt;<span class="k">meta</span> name=<span class="s">&quot;description&quot;</span> content=<span class="s">&quot;Profile of Asha Verma, who is learning web development.&quot;</span>&gt;
+  &lt;<span class="k">style</span>&gt;
+    body { font-family: sans-serif; line-height: 1.6; max-width: 600px; margin: auto; padding: 16px; }
+    header, footer { text-align: center; }
+    nav a { margin: 0 6px; }
+    img { max-width: 100%; height: auto; border-radius: 10px; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid gray; padding: 6px 10px; text-align: left; }
+  &lt;/<span class="k">style</span>&gt;
+&lt;/<span class="k">head</span>&gt;
+&lt;<span class="k">body</span>&gt;
+  &lt;<span class="k">header</span>&gt;
+    &lt;<span class="k">h1</span>&gt;Asha Verma&lt;/<span class="k">h1</span>&gt;
+    &lt;<span class="k">p</span>&gt;I am learning to build websites.&lt;/<span class="k">p</span>&gt;
+    &lt;<span class="k">nav</span> aria-label=<span class="s">&quot;Main&quot;</span>&gt;
+      &lt;<span class="k">a</span> href=<span class="s">&quot;#about&quot;</span>&gt;About&lt;/<span class="k">a</span>&gt;
+      &lt;<span class="k">a</span> href=<span class="s">&quot;#skills&quot;</span>&gt;Skills&lt;/<span class="k">a</span>&gt;
+      &lt;<span class="k">a</span> href=<span class="s">&quot;#contact&quot;</span>&gt;Contact&lt;/<span class="k">a</span>&gt;
+    &lt;/<span class="k">nav</span>&gt;
+  &lt;/<span class="k">header</span>&gt;
+  &lt;<span class="k">main</span>&gt;
+    &lt;<span class="k">section</span> id=<span class="s">&quot;about&quot;</span>&gt;
+      &lt;<span class="k">h2</span>&gt;About me&lt;/<span class="k">h2</span>&gt;
+      &lt;<span class="k">img</span> src=<span class="s">&quot;river.jpg&quot;</span> alt=<span class="s">&quot;A river between green hills&quot;</span> width=<span class="s">&quot;240&quot;</span> height=<span class="s">&quot;140&quot;</span>&gt;
+      &lt;<span class="k">p</span>&gt;I live in Pune. I like rivers, books and &lt;<span class="k">strong</span>&gt;clean code&lt;/<span class="k">strong</span>&gt;.&lt;/<span class="k">p</span>&gt;
+    &lt;/<span class="k">section</span>&gt;
+    &lt;<span class="k">section</span> id=<span class="s">&quot;skills&quot;</span>&gt;
+      &lt;<span class="k">h2</span>&gt;My skills&lt;/<span class="k">h2</span>&gt;
+      &lt;<span class="k">table</span>&gt;
+        &lt;<span class="k">tr</span>&gt;&lt;<span class="k">th</span> scope=<span class="s">&quot;col&quot;</span>&gt;Skill&lt;/<span class="k">th</span>&gt;&lt;<span class="k">th</span> scope=<span class="s">&quot;col&quot;</span>&gt;Level&lt;/<span class="k">th</span>&gt;&lt;/<span class="k">tr</span>&gt;
+        &lt;<span class="k">tr</span>&gt;&lt;<span class="k">td</span>&gt;HTML&lt;/<span class="k">td</span>&gt;&lt;<span class="k">td</span>&gt;Good&lt;/<span class="k">td</span>&gt;&lt;/<span class="k">tr</span>&gt;
+        &lt;<span class="k">tr</span>&gt;&lt;<span class="k">td</span>&gt;CSS&lt;/<span class="k">td</span>&gt;&lt;<span class="k">td</span>&gt;Learning&lt;/<span class="k">td</span>&gt;&lt;/<span class="k">tr</span>&gt;
+      &lt;/<span class="k">table</span>&gt;
+      &lt;<span class="k">h3</span>&gt;My goals&lt;/<span class="k">h3</span>&gt;
+      &lt;<span class="k">ol</span>&gt;
+        &lt;<span class="k">li</span>&gt;Finish this course&lt;/<span class="k">li</span>&gt;
+        &lt;<span class="k">li</span>&gt;Learn CSS&lt;/<span class="k">li</span>&gt;
+        &lt;<span class="k">li</span>&gt;Build a site for a shop&lt;/<span class="k">li</span>&gt;
+      &lt;/<span class="k">ol</span>&gt;
+    &lt;/<span class="k">section</span>&gt;
+    &lt;<span class="k">section</span> id=<span class="s">&quot;contact&quot;</span>&gt;
+      &lt;<span class="k">h2</span>&gt;Contact&lt;/<span class="k">h2</span>&gt;
+      &lt;<span class="k">p</span>&gt;&lt;<span class="k">a</span> href=<span class="s">&quot;mailto:asha@example.com&quot;</span>&gt;Send me an email&lt;/<span class="k">a</span>&gt;&lt;/<span class="k">p</span>&gt;
+    &lt;/<span class="k">section</span>&gt;
+  &lt;/<span class="k">main</span>&gt;
+  &lt;<span class="k">footer</span>&gt;
+    &lt;<span class="k">p</span>&gt;<span class="n">&amp;copy;</span> 2026 Asha Verma&lt;/<span class="k">p</span>&gt;
+  &lt;/<span class="k">footer</span>&gt;
+&lt;/<span class="k">body</span>&gt;
+&lt;/<span class="k">html</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:987px" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;base target=&quot;_blank&quot;&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Asha Verma, web learner&lt;/title&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;Profile of Asha Verma, who is learning web development.&quot;&gt;
+  &lt;style&gt;
+    body { font-family: sans-serif; line-height: 1.6; max-width: 600px; margin: auto; padding: 16px; }
+    header, footer { text-align: center; }
+    nav a { margin: 0 6px; }
+    img { max-width: 100%; height: auto; border-radius: 10px; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid gray; padding: 6px 10px; text-align: left; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Asha Verma&lt;/h1&gt;
+    &lt;p&gt;I am learning to build websites.&lt;/p&gt;
+    &lt;nav aria-label=&quot;Main&quot;&gt;
+      &lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt;
+      &lt;a href=&quot;#skills&quot;&gt;Skills&lt;/a&gt;
+      &lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;section id=&quot;about&quot;&gt;
+      &lt;h2&gt;About me&lt;/h2&gt;
+      &lt;img src=&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 240 140&#x27;%3E%3Crect width=&#x27;240&#x27; height=&#x27;140&#x27; fill=&#x27;%23bfe3ee&#x27;/%3E%3Ccircle cx=&#x27;195&#x27; cy=&#x27;30&#x27; r=&#x27;14&#x27; fill=&#x27;%23f2b632&#x27;/%3E%3Cpath d=&#x27;M0 90 60 35 120 85 170 45 240 90V140H0Z&#x27; fill=&#x27;%234d9a6a&#x27;/%3E%3Cpath d=&#x27;M112 80C140 95 80 110 60 140H180C150 115 150 95 124 80Z&#x27; fill=&#x27;%233f8fc0&#x27;/%3E%3C/svg%3E&quot; alt=&quot;A river between green hills&quot; width=&quot;240&quot; height=&quot;140&quot;&gt;
+      &lt;p&gt;I live in Pune. I like rivers, books and &lt;strong&gt;clean code&lt;/strong&gt;.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section id=&quot;skills&quot;&gt;
+      &lt;h2&gt;My skills&lt;/h2&gt;
+      &lt;table&gt;
+        &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Skill&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Level&lt;/th&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;td&gt;Good&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;CSS&lt;/td&gt;&lt;td&gt;Learning&lt;/td&gt;&lt;/tr&gt;
+      &lt;/table&gt;
+      &lt;h3&gt;My goals&lt;/h3&gt;
+      &lt;ol&gt;
+        &lt;li&gt;Finish this course&lt;/li&gt;
+        &lt;li&gt;Learn CSS&lt;/li&gt;
+        &lt;li&gt;Build a site for a shop&lt;/li&gt;
+      &lt;/ol&gt;
+    &lt;/section&gt;
+    &lt;section id=&quot;contact&quot;&gt;
+      &lt;h2&gt;Contact&lt;/h2&gt;
+      &lt;p&gt;&lt;a href=&quot;mailto:asha@example.com&quot;&gt;Send me an email&lt;/a&gt;&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 Asha Verma&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Add a "My hobbies" section with a list of two things.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">section</span> id=<span class="s">&quot;hobbies&quot;</span>&gt;
+  &lt;<span class="k">h2</span>&gt;My hobbies&lt;/<span class="k">h2</span>&gt;
+  &lt;<span class="k">ul</span>&gt;
+    &lt;<span class="k">li</span>&gt;Reading&lt;/<span class="k">li</span>&gt;
+    &lt;<span class="k">li</span>&gt;Cycling&lt;/<span class="k">li</span>&gt;
+  &lt;/<span class="k">ul</span>&gt;
+&lt;/<span class="k">section</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:119px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;section id=&quot;hobbies&quot;&gt;
+  &lt;h2&gt;My hobbies&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Reading&lt;/li&gt;
+    &lt;li&gt;Cycling&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="41"> I finished this lesson</label></article>
+<article id="l42"><div class="num" aria-hidden="true">42</div><h3>Project: event sign-up form</h3>
+<p class="hi" lang="hi">Form, checking और थोड़े JavaScript से एक असली sign-up page।</p>
+<p>This page has a form with rules. The browser checks the fields first. Then the script shows a thank-you message.</p>
+<p>The data is not saved anywhere, because there is no server yet. <code>preventDefault()</code> stops the browser from opening a new page. <code>FormData</code> reads the fields by their <code>name</code>.</p>
+<p>Fill in the form and tap Sign up.</p>
+<h4>The full page</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;!<span class="k">DOCTYPE</span> html&gt;
+&lt;<span class="k">html</span> lang=<span class="s">&quot;en&quot;</span>&gt;
+&lt;<span class="k">head</span>&gt;
+  &lt;<span class="k">meta</span> charset=<span class="s">&quot;utf-8&quot;</span>&gt;
+  &lt;<span class="k">meta</span> name=<span class="s">&quot;viewport&quot;</span> content=<span class="s">&quot;width=device-width, initial-scale=1&quot;</span>&gt;
+  &lt;<span class="k">title</span>&gt;Coding day sign-up&lt;/<span class="k">title</span>&gt;
+  &lt;<span class="k">style</span>&gt;
+    body { font-family: sans-serif; max-width: 420px; margin: auto; padding: 16px; }
+    label { display: block; margin-top: 12px; }
+    fieldset { margin-top: 12px; }
+    input:not([type=&quot;radio&quot;], [type=&quot;checkbox&quot;]), select {
+      width: 100%; padding: 8px; font-size: 16px; box-sizing: border-box;
+    }
+    button { margin-top: 16px; padding: 10px 20px; font-size: 16px; }
+  &lt;/<span class="k">style</span>&gt;
+&lt;/<span class="k">head</span>&gt;
+&lt;<span class="k">body</span>&gt;
+  &lt;<span class="k">main</span>&gt;
+    &lt;<span class="k">h1</span>&gt;Coding day&lt;/<span class="k">h1</span>&gt;
+    &lt;<span class="k">p</span>&gt;Sunday, &lt;<span class="k">time</span> datetime=<span class="s">&quot;2027-01-10&quot;</span>&gt;10 January 2027&lt;/<span class="k">time</span>&gt;&lt;/<span class="k">p</span>&gt;
+    &lt;<span class="k">form</span> id=<span class="s">&quot;join&quot;</span>&gt;
+      &lt;<span class="k">label</span> for=<span class="s">&quot;name&quot;</span>&gt;Name&lt;/<span class="k">label</span>&gt;
+      &lt;<span class="k">input</span> id=<span class="s">&quot;name&quot;</span> name=<span class="s">&quot;name&quot;</span> required minlength=<span class="s">&quot;2&quot;</span> autocomplete=<span class="s">&quot;name&quot;</span>&gt;
+
+      &lt;<span class="k">label</span> for=<span class="s">&quot;email&quot;</span>&gt;Email&lt;/<span class="k">label</span>&gt;
+      &lt;<span class="k">input</span> id=<span class="s">&quot;email&quot;</span> name=<span class="s">&quot;email&quot;</span> type=<span class="s">&quot;email&quot;</span> required autocomplete=<span class="s">&quot;email&quot;</span>&gt;
+
+      &lt;<span class="k">label</span> for=<span class="s">&quot;topic&quot;</span>&gt;Topic&lt;/<span class="k">label</span>&gt;
+      &lt;<span class="k">select</span> id=<span class="s">&quot;topic&quot;</span> name=<span class="s">&quot;topic&quot;</span> required&gt;
+        &lt;<span class="k">option</span> value=<span class="s">&quot;&quot;</span>&gt;Choose one&lt;/<span class="k">option</span>&gt;
+        &lt;<span class="k">option</span>&gt;HTML&lt;/<span class="k">option</span>&gt;
+        &lt;<span class="k">option</span>&gt;Python&lt;/<span class="k">option</span>&gt;
+      &lt;/<span class="k">select</span>&gt;
+
+      &lt;<span class="k">fieldset</span>&gt;
+        &lt;<span class="k">legend</span>&gt;Food&lt;/<span class="k">legend</span>&gt;
+        &lt;<span class="k">label</span>&gt;&lt;<span class="k">input</span> type=<span class="s">&quot;radio&quot;</span> name=<span class="s">&quot;food&quot;</span> value=<span class="s">&quot;veg&quot;</span> checked&gt; Veg&lt;/<span class="k">label</span>&gt;
+        &lt;<span class="k">label</span>&gt;&lt;<span class="k">input</span> type=<span class="s">&quot;radio&quot;</span> name=<span class="s">&quot;food&quot;</span> value=<span class="s">&quot;egg&quot;</span>&gt; Egg&lt;/<span class="k">label</span>&gt;
+      &lt;/<span class="k">fieldset</span>&gt;
+
+      &lt;<span class="k">label</span>&gt;&lt;<span class="k">input</span> type=<span class="s">&quot;checkbox&quot;</span> name=<span class="s">&quot;rules&quot;</span> required&gt; I will come on time&lt;/<span class="k">label</span>&gt;
+      &lt;<span class="k">button</span> type=<span class="s">&quot;submit&quot;</span>&gt;Sign up&lt;/<span class="k">button</span>&gt;
+    &lt;/<span class="k">form</span>&gt;
+    &lt;<span class="k">p</span> id=<span class="s">&quot;result&quot;</span> role=<span class="s">&quot;status&quot;</span>&gt;&lt;/<span class="k">p</span>&gt;
+  &lt;/<span class="k">main</span>&gt;
+  &lt;<span class="k">script</span>&gt;
+    <span class="k">const</span> form = document.getElementById(<span class="s">&quot;join&quot;</span>);
+    form.addEventListener(<span class="s">&quot;submit&quot;</span>, <span class="k">function</span> (event) {
+      event.preventDefault();
+      <span class="k">const</span> data = <span class="k">new</span> FormData(form);
+      document.getElementById(<span class="s">&quot;result&quot;</span>).textContent =
+        <span class="s">&quot;Thank you, &quot;</span> + data.get(<span class="s">&quot;name&quot;</span>) + <span class="s">&quot;! Your topic is &quot;</span> + data.get(<span class="s">&quot;topic&quot;</span>) + <span class="s">&quot;.&quot;</span>;
+      form.reset();
+    });
+  &lt;/<span class="k">script</span>&gt;
+&lt;/<span class="k">body</span>&gt;
+&lt;/<span class="k">html</span>&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-scripts allow-forms" style="height:640px;min-height:640px" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;base target=&quot;_blank&quot;&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Coding day sign-up&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: sans-serif; max-width: 420px; margin: auto; padding: 16px; }
+    label { display: block; margin-top: 12px; }
+    fieldset { margin-top: 12px; }
+    input:not([type=&quot;radio&quot;], [type=&quot;checkbox&quot;]), select {
+      width: 100%; padding: 8px; font-size: 16px; box-sizing: border-box;
+    }
+    button { margin-top: 16px; padding: 10px 20px; font-size: 16px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Coding day&lt;/h1&gt;
+    &lt;p&gt;Sunday, &lt;time datetime=&quot;2027-01-10&quot;&gt;10 January 2027&lt;/time&gt;&lt;/p&gt;
+    &lt;form id=&quot;join&quot;&gt;
+      &lt;label for=&quot;name&quot;&gt;Name&lt;/label&gt;
+      &lt;input id=&quot;name&quot; name=&quot;name&quot; required minlength=&quot;2&quot; autocomplete=&quot;name&quot;&gt;
+
+      &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+      &lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; required autocomplete=&quot;email&quot;&gt;
+
+      &lt;label for=&quot;topic&quot;&gt;Topic&lt;/label&gt;
+      &lt;select id=&quot;topic&quot; name=&quot;topic&quot; required&gt;
+        &lt;option value=&quot;&quot;&gt;Choose one&lt;/option&gt;
+        &lt;option&gt;HTML&lt;/option&gt;
+        &lt;option&gt;Python&lt;/option&gt;
+      &lt;/select&gt;
+
+      &lt;fieldset&gt;
+        &lt;legend&gt;Food&lt;/legend&gt;
+        &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;food&quot; value=&quot;veg&quot; checked&gt; Veg&lt;/label&gt;
+        &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;food&quot; value=&quot;egg&quot;&gt; Egg&lt;/label&gt;
+      &lt;/fieldset&gt;
+
+      &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;rules&quot; required&gt; I will come on time&lt;/label&gt;
+      &lt;button type=&quot;submit&quot;&gt;Sign up&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;p id=&quot;result&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+  &lt;/main&gt;
+  &lt;script&gt;
+    const form = document.getElementById(&quot;join&quot;);
+    form.addEventListener(&quot;submit&quot;, function (event) {
+      event.preventDefault();
+      const data = new FormData(form);
+      document.getElementById(&quot;result&quot;).textContent =
+        &quot;Thank you, &quot; + data.get(&quot;name&quot;) + &quot;! Your topic is &quot; + data.get(&quot;topic&quot;) + &quot;.&quot;;
+      form.reset();
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Add a field for the number of friends who will come, from 0 to 3.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">label</span> for=<span class="s">&quot;friends&quot;</span>&gt;Friends&lt;/<span class="k">label</span>&gt;
+&lt;<span class="k">input</span> id=<span class="s">&quot;friends&quot;</span> name=<span class="s">&quot;friends&quot;</span> type=<span class="s">&quot;number&quot;</span> min=<span class="s">&quot;0&quot;</span> max=<span class="s">&quot;3&quot;</span> value=<span class="s">&quot;0&quot;</span> required&gt;</code></pre><div class="out"><span>Result</span><iframe title="Result of the code above" loading="lazy" sandbox="allow-same-origin allow-forms" style="height:37px" srcdoc="&lt;base target=&quot;_blank&quot;&gt;&lt;label for=&quot;friends&quot;&gt;Friends&lt;/label&gt;
+&lt;input id=&quot;friends&quot; name=&quot;friends&quot; type=&quot;number&quot; min=&quot;0&quot; max=&quot;3&quot; value=&quot;0&quot; required&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="42"> I finished this lesson</label></article>
+<section class="next">
+<h2 class="part">What to learn next</h2>
+<p>You now know the core of HTML. Go on in this order:</p>
+<ul>
+<li><b>CSS:</b> colours, spacing, Flexbox and Grid, so your pages look good on every screen</li>
+<li><b>JavaScript:</b> buttons, forms and pages that react to people</li>
+<li><b>Git:</b> save each version of your work and put your site online</li>
+<li><b>A server language:</b> Python or PHP, to save the data from your forms</li>
+</ul>
+<p>For the full list of HTML tags, see <a href="https://developer.mozilla.org/en-US/docs/Web/HTML">MDN Web Docs</a>.</p>
+</section>
+</main>
+</div>
+</div>
+<script>
+(function(){
+  var KEY='html-course-done',done={};
+  try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  var boxes=document.querySelectorAll('.done input');
+  function show(){
+    var c=0;boxes.forEach(function(b){if(b.checked)c++});
+    document.getElementById('prog').value=c;
+    document.getElementById('count').textContent=c+' / '+boxes.length;
+  }
+  boxes.forEach(function(b){
+    b.checked=!!done[b.dataset.n];
+    b.addEventListener('change',function(){
+      done[b.dataset.n]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+      show();
+    });
+  });
+  show();
+  var small=window.matchMedia('(max-width:959px)').matches,menu=document.getElementById('menu');
+  if(small){
+    menu.open=false;
+    menu.addEventListener('click',function(e){if(e.target.tagName==='A')setTimeout(function(){menu.open=false;var t=document.querySelector(e.target.getAttribute('href'));if(t)t.scrollIntoView()},0)});
+  }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var code=btn.parentNode.querySelector('code');
+      function say(t){btn.textContent=t;setTimeout(function(){btn.textContent='Copy'},1500)}
+      function pick(){var r=document.createRange();r.selectNodeContents(code);var s=getSelection();s.removeAllRanges();s.addRange(r);say('Selected')}
+      if(navigator.clipboard)navigator.clipboard.writeText(code.textContent).then(function(){say('Copied')},pick);else pick();
+    });
+  });
+  // Make each live result box as tall as its content
+  document.querySelectorAll('.out iframe').forEach(function(f){
+    function fit(){
+      try{
+        var d=f.contentDocument;
+        if(!d||!d.body||!d.querySelector('base'))return;
+        var root=d.documentElement,size=function(){var h=Math.ceil(root.getBoundingClientRect().height);if(h)f.style.height=h+'px'};
+        size();
+        if(window.ResizeObserver)new ResizeObserver(size).observe(root);
+      }catch(e){}
+    }
+    f.addEventListener('load',fit);fit();
+  });
+})();
+</script>
+</body>
+</html>
