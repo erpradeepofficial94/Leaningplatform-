@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript Full Course for Beginners</title>
+<meta name="description" content="Learn JavaScript from zero in simple English with Hindi notes. 42 lessons with examples, output and practice.">
+<style>
+:root{--bg:#f3f7f5;--card:#fff;--ink:#16302b;--soft:#4b635d;--line:#cfddd8;--acc:#0b6b57;--mark:#f2b632;--code:#12241f;--tint:#e3efea}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a17;--card:#152520;--ink:#e3eeea;--soft:#a3b8b1;--line:#2b4039;--acc:#6fd3b8;--mark:#f2b632;--code:#091210;--tint:#1c312a}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:15px}
+.bar a{font-weight:700;text-decoration:none;padding:8px 0;white-space:nowrap}
+.bar progress{flex:1;min-width:40px;height:8px;accent-color:var(--acc)}
+.bar span{white-space:nowrap}
+.wrap{max-width:1120px;margin:auto;padding:0 16px 64px}
+header{padding:40px 0 24px;max-width:680px}
+h1{font-size:clamp(2.1rem,8vw,3.4rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+header p{margin:0 0 10px;color:var(--soft)}
+nav{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 16px}
+nav summary{font-weight:700;padding:12px 0;cursor:pointer}
+nav h3{font-size:.95rem;margin:14px 0 2px}
+nav ol{margin:0 0 10px;padding-left:2em;color:var(--soft)}
+nav li a{display:block;padding:5px 0;text-decoration:none}
+nav li a:hover{text-decoration:underline}
+main{min-width:0;max-width:720px}
+.part{font-size:1.9rem;line-height:1.2;margin:56px 0 8px;padding-top:16px;border-top:4px solid var(--mark)}
+.part small{display:block;font-size:.95rem;font-weight:600;color:var(--soft)}
+article{position:relative;padding:28px 0 24px;border-bottom:1px solid var(--line)}
+article h3{font-size:1.45rem;line-height:1.25;margin:0 0 8px;padding-left:46px;min-height:34px;display:flex;align-items:center}
+.num{position:absolute;left:0;top:28px;width:34px;height:34px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:700;display:grid;place-items:center}
+.hi{background:var(--tint);border-radius:8px;padding:10px 14px;margin:12px 0}
+article p{margin:10px 0}
+h4{margin:20px 0 6px;font-size:1rem}
+p code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:.9em;white-space:pre-wrap;overflow-wrap:anywhere}
+pre,code{font-family:ui-monospace,Consolas,Menlo,"Roboto Mono",monospace}
+.ex{position:relative;border-radius:10px;overflow:hidden;background:var(--code);border:1px solid var(--line)}
+.ex pre{margin:0;overflow-x:auto;font-size:14px;line-height:1.6}
+.code{padding:44px 16px 16px;color:#e6f0ec}
+.k{color:#7fd6bd}.s{color:#f5cb6b}.c{color:#93aaa2}.n{color:#f4a58a}
+.copy{position:absolute;top:0;right:0;min-height:40px;min-width:64px;padding:0 14px;background:none;border:0;color:#cfe2db;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.copy:hover{color:#fff;text-decoration:underline}
+.out{background:var(--card);padding:10px 16px 14px}
+.out span{font-size:13px;font-weight:600;color:var(--soft)}
+.out iframe{display:block;width:100%;margin-top:6px;border:0;border-radius:6px;background:#fff;color-scheme:light}
+.out p{margin:6px 0 0}
+.try{margin:22px 0 10px;padding:4px 16px 12px;border:1px dashed var(--acc);border-radius:10px}
+.try summary{cursor:pointer;color:var(--acc);font-weight:600;padding:8px 0}
+.done{display:inline-flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--acc)}
+.next{padding-top:8px}
+.next li{margin:6px 0}
+@media (min-width:960px){.cols{display:grid;grid-template-columns:290px 1fr;gap:56px;align-items:start}nav{position:sticky;top:72px;max-height:calc(100vh - 90px);overflow:auto}.part:first-child{margin-top:0}}
+@media print{.bar,nav,.copy,.done{display:none}}
+</style>
+</head>
+<body id="top">
+<div class="bar"><a href="index.html">Home</a><progress id="prog" max="42" value="0" aria-label="Lessons finished"></progress><span id="count">0 / 42</span></div>
+<div class="wrap">
+<header>
+<h1>Learn JavaScript from zero</h1>
+<p>42 short lessons in simple English. Each one has an example, its output and a practice question.</p>
+<p lang="hi">हर lesson की शुरुआत में हिंदी में एक आसान line है। रोज़ एक या दो lesson कीजिए और code खुद लिखकर चलाइए।</p>
+</header>
+<div class="cols">
+<nav aria-label="Lessons"><details id="menu" open><summary>All lessons</summary>
+<h3>Start here</h3><ol start="1">
+<li><a href="#l1">What is JavaScript?</a></li>
+<li><a href="#l2">Run JavaScript</a></li>
+<li><a href="#l3">console.log and comments</a></li>
+<li><a href="#l4">Variables: let and const</a></li>
+<li><a href="#l5">Data types</a></li>
+<li><a href="#l6">Operators</a></li>
+<li><a href="#l7">Strings (text)</a></li>
+<li><a href="#l8">Numbers and Math</a></li>
+</ol>
+<h3>Decisions and loops</h3><ol start="9">
+<li><a href="#l9">if, else and switch</a></li>
+<li><a href="#l10">Truthy, falsy and safe values</a></li>
+<li><a href="#l11">for loops</a></li>
+<li><a href="#l12">while, break and continue</a></li>
+</ol>
+<h3>Functions</h3><ol start="13">
+<li><a href="#l13">Functions</a></li>
+<li><a href="#l14">Arrow functions and callbacks</a></li>
+<li><a href="#l15">Scope and closures</a></li>
+</ol>
+<h3>Lists, objects and data</h3><ol start="16">
+<li><a href="#l16">Arrays (lists)</a></li>
+<li><a href="#l17">map, filter and reduce</a></li>
+<li><a href="#l18">Search and sort</a></li>
+<li><a href="#l19">Objects</a></li>
+<li><a href="#l20">Destructuring and spread</a></li>
+<li><a href="#l21">Set and Map</a></li>
+<li><a href="#l22">JSON</a></li>
+<li><a href="#l23">Dates and time</a></li>
+</ol>
+<h3>Work with web pages</h3><ol start="24">
+<li><a href="#l24">Find and change elements</a></li>
+<li><a href="#l25">Clicks and other events</a></li>
+<li><a href="#l26">Create and remove elements</a></li>
+<li><a href="#l27">Read and check a form</a></li>
+<li><a href="#l28">Change classes and styles</a></li>
+<li><a href="#l29">Save data in the browser</a></li>
+<li><a href="#l30">Timers</a></li>
+</ol>
+<h3>Errors and classes</h3><ol start="31">
+<li><a href="#l31">Handle errors</a></li>
+<li><a href="#l32">Classes and objects</a></li>
+<li><a href="#l33">Inheritance</a></li>
+</ol>
+<h3>Next level</h3><ol start="34">
+<li><a href="#l34">Promises</a></li>
+<li><a href="#l35">async and await</a></li>
+<li><a href="#l36">Get data with fetch</a></li>
+<li><a href="#l37">Modules and npm</a></li>
+<li><a href="#l38">Regular expressions</a></li>
+<li><a href="#l39">Iterators and generators</a></li>
+<li><a href="#l40">Test and fix your code</a></li>
+</ol>
+<h3>Build projects</h3><ol start="41">
+<li><a href="#l41">Project: quiz game</a></li>
+<li><a href="#l42">Project: to-do list</a></li>
+</ol>
+</details></nav>
+<main>
+<h2 class="part" id="part1"><small>Part 1</small>Start here</h2>
+<article id="l1"><div class="num" aria-hidden="true">1</div><h3>What is JavaScript?</h3>
+<p class="hi" lang="hi">JavaScript एक programming language है, जो web page को चलता-फिरता और समझदार बनाती है।</p>
+<p>A programming language lets you give instructions to a computer. JavaScript is the language that runs inside every web browser.</p>
+<p>HTML makes the page, CSS makes it look good, and JavaScript makes it do things: open a menu, check a form or play a game. It can also run on servers and build phone apps.</p>
+<p>JavaScript and Java are two different languages. Only the names are alike.</p>
+<h4>Your first program</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>console.log(<span class="s">&quot;Hello, world!&quot;</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">Hello, world!</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print your own name.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>console.log(<span class="s">&quot;Asha&quot;</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">Asha</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="1"> I finished this lesson</label></article>
+<article id="l2"><div class="num" aria-hidden="true">2</div><h3>Run JavaScript</h3>
+<p class="hi" lang="hi">JavaScript browser में सीधे चलती है। Computer पर Node.js से भी चला सकते हैं।</p>
+<p><b>1. In the browser console:</b> open any page in Chrome, press F12, choose Console, type your code and press Enter.</p>
+<p><b>2. In a web page:</b> write the code inside a <code>&lt;script&gt;</code> tag, or in its own file such as <code>app.js</code>. The word <code>defer</code> tells the browser to run the file after the page is ready.</p>
+<p><b>3. With Node.js:</b> install it from nodejs.org, save your code in <code>hello.js</code> and run it in a terminal.</p>
+<p>On a phone, you can practise in an online JavaScript editor in your browser. The outputs in this course come from Node.js. A browser may show lists and objects in a slightly different way.</p>
+<h4>JavaScript inside a page</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span> id=<span class="s">&quot;msg&quot;</span>&gt;Waiting...&lt;/<span class="k">p</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  document.getElementById(<span class="s">&quot;msg&quot;</span>).textContent = <span class="s">&quot;JavaScript is working!&quot;</span>;
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:56px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;p id=&quot;msg&quot;&gt;Waiting...&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById(&quot;msg&quot;).textContent = &quot;JavaScript is working!&quot;;
+&lt;/script&gt;"></iframe></div></div>
+<h4>JavaScript in its own file</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">script</span> src=<span class="s">&quot;app.js&quot;</span> defer&gt;&lt;/<span class="k">script</span>&gt;</code></pre></div>
+<h4>Commands for the terminal</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>node --version
+node hello.js</code></pre></div>
+<div class="try"><p><b>Try it:</b> Make a file named <code>hello.js</code> that prints two lines.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>console.log(<span class="s">&quot;I am learning JavaScript.&quot;</span>);
+console.log(<span class="s">&quot;This is line two.&quot;</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">I am learning JavaScript.
+This is line two.</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="2"> I finished this lesson</label></article>
+<article id="l3"><div class="num" aria-hidden="true">3</div><h3>console.log and comments</h3>
+<p class="hi" lang="hi">console.log() जवाब दिखाता है। // के बाद लिखी बात को JavaScript नहीं चलाती।</p>
+<p><code>console.log()</code> shows values in the console. Programmers use it all the time to check their code.</p>
+<p>A comment is a note for people. JavaScript skips it. Use <code>//</code> for one line and <code>/* */</code> for many lines.</p>
+<p>Most lines end with a semicolon <code>;</code>. It marks the end of one instruction.</p>
+<h4>Print more than one thing</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c">// This is a comment</span>
+console.log(<span class="s">&quot;Apples:&quot;</span>, <span class="n">5</span>);
+console.log(<span class="s">&quot;A&quot;</span>, <span class="s">&quot;B&quot;</span>, <span class="s">&quot;C&quot;</span>);
+
+<span class="c">/* This comment
+   has two lines */</span>
+console.log(<span class="n">10</span> + <span class="n">5</span>);   <span class="c">// JavaScript works out the sum first</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">Apples: 5
+A B C
+15</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print the word Total and the answer of 20 + 30 in one line.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>console.log(<span class="s">&quot;Total:&quot;</span>, <span class="n">20</span> + <span class="n">30</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">Total: 50</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="3"> I finished this lesson</label></article>
+<article id="l4"><div class="num" aria-hidden="true">4</div><h3>Variables: let and const</h3>
+<p class="hi" lang="hi">Variable एक नाम है, जिसमें हम कोई value रखते हैं। let बदल सकता है, const नहीं।</p>
+<p>A variable is a name for a value. Use <code>const</code> when the name will always hold the same value. Use <code>let</code> when you need to change it.</p>
+<p>Start with <code>const</code>. Change it to <code>let</code> only if you must. You may see <code>var</code> in old code, but do not use it in new code.</p>
+<p>Names can use letters, digits, <code>_</code> and <code>$</code>, but cannot start with a digit. People usually write long names like this: <code>totalPrice</code>.</p>
+<h4>Store and change values</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> name = <span class="s">&quot;Ravi&quot;</span>;
+<span class="k">let</span> age = <span class="n">20</span>;
+console.log(name, age);
+
+age = age + <span class="n">1</span>;        <span class="c">// let can change</span>
+console.log(<span class="s">&quot;Next year:&quot;</span>, age);</code></pre><div class="out"><span>Output</span><pre tabindex="0">Ravi 20
+Next year: 21</pre></div></div>
+<h4>const cannot be changed</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> city = <span class="s">&quot;Pune&quot;</span>;
+<span class="k">try</span> {
+  city = <span class="s">&quot;Delhi&quot;</span>;     <span class="c">// not allowed</span>
+} <span class="k">catch</span> (error) {
+  console.log(error.message);
+}
+console.log(city);</code></pre><div class="out"><span>Output</span><pre tabindex="0">Assignment to constant variable.
+Pune</pre></div></div>
+<p>You will learn <code>try</code> and <code>catch</code> in the lesson about errors. Here they only let us see the message.</p>
+<div class="try"><p><b>Try it:</b> Store a price and a quantity, then print the total.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> price = <span class="n">40</span>;
+<span class="k">const</span> quantity = <span class="n">3</span>;
+console.log(price * quantity);</code></pre><div class="out"><span>Output</span><pre tabindex="0">120</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="4"> I finished this lesson</label></article>
+<article id="l5"><div class="num" aria-hidden="true">5</div><h3>Data types</h3>
+<p class="hi" lang="hi">हर value का एक type होता है: number, text, या true/false।</p>
+<p>The main basic types are: <code>number</code> (10 or 3.5), <code>string</code> (text), <code>boolean</code> (<code>true</code> or <code>false</code>), <code>undefined</code> (no value given yet) and <code>null</code> (empty on purpose).</p>
+<p>Use <code>typeof</code> to check a type. Use <code>Number()</code>, <code>String()</code> and <code>Boolean()</code> to change one type into another.</p>
+<h4>Check types</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>console.log(<span class="k">typeof</span> <span class="n">10</span>);
+console.log(<span class="k">typeof</span> <span class="n">3.5</span>);
+console.log(<span class="k">typeof</span> <span class="s">&quot;hi&quot;</span>);
+console.log(<span class="k">typeof</span> <span class="k">true</span>);
+
+<span class="k">let</span> box;                 <span class="c">// no value yet</span>
+console.log(<span class="k">typeof</span> box);</code></pre><div class="out"><span>Output</span><pre tabindex="0">number
+number
+string
+boolean
+undefined</pre></div></div>
+<h4>Change types</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> text = <span class="s">&quot;25&quot;</span>;
+console.log(text + <span class="n">5</span>);           <span class="c">// joins text</span>
+console.log(Number(text) + <span class="n">5</span>);   <span class="c">// adds numbers</span>
+console.log(String(<span class="n">99</span>) + <span class="s">&quot;!&quot;</span>);
+console.log(Number(<span class="s">&quot;abc&quot;</span>));      <span class="c">// NaN means &quot;not a number&quot;</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">255
+30
+99!
+NaN</pre></div></div>
+<p>Be careful: <code>+</code> joins when one side is text. This is a very common mistake with values from a form.</p>
+<div class="try"><p><b>Try it:</b> Turn the text <code>"7.5"</code> into a number and double it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>console.log(Number(<span class="s">&quot;7.5&quot;</span>) * <span class="n">2</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">15</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="5"> I finished this lesson</label></article>
+<article id="l6"><div class="num" aria-hidden="true">6</div><h3>Operators</h3>
+<p class="hi" lang="hi">Operators से हम हिसाब, तुलना और शर्तें जोड़ने का काम करते हैं।</p>
+<p>Math: <code>+  -  *  /</code>, plus <code>%</code> (remainder) and <code>**</code> (power).</p>
+<p>Compare: <code>===</code> (same), <code>!==</code> (not same), <code>&gt;  &lt;  &gt;=  &lt;=</code>. The answer is <code>true</code> or <code>false</code>.</p>
+<p>Join conditions: <code>&amp;&amp;</code> (and), <code>||</code> (or), <code>!</code> (not).</p>
+<h4>Math</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>console.log(<span class="n">7</span> / <span class="n">2</span>);
+console.log(<span class="n">7</span> % <span class="n">2</span>);
+console.log(<span class="n">2</span> ** <span class="n">3</span>);
+
+<span class="k">let</span> score = <span class="n">10</span>;
+score += <span class="n">5</span>;       <span class="c">// same as score = score + 5</span>
+score++;          <span class="c">// add 1</span>
+console.log(score);</code></pre><div class="out"><span>Output</span><pre tabindex="0">3.5
+1
+8
+16</pre></div></div>
+<h4>Compare and join</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> age = <span class="n">20</span>;
+console.log(age === <span class="n">20</span>);
+console.log(age &gt; <span class="n">18</span> &amp;&amp; age &lt; <span class="n">60</span>);
+console.log(age &lt; <span class="n">5</span> || age &gt; <span class="n">80</span>);
+console.log(!<span class="k">true</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">true
+true
+false
+false</pre></div></div>
+<h4>Use three equal signs</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>console.log(<span class="n">5</span> == <span class="s">&quot;5&quot;</span>);    <span class="c">// changes the type first</span>
+console.log(<span class="n">5</span> === <span class="s">&quot;5&quot;</span>);   <span class="c">// checks the type too</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">true
+false</pre></div></div>
+<p>Always use <code>===</code> and <code>!==</code>. They do not change types, so there are no surprises.</p>
+<div class="try"><p><b>Try it:</b> Find the remainder when 29 is divided by 5.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>console.log(<span class="n">29</span> % <span class="n">5</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">4</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="6"> I finished this lesson</label></article>
+<article id="l7"><div class="num" aria-hidden="true">7</div><h3>Strings (text)</h3>
+<p class="hi" lang="hi">String यानी text। हर अक्षर की एक position होती है, जो 0 से शुरू होती है।</p>
+<p>Write text inside double or single quotes. Each character has a position called an index. The first index is <code>0</code>.</p>
+<p>Text inside backticks (the <code>&#96;</code> key) is a template string. You can put values in it with <code>${ }</code>, and it can have many lines.</p>
+<p>A string cannot be changed. Its methods give you a new string.</p>
+<h4>Index and slice</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> word = <span class="s">&quot;JavaScript&quot;</span>;
+console.log(word[<span class="n">0</span>]);
+console.log(word.at(-<span class="n">1</span>));        <span class="c">// last character</span>
+console.log(word.slice(<span class="n">0</span>, <span class="n">4</span>));   <span class="c">// position 4 is not included</span>
+console.log(word.length);</code></pre><div class="out"><span>Output</span><pre tabindex="0">J
+t
+Java
+10</pre></div></div>
+<h4>Useful string methods</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> text = <span class="s">&quot;  hello world  &quot;</span>;
+console.log(text.trim());
+console.log(<span class="s">&quot;cat&quot;</span>.toUpperCase());
+console.log(<span class="s">&quot;I like tea&quot;</span>.replace(<span class="s">&quot;tea&quot;</span>, <span class="s">&quot;milk&quot;</span>));
+console.log(<span class="s">&quot;banana&quot;</span>.includes(<span class="s">&quot;nan&quot;</span>));
+console.log(<span class="s">&quot;a,b,c&quot;</span>.split(<span class="s">&quot;,&quot;</span>));
+console.log(<span class="s">&quot;7&quot;</span>.padStart(<span class="n">3</span>, <span class="s">&quot;0&quot;</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">hello world
+CAT
+I like milk
+true
+[ &#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27; ]
+007</pre></div></div>
+<h4>Template strings</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> item = <span class="s">&quot;Pen&quot;</span>;
+<span class="k">const</span> price = <span class="n">12.5</span>;
+console.log(<span class="s">`${item} costs Rs ${price}`</span>);
+console.log(<span class="s">`Two cost Rs ${price * 2}`</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">Pen costs Rs 12.5
+Two cost Rs 25</pre></div></div>
+<div class="try"><p><b>Try it:</b> Check if the word <code>"level"</code> reads the same backwards.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> word = <span class="s">&quot;level&quot;</span>;
+<span class="k">const</span> back = word.split(<span class="s">&quot;&quot;</span>).reverse().join(<span class="s">&quot;&quot;</span>);
+console.log(word === back);</code></pre><div class="out"><span>Output</span><pre tabindex="0">true</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="7"> I finished this lesson</label></article>
+<article id="l8"><div class="num" aria-hidden="true">8</div><h3>Numbers and Math</h3>
+<p class="hi" lang="hi">Math से गोल करना, सबसे बड़ा निकालना और random number बनाना आसान है।</p>
+<p>JavaScript has one type for whole and decimal numbers. <code>Math</code> has ready tools for common work.</p>
+<p>Decimal answers can have a tiny error, because computers store them in binary. Use <code>toFixed()</code> to show a neat number. It gives you text.</p>
+<h4>Round and compare</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>console.log(Math.round(<span class="n">4.6</span>));
+console.log(Math.floor(<span class="n">4.9</span>));    <span class="c">// always down</span>
+console.log(Math.ceil(<span class="n">4.1</span>));     <span class="c">// always up</span>
+console.log(Math.max(<span class="n">3</span>, <span class="n">9</span>, <span class="n">5</span>));
+console.log(<span class="n">0.1</span> + <span class="n">0.2</span>);
+console.log((<span class="n">0.1</span> + <span class="n">0.2</span>).toFixed(<span class="n">2</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">5
+4
+5
+9
+0.30000000000000004
+0.30</pre></div></div>
+<h4>Show money the Indian way</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> amount = <span class="n">1234567.5</span>;
+console.log(amount.toLocaleString(<span class="s">&quot;en-IN&quot;</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">12,34,567.5</pre></div></div>
+<h4>A random number like a dice</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> dice = Math.floor(Math.random() * <span class="n">6</span>) + <span class="n">1</span>;
+console.log(dice &gt;= <span class="n">1</span> &amp;&amp; dice &lt;= <span class="n">6</span>);   <span class="c">// print dice to see the number</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">true</pre></div></div>
+<div class="try"><p><b>Try it:</b> Turn <code>"42.9 kg"</code> into the number 42.9. Hint: try <code>parseFloat</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>console.log(parseFloat(<span class="s">&quot;42.9 kg&quot;</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">42.9</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="8"> I finished this lesson</label></article>
+<h2 class="part" id="part2"><small>Part 2</small>Decisions and loops</h2>
+<article id="l9"><div class="num" aria-hidden="true">9</div><h3>if, else and switch</h3>
+<p class="hi" lang="hi">शर्त सही हो तो एक काम, नहीं तो दूसरा काम।</p>
+<p><code>if</code> runs code only when a condition is true. <code>else if</code> checks another condition. <code>else</code> runs when nothing above was true.</p>
+<p><code>switch</code> compares one value with many choices. Write <code>break</code> after each choice, or JavaScript will continue into the next one.</p>
+<h4>Give a grade</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> marks = <span class="n">72</span>;
+
+<span class="k">if</span> (marks &gt;= <span class="n">80</span>) {
+  console.log(<span class="s">&quot;Grade A&quot;</span>);
+} <span class="k">else</span> <span class="k">if</span> (marks &gt;= <span class="n">60</span>) {
+  console.log(<span class="s">&quot;Grade B&quot;</span>);
+} <span class="k">else</span> {
+  console.log(<span class="s">&quot;Keep practising&quot;</span>);
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Grade B</pre></div></div>
+<h4>Short form</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> age = <span class="n">16</span>;
+<span class="k">const</span> result = age &gt;= <span class="n">18</span> ? <span class="s">&quot;Adult&quot;</span> : <span class="s">&quot;Minor&quot;</span>;
+console.log(result);</code></pre><div class="out"><span>Output</span><pre tabindex="0">Minor</pre></div></div>
+<h4>Choose with switch</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> day = <span class="s">&quot;Sun&quot;</span>;
+
+<span class="k">switch</span> (day) {
+  <span class="k">case</span> <span class="s">&quot;Sat&quot;</span>:
+  <span class="k">case</span> <span class="s">&quot;Sun&quot;</span>:
+    console.log(<span class="s">&quot;Holiday&quot;</span>);
+    <span class="k">break</span>;
+  <span class="k">case</span> <span class="s">&quot;Fri&quot;</span>:
+    console.log(<span class="s">&quot;Almost weekend&quot;</span>);
+    <span class="k">break</span>;
+  <span class="k">default</span>:
+    console.log(<span class="s">&quot;Working day&quot;</span>);
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Holiday</pre></div></div>
+<div class="try"><p><b>Try it:</b> Check if a number is even or odd.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> n = <span class="n">14</span>;
+console.log(n % <span class="n">2</span> === <span class="n">0</span> ? <span class="s">&quot;Even&quot;</span> : <span class="s">&quot;Odd&quot;</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">Even</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="9"> I finished this lesson</label></article>
+<article id="l10"><div class="num" aria-hidden="true">10</div><h3>Truthy, falsy and safe values</h3>
+<p class="hi" lang="hi">खाली text, 0, null और undefined को if में false माना जाता है।</p>
+<p>In a condition, JavaScript treats some values as false: <code>0</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code> and <code>false</code>. These are called falsy. Almost everything else is truthy, even an empty list.</p>
+<p><code>??</code> gives a backup value when the left side is <code>null</code> or <code>undefined</code>. <code>?.</code> reads a value safely, even if the part before it is missing.</p>
+<h4>Check for an empty name</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> name = <span class="s">&quot;&quot;</span>;
+<span class="k">if</span> (name) {
+  console.log(<span class="s">&quot;Hello&quot;</span>, name);
+} <span class="k">else</span> {
+  console.log(<span class="s">&quot;Please type your name&quot;</span>);
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Please type your name</pre></div></div>
+<h4>Backup values</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> marks = <span class="n">0</span>;
+console.log(marks || <span class="s">&quot;No marks&quot;</span>);   <span class="c">// 0 is falsy, so we lose it</span>
+console.log(marks ?? <span class="s">&quot;No marks&quot;</span>);   <span class="c">// 0 is kept</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">No marks
+0</pre></div></div>
+<h4>Read safely</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> user = { name: <span class="s">&quot;Asha&quot;</span> };
+console.log(user.address?.city);
+console.log(user.address?.city ?? <span class="s">&quot;City not given&quot;</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">undefined
+City not given</pre></div></div>
+<div class="try"><p><b>Try it:</b> A variable <code>discount</code> is <code>null</code>. Print it, or 0 if there is no value.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> discount = <span class="k">null</span>;
+console.log(discount ?? <span class="n">0</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">0</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="10"> I finished this lesson</label></article>
+<article id="l11"><div class="num" aria-hidden="true">11</div><h3>for loops</h3>
+<p class="hi" lang="hi">एक ही काम को कई बार करने के लिए loop।</p>
+<p>A <code>for</code> loop has three parts: the start, the condition and the step. It repeats while the condition is true.</p>
+<p><code>for...of</code> takes each item from a list, one by one. Use it when you do not need the position.</p>
+<h4>Count with for</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">for</span> (<span class="k">let</span> i = <span class="n">1</span>; i &lt;= <span class="n">3</span>; i++) {
+  console.log(<span class="s">&quot;Line&quot;</span>, i);
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Line 1
+Line 2
+Line 3</pre></div></div>
+<h4>Loop over items</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> fruits = [<span class="s">&quot;apple&quot;</span>, <span class="s">&quot;mango&quot;</span>, <span class="s">&quot;banana&quot;</span>];
+
+<span class="k">for</span> (<span class="k">const</span> fruit <span class="k">of</span> fruits) {
+  console.log(fruit);
+}
+
+<span class="k">for</span> (<span class="k">const</span> [index, fruit] <span class="k">of</span> fruits.entries()) {
+  console.log(index + <span class="n">1</span>, fruit);
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">apple
+mango
+banana
+1 apple
+2 mango
+3 banana</pre></div></div>
+<h4>Loop inside a loop</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">for</span> (<span class="k">let</span> row = <span class="n">1</span>; row &lt;= <span class="n">3</span>; row++) {
+  <span class="k">let</span> line = <span class="s">&quot;&quot;</span>;
+  <span class="k">for</span> (<span class="k">let</span> col = <span class="n">1</span>; col &lt;= row; col++) {
+    line += <span class="s">&quot;*&quot;</span>;
+  }
+  console.log(line);
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">*
+**
+***</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print the table of 7, from 7 x 1 to 7 x 5.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">for</span> (<span class="k">let</span> i = <span class="n">1</span>; i &lt;= <span class="n">5</span>; i++) {
+  console.log(<span class="s">`7 x ${i} = ${7 * i}`</span>);
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="11"> I finished this lesson</label></article>
+<article id="l12"><div class="num" aria-hidden="true">12</div><h3>while, break and continue</h3>
+<p class="hi" lang="hi">जब तक शर्त सही है, while loop चलता रहता है। break उसे रोक देता है।</p>
+<p>A <code>while</code> loop runs as long as its condition is true. Change something inside the loop, or it will never stop and the page will freeze.</p>
+<p><code>break</code> ends the loop. <code>continue</code> skips to the next turn.</p>
+<h4>Count down</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">let</span> count = <span class="n">3</span>;
+<span class="k">while</span> (count &gt; <span class="n">0</span>) {
+  console.log(count);
+  count--;
+}
+console.log(<span class="s">&quot;Go!&quot;</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">3
+2
+1
+Go!</pre></div></div>
+<h4>Skip and stop</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">for</span> (<span class="k">let</span> n = <span class="n">1</span>; n &lt; <span class="n">10</span>; n++) {
+  <span class="k">if</span> (n === <span class="n">3</span>) <span class="k">continue</span>;   <span class="c">// skip 3</span>
+  <span class="k">if</span> (n === <span class="n">6</span>) <span class="k">break</span>;      <span class="c">// stop at 6</span>
+  console.log(n);
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">1
+2
+4
+5</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find the first number after 50 that divides by 7.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">let</span> n = <span class="n">51</span>;
+<span class="k">while</span> (n % <span class="n">7</span> !== <span class="n">0</span>) {
+  n++;
+}
+console.log(n);</code></pre><div class="out"><span>Output</span><pre tabindex="0">56</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="12"> I finished this lesson</label></article>
+<h2 class="part" id="part3"><small>Part 3</small>Functions</h2>
+<article id="l13"><div class="num" aria-hidden="true">13</div><h3>Functions</h3>
+<p class="hi" lang="hi">Function यानी code का एक block, जिसे नाम देकर बार-बार चला सकते हैं।</p>
+<p>A function is a named block of code. You write it once and call it by its name. The values you send in are called arguments. <code>return</code> sends a result back and ends the function.</p>
+<p>You can give a default value, which is used when no argument is sent. <code>...nums</code> collects any number of arguments in a list.</p>
+<h4>Make and call a function</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">function</span> add(a, b) {
+  <span class="k">return</span> a + b;
+}
+
+console.log(add(<span class="n">2</span>, <span class="n">3</span>));
+console.log(add(<span class="n">10</span>, <span class="n">20</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">5
+30</pre></div></div>
+<h4>Default value and many values</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">function</span> greet(name, message = <span class="s">&quot;Hello&quot;</span>) {
+  <span class="k">return</span> <span class="s">`${message}, ${name}!`</span>;
+}
+console.log(greet(<span class="s">&quot;Ravi&quot;</span>));
+console.log(greet(<span class="s">&quot;Asha&quot;</span>, <span class="s">&quot;Welcome&quot;</span>));
+
+<span class="k">function</span> total(...nums) {
+  <span class="k">let</span> sum = <span class="n">0</span>;
+  <span class="k">for</span> (<span class="k">const</span> n <span class="k">of</span> nums) sum += n;
+  <span class="k">return</span> sum;
+}
+console.log(total(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">Hello, Ravi!
+Welcome, Asha!
+10</pre></div></div>
+<h4>A function that calls itself</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">function</span> factorial(n) {
+  <span class="k">if</span> (n &lt;= <span class="n">1</span>) <span class="k">return</span> <span class="n">1</span>;          <span class="c">// stop here</span>
+  <span class="k">return</span> n * factorial(n - <span class="n">1</span>);
+}
+console.log(factorial(<span class="n">5</span>));       <span class="c">// 5 x 4 x 3 x 2 x 1</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">120</pre></div></div>
+<p>This is called recursion. It must have a condition that stops it.</p>
+<div class="try"><p><b>Try it:</b> Write a function that returns the area of a rectangle.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">function</span> area(width, height) {
+  <span class="k">return</span> width * height;
+}
+console.log(area(<span class="n">4</span>, <span class="n">5</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">20</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="13"> I finished this lesson</label></article>
+<article id="l14"><div class="num" aria-hidden="true">14</div><h3>Arrow functions and callbacks</h3>
+<p class="hi" lang="hi">Arrow function छोटा function है। Callback वह function है, जो हम दूसरे function को देते हैं।</p>
+<p>An arrow function <code>=&gt;</code> is a short way to write a function. If it has only one expression, you do not need <code>{ }</code> or <code>return</code>.</p>
+<p>In JavaScript, a function is also a value. You can send it to another function. That is called a callback. You will use callbacks for lists, clicks and timers.</p>
+<h4>Three ways to write it</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">function</span> double1(n) {
+  <span class="k">return</span> n * <span class="n">2</span>;
+}
+<span class="k">const</span> double2 = (n) =&gt; {
+  <span class="k">return</span> n * <span class="n">2</span>;
+};
+<span class="k">const</span> double3 = (n) =&gt; n * <span class="n">2</span>;
+
+console.log(double1(<span class="n">4</span>), double2(<span class="n">4</span>), double3(<span class="n">4</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">8 8 8</pre></div></div>
+<h4>Send a function to a function</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">function</span> repeat(times, action) {
+  <span class="k">for</span> (<span class="k">let</span> i = <span class="n">1</span>; i &lt;= times; i++) {
+    action(i);
+  }
+}
+
+repeat(<span class="n">3</span>, (i) =&gt; console.log(<span class="s">&quot;Turn&quot;</span>, i));</code></pre><div class="out"><span>Output</span><pre tabindex="0">Turn 1
+Turn 2
+Turn 3</pre></div></div>
+<p>Write the name only when you pass a function: <code>repeat(3, show)</code>. If you write <code>show()</code>, it runs at once.</p>
+<div class="try"><p><b>Try it:</b> Write an arrow function that returns the square of a number.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> square = (n) =&gt; n * n;
+console.log(square(<span class="n">9</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">81</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="14"> I finished this lesson</label></article>
+<article id="l15"><div class="num" aria-hidden="true">15</div><h3>Scope and closures</h3>
+<p class="hi" lang="hi">{ } के अंदर बना variable बाहर नहीं दिखता। Closure में function पुरानी values याद रखता है।</p>
+<p>A variable made with <code>let</code> or <code>const</code> lives only inside the nearest <code>{ }</code>. This is called scope.</p>
+<p>A function can use variables from the place where it was made, even later. This is called a closure. It is useful for keeping a value private.</p>
+<h4>Inside and outside</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> x = <span class="n">1</span>;
+
+<span class="k">if</span> (<span class="k">true</span>) {
+  <span class="k">const</span> x = <span class="n">99</span>;             <span class="c">// a new x, only in this block</span>
+  console.log(<span class="s">&quot;Inside:&quot;</span>, x);
+}
+console.log(<span class="s">&quot;Outside:&quot;</span>, x);</code></pre><div class="out"><span>Output</span><pre tabindex="0">Inside: 99
+Outside: 1</pre></div></div>
+<h4>A counter that remembers</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">function</span> makeCounter() {
+  <span class="k">let</span> count = <span class="n">0</span>;            <span class="c">// hidden from outside</span>
+  <span class="k">return</span> () =&gt; {
+    count++;
+    <span class="k">return</span> count;
+  };
+}
+
+<span class="k">const</span> next = makeCounter();
+console.log(next());
+console.log(next());
+
+<span class="k">const</span> other = makeCounter();   <span class="c">// has its own count</span>
+console.log(other());</code></pre><div class="out"><span>Output</span><pre tabindex="0">1
+2
+1</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write <code>makeMultiplier(n)</code>. It returns a function that multiplies by n.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> makeMultiplier = (n) =&gt; (value) =&gt; value * n;
+
+<span class="k">const</span> triple = makeMultiplier(<span class="n">3</span>);
+console.log(triple(<span class="n">5</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">15</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="15"> I finished this lesson</label></article>
+<h2 class="part" id="part4"><small>Part 4</small>Lists, objects and data</h2>
+<article id="l16"><div class="num" aria-hidden="true">16</div><h3>Arrays (lists)</h3>
+<p class="hi" lang="hi">Array में कई चीज़ें क्रम से रखी जाती हैं, और उन्हें बदला जा सकता है।</p>
+<p>An array keeps many items in order inside <code>[ ]</code>. The first position is <code>0</code>.</p>
+<p>You can change the items of a <code>const</code> array. <code>const</code> only stops you from giving the name a completely new value.</p>
+<h4>Change an array</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> items = [<span class="s">&quot;milk&quot;</span>, <span class="s">&quot;bread&quot;</span>];
+items.push(<span class="s">&quot;eggs&quot;</span>);          <span class="c">// add at the end</span>
+items.unshift(<span class="s">&quot;tea&quot;</span>);        <span class="c">// add at the start</span>
+items[<span class="n">1</span>] = <span class="s">&quot;curd&quot;</span>;           <span class="c">// change</span>
+<span class="k">const</span> last = items.pop();    <span class="c">// remove the last one</span>
+
+console.log(items);
+console.log(last);
+console.log(items.length);</code></pre><div class="out"><span>Output</span><pre tabindex="0">[ &#x27;tea&#x27;, &#x27;curd&#x27;, &#x27;bread&#x27; ]
+eggs
+3</pre></div></div>
+<h4>Cut and join</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> nums = [<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>, <span class="n">40</span>, <span class="n">50</span>];
+console.log(nums.slice(<span class="n">1</span>, <span class="n">3</span>));     <span class="c">// a copy of a part</span>
+nums.splice(<span class="n">1</span>, <span class="n">2</span>);                 <span class="c">// remove 2 items from position 1</span>
+console.log(nums);
+console.log([<span class="s">&quot;x&quot;</span>, <span class="s">&quot;y&quot;</span>, <span class="s">&quot;z&quot;</span>].join(<span class="s">&quot;-&quot;</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">[ 20, 30 ]
+[ 10, 40, 50 ]
+x-y-z</pre></div></div>
+<h4>Be careful when copying</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> a = [<span class="n">1</span>, <span class="n">2</span>];
+<span class="k">const</span> b = a;          <span class="c">// same array, two names</span>
+<span class="k">const</span> c = [...a];     <span class="c">// a real copy</span>
+a.push(<span class="n">3</span>);
+console.log(b);
+console.log(c);</code></pre><div class="out"><span>Output</span><pre tabindex="0">[ 1, 2, 3 ]
+[ 1, 2 ]</pre></div></div>
+<div class="try"><p><b>Try it:</b> Add <code>"Meena"</code> to <code>["Ravi", "Asha"]</code> and print how many names there are.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> names = [<span class="s">&quot;Ravi&quot;</span>, <span class="s">&quot;Asha&quot;</span>];
+names.push(<span class="s">&quot;Meena&quot;</span>);
+console.log(names.length);</code></pre><div class="out"><span>Output</span><pre tabindex="0">3</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="16"> I finished this lesson</label></article>
+<article id="l17"><div class="num" aria-hidden="true">17</div><h3>map, filter and reduce</h3>
+<p class="hi" lang="hi">map हर चीज़ बदलता है, filter कुछ चुनता है, और reduce सबको जोड़कर एक जवाब देता है।</p>
+<p><code>map</code> makes a new array by changing every item. <code>filter</code> keeps the items that pass a test. <code>reduce</code> turns all the items into one value.</p>
+<p>They do not change the old array, so you can join them in a chain.</p>
+<h4>Change and choose</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> nums = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>];
+console.log(nums.map((n) =&gt; n * <span class="n">10</span>));
+console.log(nums.filter((n) =&gt; n % <span class="n">2</span> === <span class="n">0</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">[ 10, 20, 30, 40, 50, 60 ]
+[ 2, 4, 6 ]</pre></div></div>
+<h4>Add all the items</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> prices = [<span class="n">40</span>, <span class="n">10</span>, <span class="n">50</span>];
+<span class="k">const</span> total = prices.reduce((sum, price) =&gt; sum + price, <span class="n">0</span>);
+console.log(total);</code></pre><div class="out"><span>Output</span><pre tabindex="0">100</pre></div></div>
+<p>In <code>reduce</code>, <code>sum</code> holds the answer so far. The <code>0</code> at the end is its starting value.</p>
+<h4>A chain</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> cart = [
+  { name: <span class="s">&quot;Pen&quot;</span>, price: <span class="n">10</span> },
+  { name: <span class="s">&quot;Bag&quot;</span>, price: <span class="n">700</span> },
+  { name: <span class="s">&quot;Shoes&quot;</span>, price: <span class="n">900</span> },
+];
+
+<span class="k">const</span> costly = cart
+  .filter((item) =&gt; item.price &gt; <span class="n">500</span>)
+  .map((item) =&gt; item.name);
+console.log(costly);</code></pre><div class="out"><span>Output</span><pre tabindex="0">[ &#x27;Bag&#x27;, &#x27;Shoes&#x27; ]</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make an array of the lengths of <code>["cat", "horse", "ox"]</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>console.log([<span class="s">&quot;cat&quot;</span>, <span class="s">&quot;horse&quot;</span>, <span class="s">&quot;ox&quot;</span>].map((w) =&gt; w.length));</code></pre><div class="out"><span>Output</span><pre tabindex="0">[ 3, 5, 2 ]</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="17"> I finished this lesson</label></article>
+<article id="l18"><div class="num" aria-hidden="true">18</div><h3>Search and sort</h3>
+<p class="hi" lang="hi">find से चीज़ खोजते हैं और sort से क्रम में लगाते हैं।</p>
+<p><code>find</code> gives the first item that passes a test, or <code>undefined</code>. <code>some</code> asks if any item passes. <code>every</code> asks if all pass.</p>
+<p><code>sort</code> compares items as text, so numbers need a small function. <code>a - b</code> means small to big. <code>sort</code> changes the array itself.</p>
+<h4>Search</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> users = [
+  { name: <span class="s">&quot;Ravi&quot;</span>, age: <span class="n">25</span> },
+  { name: <span class="s">&quot;Asha&quot;</span>, age: <span class="n">17</span> },
+];
+
+console.log(users.find((u) =&gt; u.name === <span class="s">&quot;Asha&quot;</span>));
+console.log(users.some((u) =&gt; u.age &lt; <span class="n">18</span>));
+console.log(users.every((u) =&gt; u.age &lt; <span class="n">18</span>));
+console.log([<span class="s">&quot;a&quot;</span>, <span class="s">&quot;b&quot;</span>, <span class="s">&quot;c&quot;</span>].indexOf(<span class="s">&quot;c&quot;</span>));
+console.log([<span class="s">&quot;a&quot;</span>, <span class="s">&quot;b&quot;</span>, <span class="s">&quot;c&quot;</span>].includes(<span class="s">&quot;z&quot;</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">{ name: &#x27;Asha&#x27;, age: 17 }
+true
+false
+2
+false</pre></div></div>
+<h4>Sort</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>console.log([<span class="n">10</span>, <span class="n">9</span>, <span class="n">1</span>].sort());                  <span class="c">// as text: wrong for numbers</span>
+console.log([<span class="n">10</span>, <span class="n">9</span>, <span class="n">1</span>].sort((a, b) =&gt; a - b));   <span class="c">// small to big</span>
+console.log([<span class="n">10</span>, <span class="n">9</span>, <span class="n">1</span>].sort((a, b) =&gt; b - a));   <span class="c">// big to small</span>
+
+<span class="k">const</span> words = [<span class="s">&quot;mango&quot;</span>, <span class="s">&quot;apple&quot;</span>, <span class="s">&quot;banana&quot;</span>];
+console.log([...words].sort());                  <span class="c">// sort a copy</span>
+console.log(words);</code></pre><div class="out"><span>Output</span><pre tabindex="0">[ 1, 10, 9 ]
+[ 1, 9, 10 ]
+[ 10, 9, 1 ]
+[ &#x27;apple&#x27;, &#x27;banana&#x27;, &#x27;mango&#x27; ]
+[ &#x27;mango&#x27;, &#x27;apple&#x27;, &#x27;banana&#x27; ]</pre></div></div>
+<div class="try"><p><b>Try it:</b> Sort <code>["banana", "fig", "apple"]</code> by length.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> words = [<span class="s">&quot;banana&quot;</span>, <span class="s">&quot;fig&quot;</span>, <span class="s">&quot;apple&quot;</span>];
+words.sort((a, b) =&gt; a.length - b.length);
+console.log(words);</code></pre><div class="out"><span>Output</span><pre tabindex="0">[ &#x27;fig&#x27;, &#x27;apple&#x27;, &#x27;banana&#x27; ]</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="18"> I finished this lesson</label></article>
+<article id="l19"><div class="num" aria-hidden="true">19</div><h3>Objects</h3>
+<p class="hi" lang="hi">Object में हर key के साथ एक value होती है, जैसे नाम और फ़ोन नंबर।</p>
+<p>An object keeps details about one thing as <code>key: value</code> pairs inside <code>{ }</code>. Read a value with a dot. Use <code>[ ]</code> when the key is in a variable.</p>
+<p>A function inside an object is called a method. In a method, <code>this</code> means the object before the dot.</p>
+<h4>Read and change</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> student = { name: <span class="s">&quot;Asha&quot;</span>, age: <span class="n">19</span> };
+console.log(student.name);
+
+student.city = <span class="s">&quot;Pune&quot;</span>;     <span class="c">// add</span>
+student.age = <span class="n">20</span>;          <span class="c">// change</span>
+<span class="k">delete</span> student.city;       <span class="c">// remove</span>
+console.log(student);
+
+<span class="k">const</span> key = <span class="s">&quot;age&quot;</span>;
+console.log(student[key]);
+console.log(<span class="s">&quot;phone&quot;</span> <span class="k">in</span> student);</code></pre><div class="out"><span>Output</span><pre tabindex="0">Asha
+{ name: &#x27;Asha&#x27;, age: 20 }
+20
+false</pre></div></div>
+<h4>Loop over an object</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> prices = { pen: <span class="n">10</span>, book: <span class="n">50</span> };
+<span class="k">for</span> (<span class="k">const</span> [item, price] <span class="k">of</span> Object.entries(prices)) {
+  console.log(item, price);
+}
+console.log(Object.keys(prices));
+console.log(Object.values(prices));</code></pre><div class="out"><span>Output</span><pre tabindex="0">pen 10
+book 50
+[ &#x27;pen&#x27;, &#x27;book&#x27; ]
+[ 10, 50 ]</pre></div></div>
+<h4>A method</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> account = {
+  owner: <span class="s">&quot;Ravi&quot;</span>,
+  balance: <span class="n">100</span>,
+  deposit(amount) {
+    <span class="k">this</span>.balance += amount;
+  },
+};
+
+account.deposit(<span class="n">50</span>);
+console.log(account.balance);</code></pre><div class="out"><span>Output</span><pre tabindex="0">150</pre></div></div>
+<div class="try"><p><b>Try it:</b> Count how many times each letter comes in "hello".</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> count = {};
+<span class="k">for</span> (<span class="k">const</span> letter <span class="k">of</span> <span class="s">&quot;hello&quot;</span>) {
+  count[letter] = (count[letter] ?? <span class="n">0</span>) + <span class="n">1</span>;
+}
+console.log(count);</code></pre><div class="out"><span>Output</span><pre tabindex="0">{ h: 1, e: 1, l: 2, o: 1 }</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="19"> I finished this lesson</label></article>
+<article id="l20"><div class="num" aria-hidden="true">20</div><h3>Destructuring and spread</h3>
+<p class="hi" lang="hi">Object या array से values एक line में निकालना, और ... से copy बनाना।</p>
+<p>Destructuring takes values out of an object or array and puts them in variables. For objects, use the key names. For arrays, use the order.</p>
+<p>Spread <code>...</code> opens an array or object inside a new one. It is the easy way to make a changed copy.</p>
+<h4>Take values out</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> user = { name: <span class="s">&quot;Meena&quot;</span>, city: <span class="s">&quot;Delhi&quot;</span> };
+<span class="k">const</span> { name, city, phone = <span class="s">&quot;Not given&quot;</span> } = user;
+console.log(name, city, phone);
+
+<span class="k">const</span> [first, ...rest] = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>];
+console.log(first, rest);</code></pre><div class="out"><span>Output</span><pre tabindex="0">Meena Delhi Not given
+1 [ 2, 3, 4 ]</pre></div></div>
+<h4>Make a changed copy</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> oldUser = { name: <span class="s">&quot;Ravi&quot;</span>, age: <span class="n">20</span> };
+<span class="k">const</span> newUser = { ...oldUser, age: <span class="n">21</span> };
+console.log(oldUser);
+console.log(newUser);
+console.log([...[<span class="n">1</span>, <span class="n">2</span>], ...[<span class="n">3</span>, <span class="n">4</span>]]);</code></pre><div class="out"><span>Output</span><pre tabindex="0">{ name: &#x27;Ravi&#x27;, age: 20 }
+{ name: &#x27;Ravi&#x27;, age: 21 }
+[ 1, 2, 3, 4 ]</pre></div></div>
+<h4>In a function</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">function</span> show({ title, price }) {
+  console.log(<span class="s">`${title}: Rs ${price}`</span>);
+}
+show({ title: <span class="s">&quot;Notebook&quot;</span>, price: <span class="n">60</span> });</code></pre><div class="out"><span>Output</span><pre tabindex="0">Notebook: Rs 60</pre></div></div>
+<p>Spread copies only the first level. For a full copy with objects inside, use <code>structuredClone(value)</code>.</p>
+<div class="try"><p><b>Try it:</b> Swap two variables in one line.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">let</span> a = <span class="n">1</span>;
+<span class="k">let</span> b = <span class="n">2</span>;
+[a, b] = [b, a];
+console.log(a, b);</code></pre><div class="out"><span>Output</span><pre tabindex="0">2 1</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="20"> I finished this lesson</label></article>
+<article id="l21"><div class="num" aria-hidden="true">21</div><h3>Set and Map</h3>
+<p class="hi" lang="hi">Set में हर चीज़ सिर्फ़ एक बार रहती है। Map में key और value की जोड़ी रहती है।</p>
+<p>A <code>Set</code> keeps only unique values. It is great for removing repeats.</p>
+<p>A <code>Map</code> stores pairs like an object, but a key can be of any type, and <code>size</code> tells you how many pairs there are. Use an object for fixed details, and a <code>Map</code> when keys are added and removed often.</p>
+<h4>Remove repeats</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> nums = [<span class="n">1</span>, <span class="n">2</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">3</span>];
+<span class="k">const</span> unique = [...new Set(nums)];
+console.log(unique);
+
+<span class="k">const</span> seen = <span class="k">new</span> Set([<span class="s">&quot;Ravi&quot;</span>]);
+seen.add(<span class="s">&quot;Asha&quot;</span>);
+seen.add(<span class="s">&quot;Ravi&quot;</span>);            <span class="c">// already there, so nothing changes</span>
+console.log(seen.size, seen.has(<span class="s">&quot;Asha&quot;</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">[ 1, 2, 3 ]
+2 true</pre></div></div>
+<h4>Pairs with Map</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> stock = <span class="k">new</span> Map();
+stock.set(<span class="s">&quot;pen&quot;</span>, <span class="n">20</span>);
+stock.set(<span class="s">&quot;book&quot;</span>, <span class="n">5</span>);
+stock.delete(<span class="s">&quot;pen&quot;</span>);
+
+console.log(stock.get(<span class="s">&quot;book&quot;</span>));
+console.log(stock.has(<span class="s">&quot;pen&quot;</span>));
+console.log(stock.size);</code></pre><div class="out"><span>Output</span><pre tabindex="0">5
+false
+1</pre></div></div>
+<div class="try"><p><b>Try it:</b> Count the different letters in "banana".</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>console.log(<span class="k">new</span> Set(<span class="s">&quot;banana&quot;</span>).size);</code></pre><div class="out"><span>Output</span><pre tabindex="0">3</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="21"> I finished this lesson</label></article>
+<article id="l22"><div class="num" aria-hidden="true">22</div><h3>JSON</h3>
+<p class="hi" lang="hi">JSON से apps और websites एक दूसरे को data भेजते हैं।</p>
+<p>JSON is data written as text. It looks like a JavaScript object, but every key must be in double quotes.</p>
+<p><code>JSON.stringify()</code> turns a value into text. <code>JSON.parse()</code> turns the text back into a value.</p>
+<h4>There and back</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> user = { name: <span class="s">&quot;Asha&quot;</span>, skills: [<span class="s">&quot;HTML&quot;</span>, <span class="s">&quot;CSS&quot;</span>] };
+
+<span class="k">const</span> text = JSON.stringify(user);
+console.log(text);
+console.log(<span class="k">typeof</span> text);
+
+<span class="k">const</span> data = JSON.parse(text);
+console.log(data.skills[<span class="n">0</span>]);</code></pre><div class="out"><span>Output</span><pre tabindex="0">{&quot;name&quot;:&quot;Asha&quot;,&quot;skills&quot;:[&quot;HTML&quot;,&quot;CSS&quot;]}
+string
+HTML</pre></div></div>
+<h4>Easy to read</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>console.log(JSON.stringify({ pen: <span class="n">10</span>, book: <span class="n">50</span> }, <span class="k">null</span>, <span class="n">2</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">{
+  &quot;pen&quot;: 10,
+  &quot;book&quot;: 50
+}</pre></div></div>
+<div class="try"><p><b>Try it:</b> Turn the text <code>'{"price": 50}'</code> into an object and print the price.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> data = JSON.parse(<span class="s">&#x27;{&quot;price&quot;: 50}&#x27;</span>);
+console.log(data.price);</code></pre><div class="out"><span>Output</span><pre tabindex="0">50</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="22"> I finished this lesson</label></article>
+<article id="l23"><div class="num" aria-hidden="true">23</div><h3>Dates and time</h3>
+<p class="hi" lang="hi">Date से तारीख और समय का काम होता है। ध्यान रखें: महीना 0 से शुरू होता है।</p>
+<p><code>new Date()</code> gives the date and time now. You can also give a year, month and day. Months start at <code>0</code>, so January is 0 and December is 11.</p>
+<p>Inside, a date is a number of milliseconds. That is why you can subtract two dates.</p>
+<h4>Read a date</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> day = <span class="k">new</span> Date(<span class="n">2026</span>, <span class="n">0</span>, <span class="n">26</span>);   <span class="c">// 26 January 2026</span>
+console.log(day.getFullYear());
+console.log(day.getMonth() + <span class="n">1</span>);
+console.log(day.getDate());
+console.log(day.toLocaleDateString(<span class="s">&quot;en-IN&quot;</span>, {
+  day: <span class="s">&quot;numeric&quot;</span>, month: <span class="s">&quot;long&quot;</span>, year: <span class="s">&quot;numeric&quot;</span>,
+}));</code></pre><div class="out"><span>Output</span><pre tabindex="0">2026
+1
+26
+26 January 2026</pre></div></div>
+<h4>Days between two dates</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> start = <span class="k">new</span> Date(<span class="s">&quot;2026-01-01&quot;</span>);
+<span class="k">const</span> end = <span class="k">new</span> Date(<span class="s">&quot;2026-12-31&quot;</span>);
+<span class="k">const</span> oneDay = <span class="n">24</span> * <span class="n">60</span> * <span class="n">60</span> * <span class="n">1000</span>;    <span class="c">// in milliseconds</span>
+console.log((end - start) / oneDay, <span class="s">&quot;days&quot;</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">364 days</pre></div></div>
+<h4>Add days</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> day = <span class="k">new</span> Date(<span class="n">2026</span>, <span class="n">0</span>, <span class="n">30</span>);
+day.setDate(day.getDate() + <span class="n">5</span>);        <span class="c">// the month changes by itself</span>
+console.log(day.getDate(), day.getMonth() + <span class="n">1</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">4 2</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find the weekday name of 15 August 1947.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> day = <span class="k">new</span> Date(<span class="n">1947</span>, <span class="n">7</span>, <span class="n">15</span>);
+console.log(day.toLocaleDateString(<span class="s">&quot;en-IN&quot;</span>, { weekday: <span class="s">&quot;long&quot;</span> }));</code></pre><div class="out"><span>Output</span><pre tabindex="0">Friday</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="23"> I finished this lesson</label></article>
+<h2 class="part" id="part5"><small>Part 5</small>Work with web pages</h2>
+<article id="l24"><div class="num" aria-hidden="true">24</div><h3>Find and change elements</h3>
+<p class="hi" lang="hi">JavaScript से page की कोई भी चीज़ ढूँढकर बदल सकते हैं। इसे DOM कहते हैं।</p>
+<p>The browser turns your HTML into a tree of objects called the DOM. JavaScript changes these objects, and the page changes at once.</p>
+<p><code>document.querySelector()</code> finds the first element that matches a CSS selector. <code>querySelectorAll()</code> finds all of them.</p>
+<p>The results in this part are live, so you can tap the buttons. They have a little extra CSS to make them easier to read.</p>
+<h4>Change text</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">h2</span> id=<span class="s">&quot;title&quot;</span>&gt;Old heading&lt;/<span class="k">h2</span>&gt;
+&lt;<span class="k">p</span> class=<span class="s">&quot;info&quot;</span>&gt;Old text&lt;/<span class="k">p</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  <span class="k">const</span> title = document.querySelector(<span class="s">&quot;#title&quot;</span>);
+  title.textContent = <span class="s">&quot;New heading&quot;</span>;
+
+  document.querySelector(<span class="s">&quot;.info&quot;</span>).textContent = <span class="s">&quot;Changed by JavaScript&quot;</span>;
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:116px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;h2 id=&quot;title&quot;&gt;Old heading&lt;/h2&gt;
+&lt;p class=&quot;info&quot;&gt;Old text&lt;/p&gt;
+
+&lt;script&gt;
+  const title = document.querySelector(&quot;#title&quot;);
+  title.textContent = &quot;New heading&quot;;
+
+  document.querySelector(&quot;.info&quot;).textContent = &quot;Changed by JavaScript&quot;;
+&lt;/script&gt;"></iframe></div></div>
+<h4>Change many elements and an attribute</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">ul</span>&gt;
+  &lt;<span class="k">li</span>&gt;Tea&lt;/<span class="k">li</span>&gt;
+  &lt;<span class="k">li</span>&gt;Coffee&lt;/<span class="k">li</span>&gt;
+&lt;/<span class="k">ul</span>&gt;
+&lt;<span class="k">a</span> href=<span class="s">&quot;#&quot;</span>&gt;MDN&lt;/<span class="k">a</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  document.querySelectorAll(<span class="s">&quot;li&quot;</span>).forEach((li, i) =&gt; {
+    li.textContent = <span class="s">`${i + 1}. ${li.textContent} is ready`</span>;
+  });
+  document.querySelector(<span class="s">&quot;a&quot;</span>).href = <span class="s">&quot;https://developer.mozilla.org&quot;</span>;
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:112px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;ul&gt;
+  &lt;li&gt;Tea&lt;/li&gt;
+  &lt;li&gt;Coffee&lt;/li&gt;
+&lt;/ul&gt;
+&lt;a href=&quot;#&quot;&gt;MDN&lt;/a&gt;
+
+&lt;script&gt;
+  document.querySelectorAll(&quot;li&quot;).forEach((li, i) =&gt; {
+    li.textContent = `${i + 1}. ${li.textContent} is ready`;
+  });
+  document.querySelector(&quot;a&quot;).href = &quot;https://developer.mozilla.org&quot;;
+&lt;/script&gt;"></iframe></div></div>
+<p>Use <code>textContent</code> for text that comes from a person. <code>innerHTML</code> runs the text as HTML, so a bad person could put harmful code in your page.</p>
+<div class="try"><p><b>Try it:</b> Change the text of a paragraph with the id <code>price</code> to <code>Rs 99</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span> id=<span class="s">&quot;price&quot;</span>&gt;Rs 0&lt;/<span class="k">p</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  document.querySelector(<span class="s">&quot;#price&quot;</span>).textContent = <span class="s">&quot;Rs 99&quot;</span>;
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:56px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;p id=&quot;price&quot;&gt;Rs 0&lt;/p&gt;
+
+&lt;script&gt;
+  document.querySelector(&quot;#price&quot;).textContent = &quot;Rs 99&quot;;
+&lt;/script&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="24"> I finished this lesson</label></article>
+<article id="l25"><div class="num" aria-hidden="true">25</div><h3>Clicks and other events</h3>
+<p class="hi" lang="hi">Click करना, लिखना या key दबाना event है। addEventListener उस पर काम करता है।</p>
+<p>An event is something that happens on the page, like a click. <code>addEventListener()</code> takes the event name and a function to run.</p>
+<p>Common events are <code>click</code>, <code>input</code> (text changed), <code>change</code>, <code>submit</code> and <code>keydown</code>.</p>
+<h4>Count the clicks</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">button</span> id=<span class="s">&quot;add&quot;</span>&gt;Add 1&lt;/<span class="k">button</span>&gt;
+&lt;<span class="k">p</span>&gt;Count: &lt;<span class="k">b</span> id=<span class="s">&quot;count&quot;</span>&gt;0&lt;/<span class="k">b</span>&gt;&lt;/<span class="k">p</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  <span class="k">const</span> countText = document.querySelector(<span class="s">&quot;#count&quot;</span>);
+  <span class="k">let</span> count = <span class="n">0</span>;
+
+  document.querySelector(<span class="s">&quot;#add&quot;</span>).addEventListener(<span class="s">&quot;click&quot;</span>, () =&gt; {
+    count++;
+    countText.textContent = count;
+  });
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:108px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;button id=&quot;add&quot;&gt;Add 1&lt;/button&gt;
+&lt;p&gt;Count: &lt;b id=&quot;count&quot;&gt;0&lt;/b&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const countText = document.querySelector(&quot;#count&quot;);
+  let count = 0;
+
+  document.querySelector(&quot;#add&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    count++;
+    countText.textContent = count;
+  });
+&lt;/script&gt;"></iframe></div></div>
+<h4>Show text while typing</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">input</span> id=<span class="s">&quot;name&quot;</span> placeholder=<span class="s">&quot;Type your name&quot;</span> aria-label=<span class="s">&quot;Your name&quot;</span>&gt;
+&lt;<span class="k">p</span> id=<span class="s">&quot;hello&quot;</span>&gt;Hello!&lt;/<span class="k">p</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  <span class="k">const</span> hello = document.querySelector(<span class="s">&quot;#hello&quot;</span>);
+
+  document.querySelector(<span class="s">&quot;#name&quot;</span>).addEventListener(<span class="s">&quot;input&quot;</span>, (event) =&gt; {
+    hello.textContent = <span class="s">`Hello ${event.target.value}!`</span>;
+  });
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:108px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;input id=&quot;name&quot; placeholder=&quot;Type your name&quot; aria-label=&quot;Your name&quot;&gt;
+&lt;p id=&quot;hello&quot;&gt;Hello!&lt;/p&gt;
+
+&lt;script&gt;
+  const hello = document.querySelector(&quot;#hello&quot;);
+
+  document.querySelector(&quot;#name&quot;).addEventListener(&quot;input&quot;, (event) =&gt; {
+    hello.textContent = `Hello ${event.target.value}!`;
+  });
+&lt;/script&gt;"></iframe></div></div>
+<p>The function gets an <code>event</code> object. <code>event.target</code> is the element where the event happened.</p>
+<div class="try"><p><b>Try it:</b> Make a button that changes its own text to <code>Thank you</code> when you tap it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">button</span> id=<span class="s">&quot;like&quot;</span>&gt;Like&lt;/<span class="k">button</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  <span class="k">const</span> button = document.querySelector(<span class="s">&quot;#like&quot;</span>);
+  button.addEventListener(<span class="s">&quot;click&quot;</span>, () =&gt; {
+    button.textContent = <span class="s">&quot;Thank you&quot;</span>;
+  });
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:60px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;button id=&quot;like&quot;&gt;Like&lt;/button&gt;
+
+&lt;script&gt;
+  const button = document.querySelector(&quot;#like&quot;);
+  button.addEventListener(&quot;click&quot;, () =&gt; {
+    button.textContent = &quot;Thank you&quot;;
+  });
+&lt;/script&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="25"> I finished this lesson</label></article>
+<article id="l26"><div class="num" aria-hidden="true">26</div><h3>Create and remove elements</h3>
+<p class="hi" lang="hi">JavaScript से नई चीज़ें बनाकर page में जोड़ सकते हैं और हटा भी सकते हैं।</p>
+<p><code>document.createElement()</code> makes a new element. It is not on the page until you add it with <code>append()</code>. <code>remove()</code> takes an element away.</p>
+<h4>Build a list from data</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">ul</span> id=<span class="s">&quot;menu&quot;</span>&gt;&lt;/<span class="k">ul</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  <span class="k">const</span> foods = [<span class="s">&quot;Dosa&quot;</span>, <span class="s">&quot;Poha&quot;</span>, <span class="s">&quot;Paratha&quot;</span>];
+  <span class="k">const</span> menu = document.querySelector(<span class="s">&quot;#menu&quot;</span>);
+
+  <span class="k">for</span> (<span class="k">const</span> food <span class="k">of</span> foods) {
+    <span class="k">const</span> li = document.createElement(<span class="s">&quot;li&quot;</span>);
+    li.textContent = food;
+    menu.append(li);
+  }
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:104px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;ul id=&quot;menu&quot;&gt;&lt;/ul&gt;
+
+&lt;script&gt;
+  const foods = [&quot;Dosa&quot;, &quot;Poha&quot;, &quot;Paratha&quot;];
+  const menu = document.querySelector(&quot;#menu&quot;);
+
+  for (const food of foods) {
+    const li = document.createElement(&quot;li&quot;);
+    li.textContent = food;
+    menu.append(li);
+  }
+&lt;/script&gt;"></iframe></div></div>
+<h4>One listener for many buttons</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">ul</span> id=<span class="s">&quot;list&quot;</span>&gt;
+  &lt;<span class="k">li</span>&gt;Milk &lt;<span class="k">button</span>&gt;Remove&lt;/<span class="k">button</span>&gt;&lt;/<span class="k">li</span>&gt;
+  &lt;<span class="k">li</span>&gt;Bread &lt;<span class="k">button</span>&gt;Remove&lt;/<span class="k">button</span>&gt;&lt;/<span class="k">li</span>&gt;
+  &lt;<span class="k">li</span>&gt;Eggs &lt;<span class="k">button</span>&gt;Remove&lt;/<span class="k">button</span>&gt;&lt;/<span class="k">li</span>&gt;
+&lt;/<span class="k">ul</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  document.querySelector(<span class="s">&quot;#list&quot;</span>).addEventListener(<span class="s">&quot;click&quot;</span>, (event) =&gt; {
+    <span class="k">if</span> (event.target.matches(<span class="s">&quot;button&quot;</span>)) {
+      event.target.closest(<span class="s">&quot;li&quot;</span>).remove();
+    }
+  });
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:164px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;ul id=&quot;list&quot;&gt;
+  &lt;li&gt;Milk &lt;button&gt;Remove&lt;/button&gt;&lt;/li&gt;
+  &lt;li&gt;Bread &lt;button&gt;Remove&lt;/button&gt;&lt;/li&gt;
+  &lt;li&gt;Eggs &lt;button&gt;Remove&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;script&gt;
+  document.querySelector(&quot;#list&quot;).addEventListener(&quot;click&quot;, (event) =&gt; {
+    if (event.target.matches(&quot;button&quot;)) {
+      event.target.closest(&quot;li&quot;).remove();
+    }
+  });
+&lt;/script&gt;"></iframe></div></div>
+<p>The click travels up from the button to the list. So one listener on the list works for every button, even for buttons added later. This is called event delegation.</p>
+<div class="try"><p><b>Try it:</b> Make a button that adds a new line <code>Hello</code> each time you tap it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">button</span> id=<span class="s">&quot;more&quot;</span>&gt;Say hello&lt;/<span class="k">button</span>&gt;
+&lt;<span class="k">div</span> id=<span class="s">&quot;box&quot;</span>&gt;&lt;/<span class="k">div</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  document.querySelector(<span class="s">&quot;#more&quot;</span>).addEventListener(<span class="s">&quot;click&quot;</span>, () =&gt; {
+    <span class="k">const</span> p = document.createElement(<span class="s">&quot;p&quot;</span>);
+    p.textContent = <span class="s">&quot;Hello&quot;</span>;
+    document.querySelector(<span class="s">&quot;#box&quot;</span>).append(p);
+  });
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:60px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;button id=&quot;more&quot;&gt;Say hello&lt;/button&gt;
+&lt;div id=&quot;box&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+  document.querySelector(&quot;#more&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    const p = document.createElement(&quot;p&quot;);
+    p.textContent = &quot;Hello&quot;;
+    document.querySelector(&quot;#box&quot;).append(p);
+  });
+&lt;/script&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="26"> I finished this lesson</label></article>
+<article id="l27"><div class="num" aria-hidden="true">27</div><h3>Read and check a form</h3>
+<p class="hi" lang="hi">Form से value लेते हैं, जाँचते हैं, और गलती हो तो बताते हैं।</p>
+<p>A form reloads the page when it is sent. <code>event.preventDefault()</code> stops that, so your code can do the work.</p>
+<p>The <code>value</code> of an input is always text. Use <code>Number()</code> when you need a number.</p>
+<h4>Add two numbers</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">form</span> id=<span class="s">&quot;sum&quot;</span>&gt;
+  &lt;<span class="k">input</span> name=<span class="s">&quot;a&quot;</span> type=<span class="s">&quot;number&quot;</span> aria-label=<span class="s">&quot;First number&quot;</span> required&gt;
+  &lt;<span class="k">input</span> name=<span class="s">&quot;b&quot;</span> type=<span class="s">&quot;number&quot;</span> aria-label=<span class="s">&quot;Second number&quot;</span> required&gt;
+  &lt;<span class="k">button</span>&gt;Add&lt;/<span class="k">button</span>&gt;
+&lt;/<span class="k">form</span>&gt;
+&lt;<span class="k">p</span> id=<span class="s">&quot;answer&quot;</span>&gt;Type two numbers.&lt;/<span class="k">p</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  <span class="k">const</span> form = document.querySelector(<span class="s">&quot;#sum&quot;</span>);
+
+  form.addEventListener(<span class="s">&quot;submit&quot;</span>, (event) =&gt; {
+    event.preventDefault();
+    <span class="k">const</span> a = Number(form.elements.a.value);
+    <span class="k">const</span> b = Number(form.elements.b.value);
+    document.querySelector(<span class="s">&quot;#answer&quot;</span>).textContent = <span class="s">`Answer: ${a + b}`</span>;
+  });
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:196px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;form id=&quot;sum&quot;&gt;
+  &lt;input name=&quot;a&quot; type=&quot;number&quot; aria-label=&quot;First number&quot; required&gt;
+  &lt;input name=&quot;b&quot; type=&quot;number&quot; aria-label=&quot;Second number&quot; required&gt;
+  &lt;button&gt;Add&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id=&quot;answer&quot;&gt;Type two numbers.&lt;/p&gt;
+
+&lt;script&gt;
+  const form = document.querySelector(&quot;#sum&quot;);
+
+  form.addEventListener(&quot;submit&quot;, (event) =&gt; {
+    event.preventDefault();
+    const a = Number(form.elements.a.value);
+    const b = Number(form.elements.b.value);
+    document.querySelector(&quot;#answer&quot;).textContent = `Answer: ${a + b}`;
+  });
+&lt;/script&gt;"></iframe></div></div>
+<h4>Check before accepting</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">form</span> id=<span class="s">&quot;join&quot;</span>&gt;
+  &lt;<span class="k">label</span>&gt;Password &lt;<span class="k">input</span> name=<span class="s">&quot;pass&quot;</span> type=<span class="s">&quot;password&quot;</span>&gt;&lt;/<span class="k">label</span>&gt;
+  &lt;<span class="k">button</span>&gt;Join&lt;/<span class="k">button</span>&gt;
+&lt;/<span class="k">form</span>&gt;
+&lt;<span class="k">p</span> id=<span class="s">&quot;note&quot;</span> role=<span class="s">&quot;status&quot;</span>&gt;&lt;/<span class="k">p</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  <span class="k">const</span> joinForm = document.querySelector(<span class="s">&quot;#join&quot;</span>);
+  <span class="k">const</span> note = document.querySelector(<span class="s">&quot;#note&quot;</span>);
+
+  joinForm.addEventListener(<span class="s">&quot;submit&quot;</span>, (event) =&gt; {
+    event.preventDefault();
+    <span class="k">const</span> pass = <span class="k">new</span> FormData(joinForm).get(<span class="s">&quot;pass&quot;</span>);
+    note.textContent = pass.length &lt; <span class="n">8</span>
+      ? <span class="s">&quot;Use at least 8 characters&quot;</span>
+      : <span class="s">&quot;Password length is fine&quot;</span>;
+  });
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:136px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;form id=&quot;join&quot;&gt;
+  &lt;label&gt;Password &lt;input name=&quot;pass&quot; type=&quot;password&quot;&gt;&lt;/label&gt;
+  &lt;button&gt;Join&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id=&quot;note&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const joinForm = document.querySelector(&quot;#join&quot;);
+  const note = document.querySelector(&quot;#note&quot;);
+
+  joinForm.addEventListener(&quot;submit&quot;, (event) =&gt; {
+    event.preventDefault();
+    const pass = new FormData(joinForm).get(&quot;pass&quot;);
+    note.textContent = pass.length &lt; 8
+      ? &quot;Use at least 8 characters&quot;
+      : &quot;Password length is fine&quot;;
+  });
+&lt;/script&gt;"></iframe></div></div>
+<p>Checks in the browser help the user, but anyone can skip them. A real website must check everything again on the server.</p>
+<div class="try"><p><b>Try it:</b> Make a box for an age. On submit, show <code>You can vote</code> for 18 or more, else <code>Too young</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">form</span> id=<span class="s">&quot;vote&quot;</span>&gt;
+  &lt;<span class="k">input</span> name=<span class="s">&quot;age&quot;</span> type=<span class="s">&quot;number&quot;</span> aria-label=<span class="s">&quot;Age&quot;</span> required&gt;
+  &lt;<span class="k">button</span>&gt;Check&lt;/<span class="k">button</span>&gt;
+&lt;/<span class="k">form</span>&gt;
+&lt;<span class="k">p</span> id=<span class="s">&quot;result&quot;</span>&gt;&lt;/<span class="k">p</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  <span class="k">const</span> vote = document.querySelector(<span class="s">&quot;#vote&quot;</span>);
+  vote.addEventListener(<span class="s">&quot;submit&quot;</span>, (event) =&gt; {
+    event.preventDefault();
+    <span class="k">const</span> age = Number(vote.elements.age.value);
+    document.querySelector(<span class="s">&quot;#result&quot;</span>).textContent =
+      age &gt;= <span class="n">18</span> ? <span class="s">&quot;You can vote&quot;</span> : <span class="s">&quot;Too young&quot;</span>;
+  });
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:112px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;form id=&quot;vote&quot;&gt;
+  &lt;input name=&quot;age&quot; type=&quot;number&quot; aria-label=&quot;Age&quot; required&gt;
+  &lt;button&gt;Check&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id=&quot;result&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const vote = document.querySelector(&quot;#vote&quot;);
+  vote.addEventListener(&quot;submit&quot;, (event) =&gt; {
+    event.preventDefault();
+    const age = Number(vote.elements.age.value);
+    document.querySelector(&quot;#result&quot;).textContent =
+      age &gt;= 18 ? &quot;You can vote&quot; : &quot;Too young&quot;;
+  });
+&lt;/script&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="27"> I finished this lesson</label></article>
+<article id="l28"><div class="num" aria-hidden="true">28</div><h3>Change classes and styles</h3>
+<p class="hi" lang="hi">रूप बदलने के लिए CSS class जोड़ें या हटाएँ। classList यही काम करता है।</p>
+<p>Write the look in CSS, then turn it on and off with JavaScript. <code>classList</code> has <code>add</code>, <code>remove</code>, <code>toggle</code> and <code>contains</code>.</p>
+<p>Use <code>element.style</code> only for values that you calculate, such as a width.</p>
+<h4>Turn a dark look on and off</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">style</span>&gt;
+  .card { padding: 16px; border: 1px solid gray; }
+  .card.dark { background: #222; color: white; }
+&lt;/<span class="k">style</span>&gt;
+
+&lt;<span class="k">div</span> class=<span class="s">&quot;card&quot;</span>&gt;I am a card&lt;/<span class="k">div</span>&gt;
+&lt;<span class="k">button</span> id=<span class="s">&quot;mode&quot;</span>&gt;Change look&lt;/<span class="k">button</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  <span class="k">const</span> card = document.querySelector(<span class="s">&quot;.card&quot;</span>);
+  document.querySelector(<span class="s">&quot;#mode&quot;</span>).addEventListener(<span class="s">&quot;click&quot;</span>, () =&gt; {
+    card.classList.toggle(<span class="s">&quot;dark&quot;</span>);
+  });
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:118px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;style&gt;
+  .card { padding: 16px; border: 1px solid gray; }
+  .card.dark { background: #222; color: white; }
+&lt;/style&gt;
+
+&lt;div class=&quot;card&quot;&gt;I am a card&lt;/div&gt;
+&lt;button id=&quot;mode&quot;&gt;Change look&lt;/button&gt;
+
+&lt;script&gt;
+  const card = document.querySelector(&quot;.card&quot;);
+  document.querySelector(&quot;#mode&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    card.classList.toggle(&quot;dark&quot;);
+  });
+&lt;/script&gt;"></iframe></div></div>
+<h4>A bar with a calculated width</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">input</span> id=<span class="s">&quot;range&quot;</span> type=<span class="s">&quot;range&quot;</span> value=<span class="s">&quot;40&quot;</span> aria-label=<span class="s">&quot;Width&quot;</span>&gt;
+&lt;<span class="k">div</span> id=<span class="s">&quot;bar&quot;</span> style=<span class="s">&quot;height: 20px; background: teal; width: 40%&quot;</span>&gt;&lt;/<span class="k">div</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  <span class="k">const</span> bar = document.querySelector(<span class="s">&quot;#bar&quot;</span>);
+  document.querySelector(<span class="s">&quot;#range&quot;</span>).addEventListener(<span class="s">&quot;input&quot;</span>, (event) =&gt; {
+    bar.style.width = event.target.value + <span class="s">&quot;%&quot;</span>;
+  });
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:72px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;input id=&quot;range&quot; type=&quot;range&quot; value=&quot;40&quot; aria-label=&quot;Width&quot;&gt;
+&lt;div id=&quot;bar&quot; style=&quot;height: 20px; background: teal; width: 40%&quot;&gt;&lt;/div&gt;
+
+&lt;script&gt;
+  const bar = document.querySelector(&quot;#bar&quot;);
+  document.querySelector(&quot;#range&quot;).addEventListener(&quot;input&quot;, (event) =&gt; {
+    bar.style.width = event.target.value + &quot;%&quot;;
+  });
+&lt;/script&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Make a button that shows and hides a paragraph. Hint: use the <code>hidden</code> property.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">button</span> id=<span class="s">&quot;toggle&quot;</span>&gt;Show or hide&lt;/<span class="k">button</span>&gt;
+&lt;<span class="k">p</span> id=<span class="s">&quot;more&quot;</span>&gt;Here are more details.&lt;/<span class="k">p</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  <span class="k">const</span> more = document.querySelector(<span class="s">&quot;#more&quot;</span>);
+  document.querySelector(<span class="s">&quot;#toggle&quot;</span>).addEventListener(<span class="s">&quot;click&quot;</span>, () =&gt; {
+    more.hidden = !more.hidden;
+  });
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:108px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;button id=&quot;toggle&quot;&gt;Show or hide&lt;/button&gt;
+&lt;p id=&quot;more&quot;&gt;Here are more details.&lt;/p&gt;
+
+&lt;script&gt;
+  const more = document.querySelector(&quot;#more&quot;);
+  document.querySelector(&quot;#toggle&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    more.hidden = !more.hidden;
+  });
+&lt;/script&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="28"> I finished this lesson</label></article>
+<article id="l29"><div class="num" aria-hidden="true">29</div><h3>Save data in the browser</h3>
+<p class="hi" lang="hi">localStorage में रखा data page बंद करने के बाद भी रहता है।</p>
+<p><code>localStorage</code> keeps small data in the user's browser. It stays after the page is closed. It stores only text, so use JSON for arrays and objects.</p>
+<p>This page uses it to remember the lessons you have finished. Never keep passwords or secrets there, because any script on the page can read it.</p>
+<h4>Remember a number</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">button</span> id=<span class="s">&quot;visit&quot;</span>&gt;Add a visit&lt;/<span class="k">button</span>&gt;
+&lt;<span class="k">button</span> id=<span class="s">&quot;clear&quot;</span>&gt;Clear&lt;/<span class="k">button</span>&gt;
+&lt;<span class="k">p</span>&gt;Saved visits: &lt;<span class="k">b</span> id=<span class="s">&quot;total&quot;</span>&gt;&lt;/<span class="k">b</span>&gt;&lt;/<span class="k">p</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  <span class="k">const</span> KEY = <span class="s">&quot;demo-visits&quot;</span>;
+  <span class="k">const</span> total = document.querySelector(<span class="s">&quot;#total&quot;</span>);
+
+  <span class="k">function</span> show() {
+    total.textContent = localStorage.getItem(KEY) ?? <span class="n">0</span>;
+  }
+  document.querySelector(<span class="s">&quot;#visit&quot;</span>).addEventListener(<span class="s">&quot;click&quot;</span>, () =&gt; {
+    <span class="k">const</span> old = Number(localStorage.getItem(KEY) ?? <span class="n">0</span>);
+    localStorage.setItem(KEY, old + <span class="n">1</span>);
+    show();
+  });
+  document.querySelector(<span class="s">&quot;#clear&quot;</span>).addEventListener(<span class="s">&quot;click&quot;</span>, () =&gt; {
+    localStorage.removeItem(KEY);
+    show();
+  });
+  show();
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:108px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;button id=&quot;visit&quot;&gt;Add a visit&lt;/button&gt;
+&lt;button id=&quot;clear&quot;&gt;Clear&lt;/button&gt;
+&lt;p&gt;Saved visits: &lt;b id=&quot;total&quot;&gt;&lt;/b&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const KEY = &quot;demo-visits&quot;;
+  const total = document.querySelector(&quot;#total&quot;);
+
+  function show() {
+    total.textContent = localStorage.getItem(KEY) ?? 0;
+  }
+  document.querySelector(&quot;#visit&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    const old = Number(localStorage.getItem(KEY) ?? 0);
+    localStorage.setItem(KEY, old + 1);
+    show();
+  });
+  document.querySelector(&quot;#clear&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+    localStorage.removeItem(KEY);
+    show();
+  });
+  show();
+&lt;/script&gt;"></iframe></div></div>
+<p>Tap the button a few times and then reload this page. The number is still there.</p>
+<h4>Save an array</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span> id=<span class="s">&quot;out&quot;</span>&gt;&lt;/<span class="k">p</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  localStorage.setItem(<span class="s">&quot;demo-items&quot;</span>, JSON.stringify([<span class="s">&quot;Pen&quot;</span>, <span class="s">&quot;Book&quot;</span>]));
+
+  <span class="k">const</span> items = JSON.parse(localStorage.getItem(<span class="s">&quot;demo-items&quot;</span>)) ?? [];
+  document.querySelector(<span class="s">&quot;#out&quot;</span>).textContent = <span class="s">`Item 2 is ${items[1]}`</span>;
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:56px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;p id=&quot;out&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  localStorage.setItem(&quot;demo-items&quot;, JSON.stringify([&quot;Pen&quot;, &quot;Book&quot;]));
+
+  const items = JSON.parse(localStorage.getItem(&quot;demo-items&quot;)) ?? [];
+  document.querySelector(&quot;#out&quot;).textContent = `Item 2 is ${items[1]}`;
+&lt;/script&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Save the city <code>Pune</code> with the key <code>demo-city</code>, then read it and show it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">p</span> id=<span class="s">&quot;city&quot;</span>&gt;&lt;/<span class="k">p</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  localStorage.setItem(<span class="s">&quot;demo-city&quot;</span>, <span class="s">&quot;Pune&quot;</span>);
+  document.querySelector(<span class="s">&quot;#city&quot;</span>).textContent = localStorage.getItem(<span class="s">&quot;demo-city&quot;</span>);
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:56px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;p id=&quot;city&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  localStorage.setItem(&quot;demo-city&quot;, &quot;Pune&quot;);
+  document.querySelector(&quot;#city&quot;).textContent = localStorage.getItem(&quot;demo-city&quot;);
+&lt;/script&gt;"></iframe></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="29"> I finished this lesson</label></article>
+<article id="l30"><div class="num" aria-hidden="true">30</div><h3>Timers</h3>
+<p class="hi" lang="hi">setTimeout एक बार थोड़ी देर बाद चलता है। setInterval बार-बार चलता है।</p>
+<p><code>setTimeout()</code> runs a function once after some time. <code>setInterval()</code> runs it again and again. The time is in milliseconds, so 1000 is one second.</p>
+<p>JavaScript does not wait at a timer. It runs the next lines first. <code>clearInterval()</code> stops a repeating timer.</p>
+<h4>The order may surprise you</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>console.log(<span class="s">&quot;First&quot;</span>);
+setTimeout(() =&gt; console.log(<span class="s">&quot;After the wait&quot;</span>), <span class="n">500</span>);
+console.log(<span class="s">&quot;Second&quot;</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">First
+Second
+After the wait</pre></div></div>
+<h4>Repeat three times</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">let</span> n = <span class="n">0</span>;
+<span class="k">const</span> timer = setInterval(() =&gt; {
+  n++;
+  console.log(<span class="s">&quot;Tick&quot;</span>, n);
+  <span class="k">if</span> (n === <span class="n">3</span>) clearInterval(timer);
+}, <span class="n">200</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">Tick 1
+Tick 2
+Tick 3</pre></div></div>
+<h4>A countdown on the page</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">button</span> id=<span class="s">&quot;start&quot;</span>&gt;Start&lt;/<span class="k">button</span>&gt;
+&lt;<span class="k">p</span> id=<span class="s">&quot;time&quot;</span>&gt;5&lt;/<span class="k">p</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  <span class="k">const</span> time = document.querySelector(<span class="s">&quot;#time&quot;</span>);
+  <span class="k">const</span> start = document.querySelector(<span class="s">&quot;#start&quot;</span>);
+
+  start.addEventListener(<span class="s">&quot;click&quot;</span>, () =&gt; {
+    <span class="k">let</span> left = <span class="n">5</span>;
+    time.textContent = left;
+    start.disabled = <span class="k">true</span>;
+
+    <span class="k">const</span> timer = setInterval(() =&gt; {
+      left--;
+      time.textContent = left &gt; <span class="n">0</span> ? left : <span class="s">&quot;Time is up!&quot;</span>;
+      <span class="k">if</span> (left === <span class="n">0</span>) {
+        clearInterval(timer);
+        start.disabled = <span class="k">false</span>;
+      }
+    }, <span class="n">1000</span>);
+  });
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:108px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;button id=&quot;start&quot;&gt;Start&lt;/button&gt;
+&lt;p id=&quot;time&quot;&gt;5&lt;/p&gt;
+
+&lt;script&gt;
+  const time = document.querySelector(&quot;#time&quot;);
+  const start = document.querySelector(&quot;#start&quot;);
+
+  start.addEventListener(&quot;click&quot;, () =&gt; {
+    let left = 5;
+    time.textContent = left;
+    start.disabled = true;
+
+    const timer = setInterval(() =&gt; {
+      left--;
+      time.textContent = left &gt; 0 ? left : &quot;Time is up!&quot;;
+      if (left === 0) {
+        clearInterval(timer);
+        start.disabled = false;
+      }
+    }, 1000);
+  });
+&lt;/script&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Print <code>Tea is ready</code> after one second.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>setTimeout(() =&gt; console.log(<span class="s">&quot;Tea is ready&quot;</span>), <span class="n">1000</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">Tea is ready</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="30"> I finished this lesson</label></article>
+<h2 class="part" id="part6"><small>Part 6</small>Errors and classes</h2>
+<article id="l31"><div class="num" aria-hidden="true">31</div><h3>Handle errors</h3>
+<p class="hi" lang="hi">Error आने पर program बंद न हो, इसलिए try और catch।</p>
+<p>An error stops your code. Put risky code in <code>try</code> and handle the problem in <code>catch</code>. <code>finally</code> always runs.</p>
+<p>Use <code>throw</code> to raise your own error when a value makes no sense.</p>
+<h4>Catch an error</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">function</span> readUser(text) {
+  <span class="k">try</span> {
+    <span class="k">const</span> user = JSON.parse(text);
+    console.log(<span class="s">&quot;Name:&quot;</span>, user.name);
+  } <span class="k">catch</span> (error) {
+    console.log(<span class="s">&quot;Bad data:&quot;</span>, error.name);
+  } <span class="k">finally</span> {
+    console.log(<span class="s">&quot;Finished&quot;</span>);
+  }
+}
+
+readUser(<span class="s">&#x27;{&quot;name&quot;: &quot;Ravi&quot;}&#x27;</span>);
+readUser(<span class="s">&quot;not json&quot;</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">Name: Ravi
+Finished
+Bad data: SyntaxError
+Finished</pre></div></div>
+<h4>Raise your own error</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">function</span> setAge(age) {
+  <span class="k">if</span> (age &lt; <span class="n">0</span>) {
+    <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">&quot;Age cannot be negative&quot;</span>);
+  }
+  <span class="k">return</span> age;
+}
+
+<span class="k">try</span> {
+  setAge(-<span class="n">5</span>);
+} <span class="k">catch</span> (error) {
+  console.log(<span class="s">&quot;Error:&quot;</span>, error.message);
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Error: Age cannot be negative</pre></div></div>
+<p>Dividing by zero is not an error in JavaScript. <code>5 / 0</code> gives <code>Infinity</code>.</p>
+<div class="try"><p><b>Try it:</b> Write <code>divide(a, b)</code> that throws an error when b is 0. Catch it and print the message.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">function</span> divide(a, b) {
+  <span class="k">if</span> (b === <span class="n">0</span>) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">&quot;Cannot divide by zero&quot;</span>);
+  <span class="k">return</span> a / b;
+}
+
+<span class="k">try</span> {
+  console.log(divide(<span class="n">10</span>, <span class="n">2</span>));
+  console.log(divide(<span class="n">10</span>, <span class="n">0</span>));
+} <span class="k">catch</span> (error) {
+  console.log(error.message);
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">5
+Cannot divide by zero</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="31"> I finished this lesson</label></article>
+<article id="l32"><div class="num" aria-hidden="true">32</div><h3>Classes and objects</h3>
+<p class="hi" lang="hi">Class एक नक्शा है, और object उससे बनी असली चीज़।</p>
+<p>A class is a plan. An object is a real thing made from that plan with <code>new</code>. The <code>constructor</code> runs when you make an object. <code>this</code> means this object.</p>
+<p>A name that starts with <code>#</code> is private. Only code inside the class can use it. <code>get</code> makes a method that you read like a normal value.</p>
+<h4>A bank account</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">class</span> Account {
+  #balance = <span class="n">0</span>;                 <span class="c">// private</span>
+
+  constructor(owner) {
+    <span class="k">this</span>.owner = owner;
+  }
+  deposit(amount) {
+    <span class="k">if</span> (amount &lt;= <span class="n">0</span>) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">&quot;Amount must be more than 0&quot;</span>);
+    <span class="k">this</span>.#balance += amount;
+  }
+  <span class="k">get</span> balance() {
+    <span class="k">return</span> <span class="k">this</span>.#balance;
+  }
+}
+
+<span class="k">const</span> acc = <span class="k">new</span> Account(<span class="s">&quot;Ravi&quot;</span>);
+acc.deposit(<span class="n">150</span>);
+console.log(acc.owner, acc.balance);</code></pre><div class="out"><span>Output</span><pre tabindex="0">Ravi 150</pre></div></div>
+<h4>Keep <code>this</code> safe in a callback</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">class</span> Timer {
+  constructor(name) {
+    <span class="k">this</span>.name = name;
+  }
+  start() {
+    <span class="c">// an arrow function keeps the same &quot;this&quot;</span>
+    setTimeout(() =&gt; console.log(<span class="k">this</span>.name, <span class="s">&quot;is done&quot;</span>), <span class="n">100</span>);
+  }
+}
+<span class="k">new</span> Timer(<span class="s">&quot;Rice&quot;</span>).start();</code></pre><div class="out"><span>Output</span><pre tabindex="0">Rice is done</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a <code>Dog</code> class with a name and a <code>bark</code> method.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">class</span> Dog {
+  constructor(name) {
+    <span class="k">this</span>.name = name;
+  }
+  bark() {
+    console.log(<span class="s">`${this.name} says woof`</span>);
+  }
+}
+<span class="k">new</span> Dog(<span class="s">&quot;Tommy&quot;</span>).bark();</code></pre><div class="out"><span>Output</span><pre tabindex="0">Tommy says woof</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="32"> I finished this lesson</label></article>
+<article id="l33"><div class="num" aria-hidden="true">33</div><h3>Inheritance</h3>
+<p class="hi" lang="hi">एक class दूसरी class के गुण ले सकती है।</p>
+<p>With <code>extends</code>, a child class gets everything from its parent. It can add new methods or change old ones. <code>super()</code> calls the parent, and it must come before <code>this</code>.</p>
+<p>A <code>static</code> method belongs to the class itself, not to one object.</p>
+<h4>Parent and child</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">class</span> Animal {
+  constructor(name) {
+    <span class="k">this</span>.name = name;
+  }
+  speak() {
+    <span class="k">return</span> <span class="s">&quot;...&quot;</span>;
+  }
+}
+
+<span class="k">class</span> Cat <span class="k">extends</span> Animal {
+  speak() {
+    <span class="k">return</span> <span class="s">&quot;Meow&quot;</span>;
+  }
+}
+
+<span class="k">class</span> Cow <span class="k">extends</span> Animal {
+  constructor(name, milk) {
+    <span class="k">super</span>(name);
+    <span class="k">this</span>.milk = milk;
+  }
+  speak() {
+    <span class="k">return</span> <span class="s">&quot;Moo&quot;</span>;
+  }
+}
+
+<span class="k">for</span> (<span class="k">const</span> animal <span class="k">of</span> [<span class="k">new</span> Cat(<span class="s">&quot;Kitty&quot;</span>), <span class="k">new</span> Cow(<span class="s">&quot;Gauri&quot;</span>, <span class="n">10</span>)]) {
+  console.log(animal.name, animal.speak(), animal <span class="k">instanceof</span> Animal);
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Kitty Meow true
+Gauri Moo true</pre></div></div>
+<h4>A static method</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">class</span> Temperature {
+  <span class="k">static</span> toFahrenheit(c) {
+    <span class="k">return</span> c * <span class="n">9</span> / <span class="n">5</span> + <span class="n">32</span>;
+  }
+}
+console.log(Temperature.toFahrenheit(<span class="n">100</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">212</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a <code>Car</code> class that extends <code>Vehicle</code> and always has 4 wheels.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">class</span> Vehicle {
+  constructor(wheels) {
+    <span class="k">this</span>.wheels = wheels;
+  }
+}
+<span class="k">class</span> Car <span class="k">extends</span> Vehicle {
+  constructor() {
+    <span class="k">super</span>(<span class="n">4</span>);
+  }
+}
+console.log(<span class="k">new</span> Car().wheels);</code></pre><div class="out"><span>Output</span><pre tabindex="0">4</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="33"> I finished this lesson</label></article>
+<h2 class="part" id="part7"><small>Part 7</small>Next level</h2>
+<article id="l34"><div class="num" aria-hidden="true">34</div><h3>Promises</h3>
+<p class="hi" lang="hi">Promise यानी वादा: जवाब अभी नहीं, थोड़ी देर में मिलेगा।</p>
+<p>Some work takes time, like getting data from the internet. A promise is an object that stands for the result that will come later.</p>
+<p>A promise ends in one of two ways. It is fulfilled (it worked, so <code>then</code> runs) or rejected (it failed, so <code>catch</code> runs).</p>
+<h4>Make and use a promise</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">function</span> cook(dish, ms) {
+  <span class="k">return</span> <span class="k">new</span> Promise((resolve, reject) =&gt; {
+    setTimeout(() =&gt; {
+      <span class="k">if</span> (dish === <span class="s">&quot;stone&quot;</span>) reject(<span class="k">new</span> Error(<span class="s">&quot;Cannot cook a stone&quot;</span>));
+      <span class="k">else</span> resolve(<span class="s">`${dish} is ready`</span>);
+    }, ms);
+  });
+}
+
+cook(<span class="s">&quot;Rice&quot;</span>, <span class="n">100</span>)
+  .then((text) =&gt; console.log(text))
+  .catch((error) =&gt; console.log(error.message));
+
+cook(<span class="s">&quot;stone&quot;</span>, <span class="n">200</span>)
+  .then((text) =&gt; console.log(text))
+  .catch((error) =&gt; console.log(error.message));</code></pre><div class="out"><span>Output</span><pre tabindex="0">Rice is ready
+Cannot cook a stone</pre></div></div>
+<h4>Wait for all of them</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> wait = (ms, value) =&gt;
+  <span class="k">new</span> Promise((resolve) =&gt; setTimeout(() =&gt; resolve(value), ms));
+
+Promise.all([wait(<span class="n">200</span>, <span class="s">&quot;Rice&quot;</span>), wait(<span class="n">100</span>, <span class="s">&quot;Tea&quot;</span>)])
+  .then((results) =&gt; console.log(results));</code></pre><div class="out"><span>Output</span><pre tabindex="0">[ &#x27;Rice&#x27;, &#x27;Tea&#x27; ]</pre></div></div>
+<p><code>Promise.all</code> starts everything together and gives the results in the same order. If one fails, it fails too.</p>
+<div class="try"><p><b>Try it:</b> Make a promise that gives the number 5 after a short wait. Print its double.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> later = <span class="k">new</span> Promise((resolve) =&gt; setTimeout(() =&gt; resolve(<span class="n">5</span>), <span class="n">100</span>));
+later.then((n) =&gt; console.log(n * <span class="n">2</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">10</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="34"> I finished this lesson</label></article>
+<article id="l35"><div class="num" aria-hidden="true">35</div><h3>async and await</h3>
+<p class="hi" lang="hi">await से promise का जवाब आने तक रुकते हैं। Code पढ़ना आसान हो जाता है।</p>
+<p><code>await</code> waits for a promise and gives you its result. It makes the code read from top to bottom. Use it inside a function marked <code>async</code>.</p>
+<p>The rest of the page still works while you wait. For errors, use normal <code>try</code> and <code>catch</code>.</p>
+<h4>One after another</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> wait = (ms) =&gt; <span class="k">new</span> Promise((resolve) =&gt; setTimeout(resolve, ms));
+
+<span class="k">async</span> <span class="k">function</span> makeTea() {
+  console.log(<span class="s">&quot;Boil water&quot;</span>);
+  <span class="k">await</span> wait(<span class="n">200</span>);
+  console.log(<span class="s">&quot;Add tea&quot;</span>);
+  <span class="k">await</span> wait(<span class="n">200</span>);
+  <span class="k">return</span> <span class="s">&quot;Tea is ready&quot;</span>;
+}
+
+<span class="k">async</span> <span class="k">function</span> main() {
+  <span class="k">const</span> result = <span class="k">await</span> makeTea();
+  console.log(result);
+}
+main();</code></pre><div class="out"><span>Output</span><pre tabindex="0">Boil water
+Add tea
+Tea is ready</pre></div></div>
+<h4>Handle a failure</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">async</span> <span class="k">function</span> getMarks(id) {
+  <span class="k">if</span> (id !== <span class="n">1</span>) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">&quot;Student not found&quot;</span>);
+  <span class="k">return</span> <span class="n">88</span>;
+}
+
+<span class="k">async</span> <span class="k">function</span> main() {
+  <span class="k">try</span> {
+    console.log(<span class="k">await</span> getMarks(<span class="n">1</span>));
+    console.log(<span class="k">await</span> getMarks(<span class="n">2</span>));
+  } <span class="k">catch</span> (error) {
+    console.log(<span class="s">&quot;Error:&quot;</span>, error.message);
+  }
+}
+main();</code></pre><div class="out"><span>Output</span><pre tabindex="0">88
+Error: Student not found</pre></div></div>
+<p>If two jobs do not need each other, do not wait for them one by one. Use <code>await Promise.all([job1(), job2()])</code>, which is faster.</p>
+<div class="try"><p><b>Try it:</b> Write an async function that waits half a second and then prints <code>Done</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">async</span> <span class="k">function</span> run() {
+  <span class="k">await</span> <span class="k">new</span> Promise((resolve) =&gt; setTimeout(resolve, <span class="n">500</span>));
+  console.log(<span class="s">&quot;Done&quot;</span>);
+}
+run();</code></pre><div class="out"><span>Output</span><pre tabindex="0">Done</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="35"> I finished this lesson</label></article>
+<article id="l36"><div class="num" aria-hidden="true">36</div><h3>Get data with fetch</h3>
+<p class="hi" lang="hi">fetch() से internet से data लाते हैं। Error और response.ok ज़रूर जाँचें।</p>
+<p>An API is a way for programs to talk to each other. <code>fetch()</code> asks a web address for data and gives a promise. <code>response.json()</code> reads the answer as an object.</p>
+<p><code>fetch</code> fails only when there is no connection. For an answer like 404 (not found), you must check <code>response.ok</code> yourself.</p>
+<p>The example below keeps its data inside the address itself, so it works without internet.</p>
+<h4>Read JSON</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> url = <span class="s">&#x27;data:application/json,[{&quot;name&quot;:&quot;Asha&quot;},{&quot;name&quot;:&quot;Ravi&quot;}]&#x27;</span>;
+
+<span class="k">async</span> <span class="k">function</span> loadUsers() {
+  <span class="k">const</span> response = <span class="k">await</span> fetch(url);
+  <span class="k">if</span> (!response.ok) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">`Status ${response.status}`</span>);
+  <span class="k">const</span> users = <span class="k">await</span> response.json();
+  <span class="k">for</span> (<span class="k">const</span> user <span class="k">of</span> users) console.log(user.name);
+}
+
+loadUsers().catch((error) =&gt; console.log(<span class="s">&quot;Could not load:&quot;</span>, error.message));</code></pre><div class="out"><span>Output</span><pre tabindex="0">Asha
+Ravi</pre></div></div>
+<h4>Send data to a real API</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">async</span> <span class="k">function</span> addUser(user) {
+  <span class="k">const</span> response = <span class="k">await</span> fetch(<span class="s">&quot;https://api.example.com/users&quot;</span>, {
+    method: <span class="s">&quot;POST&quot;</span>,
+    headers: { <span class="s">&quot;Content-Type&quot;</span>: <span class="s">&quot;application/json&quot;</span> },
+    body: JSON.stringify(user),
+    signal: AbortSignal.timeout(<span class="n">10000</span>),   <span class="c">// stop after 10 seconds</span>
+  });
+  <span class="k">if</span> (!response.ok) <span class="k">throw</span> <span class="k">new</span> Error(<span class="s">`Status ${response.status}`</span>);
+  <span class="k">return</span> response.json();
+}</code></pre></div>
+<p>This address is only a sample. Put a real API address in its place. Do not write secret keys in browser code, because everyone can see it.</p>
+<div class="try"><p><b>Try it:</b> Read the price from <code>data:application/json,{"price":50}</code> with fetch.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">async</span> <span class="k">function</span> showPrice() {
+  <span class="k">const</span> response = <span class="k">await</span> fetch(<span class="s">&#x27;data:application/json,{&quot;price&quot;:50}&#x27;</span>);
+  <span class="k">const</span> data = <span class="k">await</span> response.json();
+  console.log(data.price);
+}
+showPrice();</code></pre><div class="out"><span>Output</span><pre tabindex="0">50</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="36"> I finished this lesson</label></article>
+<article id="l37"><div class="num" aria-hidden="true">37</div><h3>Modules and npm</h3>
+<p class="hi" lang="hi">Module यानी code की अलग file। export से देते हैं और import से लेते हैं।</p>
+<p>Big programs are split into files called modules. <code>export</code> shares something from a file. <code>import</code> brings it into another file.</p>
+<p>In a web page, use <code>&lt;script type="module" src="app.js"&gt;&lt;/script&gt;</code> and open the page from a local server, not by double-clicking the file. In Node.js, write <code>"type": "module"</code> in <code>package.json</code>.</p>
+<p>npm comes with Node.js. It installs packages made by other people.</p>
+<h4>Two files</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c">// File: math.js</span>
+<span class="k">export</span> <span class="k">const</span> PI = <span class="n">3.14</span>;
+
+<span class="k">export</span> <span class="k">function</span> area(radius) {
+  <span class="k">return</span> PI * radius * radius;
+}
+
+<span class="k">export</span> <span class="k">default</span> <span class="k">function</span> hello() {
+  console.log(<span class="s">&quot;Hello from math.js&quot;</span>);
+}
+
+<span class="c">// File: app.js</span>
+<span class="k">import</span> hello, { PI, area } <span class="k">from</span> <span class="s">&quot;./math.js&quot;</span>;
+
+hello();
+console.log(PI);
+console.log(area(<span class="n">10</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">Hello from math.js
+3.14
+314</pre></div></div>
+<p>A file can have one <code>default</code> export, which you import without <code>{ }</code>. All other exports need <code>{ }</code> and the same name.</p>
+<h4>Start a project with npm (in the terminal)</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>npm init -y
+npm install dayjs
+
+<span class="c"># Add this folder to .gitignore: node_modules</span></code></pre></div>
+<div class="try"><p><b>Try it:</b> Make a file <code>greet.js</code> that exports a function, and use it in <code>app.js</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c">// File: greet.js</span>
+<span class="k">export</span> <span class="k">const</span> greet = (name) =&gt; <span class="s">`Namaste, ${name}!`</span>;
+
+<span class="c">// File: app.js</span>
+<span class="k">import</span> { greet } <span class="k">from</span> <span class="s">&quot;./greet.js&quot;</span>;
+console.log(greet(<span class="s">&quot;Meena&quot;</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">Namaste, Meena!</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="37"> I finished this lesson</label></article>
+<article id="l38"><div class="num" aria-hidden="true">38</div><h3>Regular expressions</h3>
+<p class="hi" lang="hi">Text में pattern खोजने का तरीका, जैसे phone number।</p>
+<p>A regular expression is a pattern between two slashes <code>/ /</code>. <code>\d</code> is a digit, <code>\w</code> is a letter, digit or _, <code>+</code> means one or more, and <code>{4}</code> means exactly four. <code>^</code> is the start and <code>$</code> is the end.</p>
+<p>The letter <code>g</code> after the pattern means find all. The letter <code>i</code> means capital and small letters are the same.</p>
+<h4>Test, find and replace</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> phone = <span class="s">/^[6-9]\d{9}$/</span>;
+console.log(phone.test(<span class="s">&quot;9876543210&quot;</span>));
+console.log(phone.test(<span class="s">&quot;12345&quot;</span>));
+
+<span class="k">const</span> text = <span class="s">&quot;Call 98765 or 12345. Order 77.&quot;</span>;
+console.log(text.match(<span class="s">/\d+/g</span>));
+console.log(<span class="s">&quot;PIN 4821&quot;</span>.replace(<span class="s">/\d/g</span>, <span class="s">&quot;*&quot;</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">true
+false
+[ &#x27;98765&#x27;, &#x27;12345&#x27;, &#x27;77&#x27; ]
+PIN ****</pre></div></div>
+<h4>Take parts out</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> match = <span class="s">&quot;2026-08-15&quot;</span>.match(<span class="s">/(?&lt;year&gt;\d{4})-(?&lt;month&gt;\d{2})/</span>);
+console.log(match.groups.year);
+console.log(match.groups.month);</code></pre><div class="out"><span>Output</span><pre tabindex="0">2026
+08</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find every word that starts with a capital letter in "Ravi met Asha today".</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>console.log(<span class="s">&quot;Ravi met Asha today&quot;</span>.match(<span class="s">/\b[A-Z]\w*/g</span>));</code></pre><div class="out"><span>Output</span><pre tabindex="0">[ &#x27;Ravi&#x27;, &#x27;Asha&#x27; ]</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="38"> I finished this lesson</label></article>
+<article id="l39"><div class="num" aria-hidden="true">39</div><h3>Iterators and generators</h3>
+<p class="hi" lang="hi">Generator एक-एक करके value देता है, इसलिए memory बचती है।</p>
+<p>A generator is written with <code>function*</code>. It gives one value at a time with <code>yield</code> and stops there until you ask for the next one.</p>
+<p><code>next()</code> gives an object with <code>value</code> and <code>done</code>. A <code>for...of</code> loop calls <code>next()</code> for you.</p>
+<h4>Use yield</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">function</span>* countUp(limit) {
+  <span class="k">for</span> (<span class="k">let</span> n = <span class="n">1</span>; n &lt;= limit; n++) {
+    <span class="k">yield</span> n;
+  }
+}
+
+<span class="k">const</span> numbers = countUp(<span class="n">2</span>);
+console.log(numbers.next());
+console.log(numbers.next());
+console.log(numbers.next());
+console.log([...countUp(<span class="n">5</span>)]);</code></pre><div class="out"><span>Output</span><pre tabindex="0">{ value: 1, done: false }
+{ value: 2, done: false }
+{ value: undefined, done: true }
+[ 1, 2, 3, 4, 5 ]</pre></div></div>
+<h4>An endless list, used safely</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">function</span>* ids() {
+  <span class="k">let</span> id = <span class="n">1</span>;
+  <span class="k">while</span> (<span class="k">true</span>) <span class="k">yield</span> <span class="s">`ID-${id++}`</span>;
+}
+
+<span class="k">const</span> maker = ids();
+console.log(maker.next().value);
+console.log(maker.next().value);</code></pre><div class="out"><span>Output</span><pre tabindex="0">ID-1
+ID-2</pre></div></div>
+<p>The loop never ends, but it does not freeze, because it runs only when you ask for a value.</p>
+<div class="try"><p><b>Try it:</b> Write a generator that gives even numbers up to a limit.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">function</span>* evens(limit) {
+  <span class="k">for</span> (<span class="k">let</span> n = <span class="n">2</span>; n &lt;= limit; n += <span class="n">2</span>) <span class="k">yield</span> n;
+}
+console.log([...evens(<span class="n">10</span>)]);</code></pre><div class="out"><span>Output</span><pre tabindex="0">[ 2, 4, 6, 8, 10 ]</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="39"> I finished this lesson</label></article>
+<article id="l40"><div class="num" aria-hidden="true">40</div><h3>Test and fix your code</h3>
+<p class="hi" lang="hi">Test से पता चलता है कि code सही है। गलती मिले तो error message ध्यान से पढ़ें।</p>
+<p>A test runs your function and checks the answer. Node.js has a small test tool inside it, so you do not need to install anything.</p>
+<p>When code fails, read the error message first. It tells you the file and the line number. In the browser, open DevTools with F12. Write <code>debugger;</code> in your code to pause there and look at each value.</p>
+<h4>Simple tests</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> assert <span class="k">from</span> <span class="s">&quot;node:assert/strict&quot;</span>;
+
+<span class="k">const</span> isEven = (n) =&gt; n % <span class="n">2</span> === <span class="n">0</span>;
+
+assert.equal(isEven(<span class="n">4</span>), <span class="k">true</span>);
+assert.equal(isEven(<span class="n">7</span>), <span class="k">false</span>);
+assert.deepEqual([<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>].filter(isEven), [<span class="n">2</span>]);
+console.log(<span class="s">&quot;All tests passed&quot;</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">All tests passed</pre></div></div>
+<p>Save this file as <code>test.mjs</code>, because it uses <code>import</code>. For real projects, look at <code>node --test</code> or the Vitest package.</p>
+<h4>See data as a table</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>console.table([
+  { name: <span class="s">&quot;Ravi&quot;</span>, marks: <span class="n">80</span> },
+  { name: <span class="s">&quot;Meena&quot;</span>, marks: <span class="n">91</span> },
+]);</code></pre><div class="out"><span>Output</span><pre tabindex="0">┌─────────┬─────────┬───────┐
+│ (index) │ name    │ marks │
+├─────────┼─────────┼───────┤
+│ 0       │ &#x27;Ravi&#x27;  │ 80    │
+│ 1       │ &#x27;Meena&#x27; │ 91    │
+└─────────┴─────────┴───────┘</pre></div></div>
+<h4>Three common error messages</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> tests = [
+  () =&gt; missing + <span class="n">1</span>,             <span class="c">// name was never made</span>
+  () =&gt; <span class="k">null</span>.name,               <span class="c">// reading from nothing</span>
+  () =&gt; { <span class="k">const</span> f = <span class="n">5</span>; f(); },   <span class="c">// calling something that is not a function</span>
+];
+
+<span class="k">for</span> (<span class="k">const</span> test <span class="k">of</span> tests) {
+  <span class="k">try</span> {
+    test();
+  } <span class="k">catch</span> (error) {
+    console.log(<span class="s">`${error.name}: ${error.message}`</span>);
+  }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">ReferenceError: missing is not defined
+TypeError: Cannot read properties of null (reading &#x27;name&#x27;)
+TypeError: f is not a function</pre></div></div>
+<div class="try"><p><b>Try it:</b> This code has a bug: <code>const total = "10" + 5;</code> It should give 15. Fix it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> total = Number(<span class="s">&quot;10&quot;</span>) + <span class="n">5</span>;
+console.log(total);</code></pre><div class="out"><span>Output</span><pre tabindex="0">15</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="40"> I finished this lesson</label></article>
+<h2 class="part" id="part8"><small>Part 8</small>Build projects</h2>
+<article id="l41"><div class="num" aria-hidden="true">41</div><h3>Project: quiz game</h3>
+<p class="hi" lang="hi">Array, function और click को जोड़कर एक quiz game।</p>
+<p>This project keeps the questions in an array. It shows one question at a time, checks the answer and counts the score.</p>
+<p>Save the code as <code>quiz.html</code> and open it in your browser. Then add your own questions to the array.</p>
+<h4>The full game</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">h2</span> id=<span class="s">&quot;question&quot;</span>&gt;&lt;/<span class="k">h2</span>&gt;
+&lt;<span class="k">div</span> id=<span class="s">&quot;options&quot;</span>&gt;&lt;/<span class="k">div</span>&gt;
+&lt;<span class="k">p</span> id=<span class="s">&quot;status&quot;</span> role=<span class="s">&quot;status&quot;</span>&gt;&lt;/<span class="k">p</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  <span class="k">const</span> quiz = [
+    { q: <span class="s">&quot;Which language styles a page?&quot;</span>, options: [<span class="s">&quot;HTML&quot;</span>, <span class="s">&quot;CSS&quot;</span>, <span class="s">&quot;SQL&quot;</span>], answer: <span class="s">&quot;CSS&quot;</span> },
+    { q: <span class="s">&quot;What is 7 % 2?&quot;</span>, options: [<span class="s">&quot;1&quot;</span>, <span class="s">&quot;3&quot;</span>, <span class="s">&quot;3.5&quot;</span>], answer: <span class="s">&quot;1&quot;</span> },
+    { q: <span class="s">&quot;Which one can change?&quot;</span>, options: [<span class="s">&quot;let&quot;</span>, <span class="s">&quot;const&quot;</span>], answer: <span class="s">&quot;let&quot;</span> },
+  ];
+  <span class="k">const</span> question = document.querySelector(<span class="s">&quot;#question&quot;</span>);
+  <span class="k">const</span> options = document.querySelector(<span class="s">&quot;#options&quot;</span>);
+  <span class="k">const</span> status = document.querySelector(<span class="s">&quot;#status&quot;</span>);
+  <span class="k">let</span> index = <span class="n">0</span>;
+  <span class="k">let</span> score = <span class="n">0</span>;
+
+  <span class="k">function</span> button(text, action) {
+    <span class="k">const</span> b = document.createElement(<span class="s">&quot;button&quot;</span>);
+    b.textContent = text;
+    b.addEventListener(<span class="s">&quot;click&quot;</span>, action);
+    <span class="k">return</span> b;
+  }
+
+  <span class="k">function</span> show() {
+    options.replaceChildren();            <span class="c">// remove the old buttons</span>
+    <span class="k">if</span> (index === quiz.length) {
+      question.textContent = <span class="s">`You got ${score} out of ${quiz.length}`</span>;
+      options.append(button(<span class="s">&quot;Play again&quot;</span>, restart));
+      <span class="k">return</span>;
+    }
+    <span class="k">const</span> { q, options: choices } = quiz[index];
+    question.textContent = <span class="s">`${index + 1}. ${q}`</span>;
+    <span class="k">for</span> (<span class="k">const</span> choice <span class="k">of</span> choices) {
+      options.append(button(choice, () =&gt; check(choice)));
+    }
+  }
+
+  <span class="k">function</span> check(choice) {
+    <span class="k">const</span> { answer } = quiz[index];
+    <span class="k">if</span> (choice === answer) {
+      score++;
+      status.textContent = <span class="s">&quot;Correct!&quot;</span>;
+    } <span class="k">else</span> {
+      status.textContent = <span class="s">`The answer was ${answer}`</span>;
+    }
+    index++;
+    show();
+  }
+
+  <span class="k">function</span> restart() {
+    index = <span class="n">0</span>;
+    score = <span class="n">0</span>;
+    status.textContent = <span class="s">&quot;&quot;</span>;
+    show();
+  }
+
+  show();
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:172px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;h2 id=&quot;question&quot;&gt;&lt;/h2&gt;
+&lt;div id=&quot;options&quot;&gt;&lt;/div&gt;
+&lt;p id=&quot;status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const quiz = [
+    { q: &quot;Which language styles a page?&quot;, options: [&quot;HTML&quot;, &quot;CSS&quot;, &quot;SQL&quot;], answer: &quot;CSS&quot; },
+    { q: &quot;What is 7 % 2?&quot;, options: [&quot;1&quot;, &quot;3&quot;, &quot;3.5&quot;], answer: &quot;1&quot; },
+    { q: &quot;Which one can change?&quot;, options: [&quot;let&quot;, &quot;const&quot;], answer: &quot;let&quot; },
+  ];
+  const question = document.querySelector(&quot;#question&quot;);
+  const options = document.querySelector(&quot;#options&quot;);
+  const status = document.querySelector(&quot;#status&quot;);
+  let index = 0;
+  let score = 0;
+
+  function button(text, action) {
+    const b = document.createElement(&quot;button&quot;);
+    b.textContent = text;
+    b.addEventListener(&quot;click&quot;, action);
+    return b;
+  }
+
+  function show() {
+    options.replaceChildren();            // remove the old buttons
+    if (index === quiz.length) {
+      question.textContent = `You got ${score} out of ${quiz.length}`;
+      options.append(button(&quot;Play again&quot;, restart));
+      return;
+    }
+    const { q, options: choices } = quiz[index];
+    question.textContent = `${index + 1}. ${q}`;
+    for (const choice of choices) {
+      options.append(button(choice, () =&gt; check(choice)));
+    }
+  }
+
+  function check(choice) {
+    const { answer } = quiz[index];
+    if (choice === answer) {
+      score++;
+      status.textContent = &quot;Correct!&quot;;
+    } else {
+      status.textContent = `The answer was ${answer}`;
+    }
+    index++;
+    show();
+  }
+
+  function restart() {
+    index = 0;
+    score = 0;
+    status.textContent = &quot;&quot;;
+    show();
+  }
+
+  show();
+&lt;/script&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Write a function that mixes the order of an array, so that the questions change place. Check that no item is lost.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">function</span> shuffle(list) {
+  <span class="k">const</span> copy = [...list];
+  <span class="k">for</span> (<span class="k">let</span> i = copy.length - <span class="n">1</span>; i &gt; <span class="n">0</span>; i--) {
+    <span class="k">const</span> j = Math.floor(Math.random() * (i + <span class="n">1</span>));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  <span class="k">return</span> copy;
+}
+
+<span class="k">const</span> mixed = shuffle([<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>]);
+console.log(mixed.length, mixed.sort());</code></pre><div class="out"><span>Output</span><pre tabindex="0">4 [ 1, 2, 3, 4 ]</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="41"> I finished this lesson</label></article>
+<article id="l42"><div class="num" aria-hidden="true">42</div><h3>Project: to-do list</h3>
+<p class="hi" lang="hi">Form, array और localStorage को जोड़कर एक काम का app।</p>
+<p>This app saves your tasks in the browser, so they are still there when you open the page again.</p>
+<p>The array <code>tasks</code> is the only truth. Each change follows the same steps: change the array, save it, then draw the list again. Large tools like React use the same idea.</p>
+<h4>The full app</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>&lt;<span class="k">style</span>&gt;
+  #todo-list { list-style: none; padding: 0; }
+  #todo-list li { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+  #todo-list label { flex: 1; overflow-wrap: anywhere; }
+  .finished { text-decoration: line-through; color: gray; }
+&lt;/<span class="k">style</span>&gt;
+
+&lt;<span class="k">form</span> id=<span class="s">&quot;todo-form&quot;</span>&gt;
+  &lt;<span class="k">input</span> id=<span class="s">&quot;todo-text&quot;</span> placeholder=<span class="s">&quot;New task&quot;</span> aria-label=<span class="s">&quot;New task&quot;</span> required&gt;
+  &lt;<span class="k">button</span>&gt;Add&lt;/<span class="k">button</span>&gt;
+&lt;/<span class="k">form</span>&gt;
+&lt;<span class="k">ul</span> id=<span class="s">&quot;todo-list&quot;</span>&gt;&lt;/<span class="k">ul</span>&gt;
+&lt;<span class="k">p</span> id=<span class="s">&quot;left&quot;</span>&gt;&lt;/<span class="k">p</span>&gt;
+
+&lt;<span class="k">script</span>&gt;
+  <span class="k">const</span> KEY = <span class="s">&quot;demo-todo&quot;</span>;
+  <span class="k">const</span> form = document.querySelector(<span class="s">&quot;#todo-form&quot;</span>);
+  <span class="k">const</span> input = document.querySelector(<span class="s">&quot;#todo-text&quot;</span>);
+  <span class="k">const</span> list = document.querySelector(<span class="s">&quot;#todo-list&quot;</span>);
+  <span class="k">const</span> left = document.querySelector(<span class="s">&quot;#left&quot;</span>);
+  <span class="k">let</span> tasks = JSON.parse(localStorage.getItem(KEY)) ?? [];
+
+  <span class="k">function</span> update() {
+    localStorage.setItem(KEY, JSON.stringify(tasks));
+    list.replaceChildren(...tasks.map(makeRow));
+    left.textContent = <span class="s">`Tasks left: ${tasks.filter((t) =&gt; !t.done).length}`</span>;
+  }
+
+  <span class="k">function</span> makeRow(task) {
+    <span class="k">const</span> li = document.createElement(<span class="s">&quot;li&quot;</span>);
+    <span class="k">const</span> label = document.createElement(<span class="s">&quot;label&quot;</span>);
+    <span class="k">const</span> box = document.createElement(<span class="s">&quot;input&quot;</span>);
+    <span class="k">const</span> remove = document.createElement(<span class="s">&quot;button&quot;</span>);
+
+    box.type = <span class="s">&quot;checkbox&quot;</span>;
+    box.checked = task.done;
+    label.classList.toggle(<span class="s">&quot;finished&quot;</span>, task.done);
+    label.append(box, <span class="s">&quot; &quot;</span>, task.title);
+    remove.textContent = <span class="s">&quot;Delete&quot;</span>;
+
+    box.addEventListener(<span class="s">&quot;change&quot;</span>, () =&gt; {
+      task.done = box.checked;
+      update();
+    });
+    remove.addEventListener(<span class="s">&quot;click&quot;</span>, () =&gt; {
+      tasks = tasks.filter((t) =&gt; t !== task);
+      update();
+    });
+
+    li.append(label, remove);
+    <span class="k">return</span> li;
+  }
+
+  form.addEventListener(<span class="s">&quot;submit&quot;</span>, (event) =&gt; {
+    event.preventDefault();
+    <span class="k">const</span> title = input.value.trim();
+    <span class="k">if</span> (title === <span class="s">&quot;&quot;</span>) <span class="k">return</span>;
+    tasks.push({ title, done: <span class="k">false</span> });
+    input.value = <span class="s">&quot;&quot;</span>;
+    update();
+  });
+
+  update();
+&lt;/<span class="k">script</span>&gt;</code></pre><div class="out"><span>Live result</span><iframe title="Live result of the code above" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" style="height:152px" srcdoc="&lt;!DOCTYPE html&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;base target=&quot;_blank&quot;&gt;&lt;style&gt;body{font:16px/1.5 system-ui,sans-serif}button,input{font:inherit;padding:6px 10px;margin:2px;max-width:100%}&lt;/style&gt;
+&lt;style&gt;
+  #todo-list { list-style: none; padding: 0; }
+  #todo-list li { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+  #todo-list label { flex: 1; overflow-wrap: anywhere; }
+  .finished { text-decoration: line-through; color: gray; }
+&lt;/style&gt;
+
+&lt;form id=&quot;todo-form&quot;&gt;
+  &lt;input id=&quot;todo-text&quot; placeholder=&quot;New task&quot; aria-label=&quot;New task&quot; required&gt;
+  &lt;button&gt;Add&lt;/button&gt;
+&lt;/form&gt;
+&lt;ul id=&quot;todo-list&quot;&gt;&lt;/ul&gt;
+&lt;p id=&quot;left&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const KEY = &quot;demo-todo&quot;;
+  const form = document.querySelector(&quot;#todo-form&quot;);
+  const input = document.querySelector(&quot;#todo-text&quot;);
+  const list = document.querySelector(&quot;#todo-list&quot;);
+  const left = document.querySelector(&quot;#left&quot;);
+  let tasks = JSON.parse(localStorage.getItem(KEY)) ?? [];
+
+  function update() {
+    localStorage.setItem(KEY, JSON.stringify(tasks));
+    list.replaceChildren(...tasks.map(makeRow));
+    left.textContent = `Tasks left: ${tasks.filter((t) =&gt; !t.done).length}`;
+  }
+
+  function makeRow(task) {
+    const li = document.createElement(&quot;li&quot;);
+    const label = document.createElement(&quot;label&quot;);
+    const box = document.createElement(&quot;input&quot;);
+    const remove = document.createElement(&quot;button&quot;);
+
+    box.type = &quot;checkbox&quot;;
+    box.checked = task.done;
+    label.classList.toggle(&quot;finished&quot;, task.done);
+    label.append(box, &quot; &quot;, task.title);
+    remove.textContent = &quot;Delete&quot;;
+
+    box.addEventListener(&quot;change&quot;, () =&gt; {
+      task.done = box.checked;
+      update();
+    });
+    remove.addEventListener(&quot;click&quot;, () =&gt; {
+      tasks = tasks.filter((t) =&gt; t !== task);
+      update();
+    });
+
+    li.append(label, remove);
+    return li;
+  }
+
+  form.addEventListener(&quot;submit&quot;, (event) =&gt; {
+    event.preventDefault();
+    const title = input.value.trim();
+    if (title === &quot;&quot;) return;
+    tasks.push({ title, done: false });
+    input.value = &quot;&quot;;
+    update();
+  });
+
+  update();
+&lt;/script&gt;"></iframe></div></div>
+<div class="try"><p><b>Try it:</b> Write a function that removes all the finished tasks from an array.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">const</span> clearDone = (tasks) =&gt; tasks.filter((t) =&gt; !t.done);
+
+<span class="k">const</span> tasks = [
+  { title: <span class="s">&quot;Learn loops&quot;</span>, done: <span class="k">true</span> },
+  { title: <span class="s">&quot;Build a website&quot;</span>, done: <span class="k">false</span> },
+];
+console.log(clearDone(tasks));</code></pre><div class="out"><span>Output</span><pre tabindex="0">[ { title: &#x27;Build a website&#x27;, done: false } ]</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="42"> I finished this lesson</label></article>
+<section class="next">
+<h2 class="part">What to learn next</h2>
+<p>You now know the core of JavaScript. Pick one direction and build something small:</p>
+<ul>
+<li><b>Git:</b> save each version of your work and put your site online</li>
+<li><b>TypeScript:</b> JavaScript with types, so your editor can find mistakes early</li>
+<li><b>Websites and apps:</b> React or Vue, then React Native for phones</li>
+<li><b>Servers:</b> Node.js with Express, and SQL for the database</li>
+<li><b>Practice:</b> make a calculator, a notes app or a memory game by yourself</li>
+</ul>
+<p>For full details of every feature, see <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">MDN Web Docs</a>.</p>
+</section>
+</main>
+</div>
+</div>
+<script>
+(function(){
+  var KEY='javascript-course-done',done={};
+  try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  var boxes=document.querySelectorAll('.done input');
+  function show(){
+    var c=0;boxes.forEach(function(b){if(b.checked)c++});
+    document.getElementById('prog').value=c;
+    document.getElementById('count').textContent=c+' / '+boxes.length;
+  }
+  boxes.forEach(function(b){
+    b.checked=!!done[b.dataset.n];
+    b.addEventListener('change',function(){
+      done[b.dataset.n]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+      show();
+    });
+  });
+  show();
+  var small=window.matchMedia('(max-width:959px)').matches,menu=document.getElementById('menu');
+  if(small){
+    menu.open=false;
+    menu.addEventListener('click',function(e){if(e.target.tagName==='A')setTimeout(function(){menu.open=false;var t=document.querySelector(e.target.getAttribute('href'));if(t)t.scrollIntoView()},0)});
+  }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var code=btn.parentNode.querySelector('code');
+      function say(t){btn.textContent=t;setTimeout(function(){btn.textContent='Copy'},1500)}
+      function pick(){var r=document.createRange();r.selectNodeContents(code);var s=getSelection();s.removeAllRanges();s.addRange(r);say('Selected')}
+      if(navigator.clipboard)navigator.clipboard.writeText(code.textContent).then(function(){say('Copied')},pick);else pick();
+    });
+  });
+  // Make each live result box as tall as its content
+  document.querySelectorAll('.out iframe').forEach(function(f){
+    function fit(){
+      try{
+        var d=f.contentDocument;
+        if(!d||!d.body||!d.querySelector('base'))return;
+        var root=d.documentElement,size=function(){var h=Math.ceil(root.getBoundingClientRect().height);if(h)f.style.height=h+'px'};
+        size();
+        if(window.ResizeObserver)new ResizeObserver(size).observe(root);
+      }catch(e){}
+    }
+    f.addEventListener('load',fit);fit();
+  });
+})();
+</script>
+</body>
+</html>
