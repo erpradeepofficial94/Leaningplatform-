@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Full Course for Beginners</title>
+<meta name="description" content="Learn SQL from zero in simple English with Hindi notes. 42 lessons with examples, output and practice.">
+<style>
+:root{--bg:#f3f7f5;--card:#fff;--ink:#16302b;--soft:#4b635d;--line:#cfddd8;--acc:#0b6b57;--mark:#f2b632;--code:#12241f;--tint:#e3efea}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a17;--card:#152520;--ink:#e3eeea;--soft:#a3b8b1;--line:#2b4039;--acc:#6fd3b8;--mark:#f2b632;--code:#091210;--tint:#1c312a}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:15px}
+.bar a{font-weight:700;text-decoration:none;padding:8px 0;white-space:nowrap}
+.bar progress{flex:1;min-width:40px;height:8px;accent-color:var(--acc)}
+.bar span{white-space:nowrap}
+.wrap{max-width:1120px;margin:auto;padding:0 16px 64px}
+header{padding:40px 0 24px;max-width:680px}
+h1{font-size:clamp(2.1rem,8vw,3.4rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+header p{margin:0 0 10px;color:var(--soft)}
+nav{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 16px}
+nav summary{font-weight:700;padding:12px 0;cursor:pointer}
+nav h3{font-size:.95rem;margin:14px 0 2px}
+nav ol{margin:0 0 10px;padding-left:2em;color:var(--soft)}
+nav li a{display:block;padding:5px 0;text-decoration:none}
+nav li a:hover{text-decoration:underline}
+main{min-width:0;max-width:720px}
+.part{font-size:1.9rem;line-height:1.2;margin:56px 0 8px;padding-top:16px;border-top:4px solid var(--mark)}
+.part small{display:block;font-size:.95rem;font-weight:600;color:var(--soft)}
+article{position:relative;padding:28px 0 24px;border-bottom:1px solid var(--line)}
+article h3{font-size:1.45rem;line-height:1.25;margin:0 0 8px;padding-left:46px;min-height:34px;display:flex;align-items:center}
+.num{position:absolute;left:0;top:28px;width:34px;height:34px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:700;display:grid;place-items:center}
+.hi{background:var(--tint);border-radius:8px;padding:10px 14px;margin:12px 0}
+article p{margin:10px 0}
+h4{margin:20px 0 6px;font-size:1rem}
+p code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:.9em;white-space:pre-wrap;overflow-wrap:anywhere}
+pre,code{font-family:ui-monospace,Consolas,Menlo,"Roboto Mono",monospace}
+.ex{position:relative;border-radius:10px;overflow:hidden;background:var(--code);border:1px solid var(--line)}
+.ex pre{margin:0;overflow-x:auto;font-size:14px;line-height:1.6}
+.code{padding:44px 16px 16px;color:#e6f0ec}
+.k{color:#7fd6bd}.s{color:#f5cb6b}.c{color:#93aaa2}.n{color:#f4a58a}
+.copy{position:absolute;top:0;right:0;min-height:40px;min-width:64px;padding:0 14px;background:none;border:0;color:#cfe2db;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.copy:hover{color:#fff;text-decoration:underline}
+.out{background:var(--card);padding:10px 16px 14px}
+.out span{font-size:13px;font-weight:600;color:var(--soft)}
+.try{margin:22px 0 10px;padding:4px 16px 12px;border:1px dashed var(--acc);border-radius:10px}
+.try summary{cursor:pointer;color:var(--acc);font-weight:600;padding:8px 0}
+.done{display:inline-flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--acc)}
+.next{padding-top:8px}
+.next li{margin:6px 0}
+@media (min-width:960px){.cols{display:grid;grid-template-columns:290px 1fr;gap:56px;align-items:start}nav{position:sticky;top:72px;max-height:calc(100vh - 90px);overflow:auto}.part:first-child{margin-top:0}}
+@media print{.bar,nav,.copy,.done{display:none}}
+</style>
+</head>
+<body id="top">
+<div class="bar"><a href="index.html">Home</a><progress id="prog" max="42" value="0" aria-label="Lessons finished"></progress><span id="count">0 / 42</span></div>
+<div class="wrap">
+<header>
+<h1>Learn SQL from zero</h1>
+<p>42 short lessons in simple English. Each one has an example, its output and a practice question.</p>
+<p lang="hi">हर lesson की शुरुआत में हिंदी में एक आसान line है। रोज़ एक या दो lesson कीजिए और code खुद लिखकर चलाइए।</p>
+</header>
+<div class="cols">
+<nav aria-label="Lessons"><details id="menu" open><summary>All lessons</summary>
+<h3>Start here</h3><ol start="1">
+<li><a href="#l1">What is SQL?</a></li>
+<li><a href="#l2">Run SQL on a phone or computer</a></li>
+<li><a href="#l3">Tables, rows and columns</a></li>
+<li><a href="#l4">Set up the practice shop</a></li>
+<li><a href="#l5">SELECT: choose columns</a></li>
+<li><a href="#l6">Writing rules and comments</a></li>
+</ol>
+<h3>Filter and sort</h3><ol start="7">
+<li><a href="#l7">WHERE: filter rows</a></li>
+<li><a href="#l8">AND, OR, NOT</a></li>
+<li><a href="#l9">IN and BETWEEN</a></li>
+<li><a href="#l10">LIKE: search in text</a></li>
+<li><a href="#l11">NULL: missing values</a></li>
+<li><a href="#l12">ORDER BY and LIMIT</a></li>
+<li><a href="#l13">DISTINCT: remove repeats</a></li>
+</ol>
+<h3>Calculate and group</h3><ol start="14">
+<li><a href="#l14">Numbers and math</a></li>
+<li><a href="#l15">Text functions</a></li>
+<li><a href="#l16">Dates and time</a></li>
+<li><a href="#l17">CASE: if and else in SQL</a></li>
+<li><a href="#l18">COUNT, SUM, AVG, MIN, MAX</a></li>
+<li><a href="#l19">GROUP BY</a></li>
+<li><a href="#l20">HAVING: filter groups</a></li>
+</ol>
+<h3>Join tables</h3><ol start="21">
+<li><a href="#l21">Keys connect tables</a></li>
+<li><a href="#l22">INNER JOIN</a></li>
+<li><a href="#l23">LEFT JOIN</a></li>
+<li><a href="#l24">Join many tables and self join</a></li>
+<li><a href="#l25">UNION, INTERSECT, EXCEPT</a></li>
+</ol>
+<h3>Create and change data</h3><ol start="26">
+<li><a href="#l26">CREATE TABLE and data types</a></li>
+<li><a href="#l27">Constraints: rules for data</a></li>
+<li><a href="#l28">INSERT: add rows</a></li>
+<li><a href="#l29">UPDATE: change rows</a></li>
+<li><a href="#l30">DELETE: remove rows</a></li>
+<li><a href="#l31">ALTER TABLE: change a table</a></li>
+<li><a href="#l32">Design good tables</a></li>
+</ol>
+<h3>Next level</h3><ol start="33">
+<li><a href="#l33">Subqueries and EXISTS</a></li>
+<li><a href="#l34">WITH: name your steps (CTE)</a></li>
+<li><a href="#l35">Window functions</a></li>
+<li><a href="#l36">Views and triggers</a></li>
+<li><a href="#l37">Transactions</a></li>
+<li><a href="#l38">Indexes and speed</a></li>
+<li><a href="#l39">Keep data safe</a></li>
+<li><a href="#l40">SQLite, MySQL and PostgreSQL</a></li>
+</ol>
+<h3>Build projects</h3><ol start="41">
+<li><a href="#l41">Project: library book tracker</a></li>
+<li><a href="#l42">Project: shop sales report</a></li>
+</ol>
+</details></nav>
+<main>
+<h2 class="part" id="part1"><small>Part 1</small>Start here</h2>
+<article id="l1"><div class="num" aria-hidden="true">1</div><h3>What is SQL?</h3>
+<p class="hi" lang="hi">SQL वह भाषा है जिससे हम database से data माँगते हैं और उसमें data रखते हैं।</p>
+<p>A database is a place where an app keeps its data: users, orders, marks, messages. SQL is the language you use to talk to that database.</p>
+<p>You say what you want, not how to find it. The database finds the best way. A command you send is called a query.</p>
+<p>SQL is used by websites, banks, shops and data teams. The same basics work in SQLite, MySQL, PostgreSQL and SQL Server.</p>
+<h4>Your first query</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> <span class="s">&#x27;Hello, world!&#x27;</span> <span class="k">AS</span> message;</code></pre><div class="out"><span>Output</span><pre tabindex="0">message
+-------------
+Hello, world!</pre></div></div>
+<h4>Do some math</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> <span class="n">25</span> * <span class="n">4</span> <span class="k">AS</span> answer;</code></pre><div class="out"><span>Output</span><pre tabindex="0">answer
+------
+100</pre></div></div>
+<div class="try"><p><b>Try it:</b> Show your own name in a column called <code>my_name</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> <span class="s">&#x27;Asha&#x27;</span> <span class="k">AS</span> my_name;</code></pre><div class="out"><span>Output</span><pre tabindex="0">my_name
+-------
+Asha</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="1"> I finished this lesson</label></article>
+<article id="l2"><div class="num" aria-hidden="true">2</div><h3>Run SQL on a phone or computer</h3>
+<p class="hi" lang="hi">Phone पर online SQLite editor खोलिए। Computer पर SQLite free में install कीजिए।</p>
+<p>This course uses SQLite. It is free, small and easy to start with. Each lesson tells you when another database works differently.</p>
+<p><b>On a phone:</b> search for an online SQLite editor, open it in your browser, paste the code and press Run.</p>
+<p><b>On a computer:</b> download the command-line tools from sqlite.org. If you like buttons and tables, use the free app DB Browser for SQLite.</p>
+<p>In the terminal, <code>sqlite3 shop.db</code> opens a database file, or makes a new one. Lines that start with a dot are settings for the tool. They are not SQL.</p>
+<h4>Start SQLite in the terminal</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>sqlite3 shop.db</code></pre></div>
+<h4>Settings that make results easy to read</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>.headers on
+.mode column
+.nullvalue NULL</code></pre></div>
+<h4>Check that it works</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> <span class="s">&#x27;SQLite is ready&#x27;</span> <span class="k">AS</span> status;</code></pre><div class="out"><span>Output</span><pre tabindex="0">status
+---------------
+SQLite is ready</pre></div></div>
+<div class="try"><p><b>Try it:</b> Run a query that shows two columns: a word and a number.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> <span class="s">&#x27;Tea&#x27;</span> <span class="k">AS</span> item, <span class="n">15</span> <span class="k">AS</span> price;</code></pre><div class="out"><span>Output</span><pre tabindex="0">item  price
+----  -----
+Tea   15</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="2"> I finished this lesson</label></article>
+<article id="l3"><div class="num" aria-hidden="true">3</div><h3>Tables, rows and columns</h3>
+<p class="hi" lang="hi">Table एक register जैसा है: columns में जानकारी के नाम, और हर row में एक record।</p>
+<p>A database keeps data in tables. A <b>column</b> is one kind of information, such as name or price. A <b>row</b> is one full record, such as one book.</p>
+<p><code>CREATE TABLE</code> makes a table, <code>INSERT</code> adds rows, and <code>SELECT</code> reads them. You will learn each one properly later.</p>
+<p>The first line removes an old copy of the table, so you can run the example again without an error.</p>
+<h4>Make a small table and read it</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> books;
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> books (
+  title TEXT,
+  pages INTEGER
+);
+
+<span class="k">INSERT</span> <span class="k">INTO</span> books <span class="k">VALUES</span> (<span class="s">&#x27;Village Stories&#x27;</span>, <span class="n">120</span>);
+<span class="k">INSERT</span> <span class="k">INTO</span> books <span class="k">VALUES</span> (<span class="s">&#x27;Easy Maths&#x27;</span>, <span class="n">200</span>);
+
+<span class="k">SELECT</span> * <span class="k">FROM</span> books;</code></pre><div class="out"><span>Output</span><pre tabindex="0">title            pages
+---------------  -----
+Village Stories  120
+Easy Maths       200</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a table named <code>pets</code> with a name and an age. Add one pet and show the table.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> pets;
+<span class="k">CREATE</span> <span class="k">TABLE</span> pets (name TEXT, age INTEGER);
+<span class="k">INSERT</span> <span class="k">INTO</span> pets <span class="k">VALUES</span> (<span class="s">&#x27;Tommy&#x27;</span>, <span class="n">3</span>);
+<span class="k">SELECT</span> * <span class="k">FROM</span> pets;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name   age
+-----  ---
+Tommy  3</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="3"> I finished this lesson</label></article>
+<article id="l4"><div class="num" aria-hidden="true">4</div><h3>Set up the practice shop</h3>
+<p class="hi" lang="hi">यह code एक बार चलाइए। आगे के सभी lessons इसी छोटी दुकान के data पर चलेंगे।</p>
+<p>Copy this whole script and run it once. It makes a small shop with four tables. <b>Every lesson after this one uses them.</b></p>
+<p><code>customers</code> are the buyers, <code>products</code> are the things for sale, <code>orders</code> says who bought what, and <code>staff</code> are the workers.</p>
+<p>If you change the data by mistake, run the script again. It makes everything fresh. In some online editors the data is lost when you close or run again, so keep this script at the top of your code.</p>
+<h4>The setup script</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">PRAGMA</span> foreign_keys = OFF;   <span class="c">-- lets you run this script again</span>
+<span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> orders;
+<span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> products;
+<span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> customers;
+<span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> staff;
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> customers (
+  id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  name TEXT <span class="k">NOT</span> <span class="k">NULL</span>,
+  city TEXT,
+  age INTEGER
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> customers (id, name, city, age) <span class="k">VALUES</span>
+  (<span class="n">1</span>, <span class="s">&#x27;Asha&#x27;</span>, <span class="s">&#x27;Pune&#x27;</span>, <span class="n">28</span>),
+  (<span class="n">2</span>, <span class="s">&#x27;Ravi&#x27;</span>, <span class="s">&#x27;Delhi&#x27;</span>, <span class="n">35</span>),
+  (<span class="n">3</span>, <span class="s">&#x27;Meena&#x27;</span>, <span class="s">&#x27;Pune&#x27;</span>, <span class="n">22</span>),
+  (<span class="n">4</span>, <span class="s">&#x27;John&#x27;</span>, <span class="s">&#x27;Mumbai&#x27;</span>, <span class="n">41</span>),
+  (<span class="n">5</span>, <span class="s">&#x27;Sara&#x27;</span>, <span class="s">&#x27;Delhi&#x27;</span>, <span class="n">30</span>),
+  (<span class="n">6</span>, <span class="s">&#x27;Imran&#x27;</span>, <span class="k">NULL</span>, <span class="n">26</span>);
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> products (
+  id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  name TEXT <span class="k">NOT</span> <span class="k">NULL</span>,
+  category TEXT <span class="k">NOT</span> <span class="k">NULL</span>,
+  price INTEGER <span class="k">NOT</span> <span class="k">NULL</span>,
+  stock INTEGER <span class="k">NOT</span> <span class="k">NULL</span>
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> products (id, name, category, price, stock) <span class="k">VALUES</span>
+  (<span class="n">1</span>, <span class="s">&#x27;Notebook&#x27;</span>, <span class="s">&#x27;Stationery&#x27;</span>, <span class="n">60</span>, <span class="n">120</span>),
+  (<span class="n">2</span>, <span class="s">&#x27;Pen&#x27;</span>, <span class="s">&#x27;Stationery&#x27;</span>, <span class="n">10</span>, <span class="n">500</span>),
+  (<span class="n">3</span>, <span class="s">&#x27;Backpack&#x27;</span>, <span class="s">&#x27;Bags&#x27;</span>, <span class="n">900</span>, <span class="n">15</span>),
+  (<span class="n">4</span>, <span class="s">&#x27;Water bottle&#x27;</span>, <span class="s">&#x27;Kitchen&#x27;</span>, <span class="n">250</span>, <span class="n">40</span>),
+  (<span class="n">5</span>, <span class="s">&#x27;Lunch box&#x27;</span>, <span class="s">&#x27;Kitchen&#x27;</span>, <span class="n">350</span>, <span class="n">0</span>),
+  (<span class="n">6</span>, <span class="s">&#x27;Desk lamp&#x27;</span>, <span class="s">&#x27;Home&#x27;</span>, <span class="n">1200</span>, <span class="n">8</span>);
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> orders (
+  id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  customer_id INTEGER <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> customers(id),
+  product_id INTEGER <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> products(id),
+  quantity INTEGER <span class="k">NOT</span> <span class="k">NULL</span>,
+  order_date TEXT <span class="k">NOT</span> <span class="k">NULL</span>
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> orders (id, customer_id, product_id, quantity, order_date) <span class="k">VALUES</span>
+  (<span class="n">1</span>, <span class="n">1</span>, <span class="n">1</span>, <span class="n">5</span>, <span class="s">&#x27;2026-01-05&#x27;</span>),
+  (<span class="n">2</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">1</span>, <span class="s">&#x27;2026-01-12&#x27;</span>),
+  (<span class="n">3</span>, <span class="n">1</span>, <span class="n">2</span>, <span class="n">10</span>, <span class="s">&#x27;2026-01-20&#x27;</span>),
+  (<span class="n">4</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">2</span>, <span class="s">&#x27;2026-02-02&#x27;</span>),
+  (<span class="n">5</span>, <span class="n">4</span>, <span class="n">3</span>, <span class="n">2</span>, <span class="s">&#x27;2026-02-14&#x27;</span>),
+  (<span class="n">6</span>, <span class="n">5</span>, <span class="n">5</span>, <span class="n">1</span>, <span class="s">&#x27;2026-02-20&#x27;</span>),
+  (<span class="n">7</span>, <span class="n">2</span>, <span class="n">4</span>, <span class="n">1</span>, <span class="s">&#x27;2026-03-03&#x27;</span>),
+  (<span class="n">8</span>, <span class="n">3</span>, <span class="n">1</span>, <span class="n">10</span>, <span class="s">&#x27;2026-03-09&#x27;</span>),
+  (<span class="n">9</span>, <span class="n">1</span>, <span class="n">5</span>, <span class="n">2</span>, <span class="s">&#x27;2026-03-15&#x27;</span>),
+  (<span class="n">10</span>, <span class="n">5</span>, <span class="n">2</span>, <span class="n">20</span>, <span class="s">&#x27;2026-03-28&#x27;</span>);
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> staff (
+  id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  name TEXT <span class="k">NOT</span> <span class="k">NULL</span>,
+  team TEXT <span class="k">NOT</span> <span class="k">NULL</span>,
+  salary INTEGER <span class="k">NOT</span> <span class="k">NULL</span>,
+  manager_id INTEGER
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> staff (id, name, team, salary, manager_id) <span class="k">VALUES</span>
+  (<span class="n">1</span>, <span class="s">&#x27;Neha&#x27;</span>, <span class="s">&#x27;Office&#x27;</span>, <span class="n">90000</span>, <span class="k">NULL</span>),
+  (<span class="n">2</span>, <span class="s">&#x27;Arjun&#x27;</span>, <span class="s">&#x27;Sales&#x27;</span>, <span class="n">60000</span>, <span class="n">1</span>),
+  (<span class="n">3</span>, <span class="s">&#x27;Kavya&#x27;</span>, <span class="s">&#x27;Sales&#x27;</span>, <span class="n">45000</span>, <span class="n">2</span>),
+  (<span class="n">4</span>, <span class="s">&#x27;Dev&#x27;</span>, <span class="s">&#x27;Sales&#x27;</span>, <span class="n">45000</span>, <span class="n">2</span>),
+  (<span class="n">5</span>, <span class="s">&#x27;Farah&#x27;</span>, <span class="s">&#x27;Tech&#x27;</span>, <span class="n">75000</span>, <span class="n">1</span>),
+  (<span class="n">6</span>, <span class="s">&#x27;Vikram&#x27;</span>, <span class="s">&#x27;Tech&#x27;</span>, <span class="n">55000</span>, <span class="n">5</span>);</code></pre></div>
+<h4>Check your tables</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> * <span class="k">FROM</span> customers;
+<span class="k">SELECT</span> * <span class="k">FROM</span> products;</code></pre><div class="out"><span>Output</span><pre tabindex="0">id  name   city    age
+--  -----  ------  ---
+1   Asha   Pune    28
+2   Ravi   Delhi   35
+3   Meena  Pune    22
+4   John   Mumbai  41
+5   Sara   Delhi   30
+6   Imran  NULL    26
+
+id  name          category    price  stock
+--  ------------  ----------  -----  -----
+1   Notebook      Stationery  60     120
+2   Pen           Stationery  10     500
+3   Backpack      Bags        900    15
+4   Water bottle  Kitchen     250    40
+5   Lunch box     Kitchen     350    0
+6   Desk lamp     Home        1200   8</pre></div></div>
+<h4>See the other two</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> * <span class="k">FROM</span> orders;
+<span class="k">SELECT</span> * <span class="k">FROM</span> staff;</code></pre><div class="out"><span>Output</span><pre tabindex="0">id  customer_id  product_id  quantity  order_date
+--  -----------  ----------  --------  ----------
+1   1            1           5         2026-01-05
+2   2            3           1         2026-01-12
+3   1            2           10        2026-01-20
+4   3            4           2         2026-02-02
+5   4            3           2         2026-02-14
+6   5            5           1         2026-02-20
+7   2            4           1         2026-03-03
+8   3            1           10        2026-03-09
+9   1            5           2         2026-03-15
+10  5            2           20        2026-03-28
+
+id  name    team    salary  manager_id
+--  ------  ------  ------  ----------
+1   Neha    Office  90000   NULL
+2   Arjun   Sales   60000   1
+3   Kavya   Sales   45000   2
+4   Dev     Sales   45000   2
+5   Farah   Tech    75000   1
+6   Vikram  Tech    55000   5</pre></div></div>
+<div class="try"><p><b>Try it:</b> Count the rows in <code>orders</code>. Use <code>COUNT(*)</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> COUNT(*) <span class="k">AS</span> total_orders <span class="k">FROM</span> orders;</code></pre><div class="out"><span>Output</span><pre tabindex="0">total_orders
+------------
+10</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="4"> I finished this lesson</label></article>
+<article id="l5"><div class="num" aria-hidden="true">5</div><h3>SELECT: choose columns</h3>
+<p class="hi" lang="hi">SELECT में column के नाम लिखिए। * का मतलब है सभी columns।</p>
+<p><code>SELECT</code> names the columns you want. <code>FROM</code> names the table. <code>*</code> means every column.</p>
+<p>In real apps, write the column names. It is faster, and your code does not break when someone adds a column.</p>
+<p>You can calculate inside <code>SELECT</code>, and <code>AS</code> gives the result a clear name. This name is called an alias.</p>
+<h4>Pick two columns</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, city <span class="k">FROM</span> customers;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name   city
+-----  ------
+Asha   Pune
+Ravi   Delhi
+Meena  Pune
+John   Mumbai
+Sara   Delhi
+Imran  NULL</pre></div></div>
+<h4>Calculate a new column</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, price, price * <span class="n">2</span> <span class="k">AS</span> price_of_two
+<span class="k">FROM</span> products;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name          price  price_of_two
+------------  -----  ------------
+Notebook      60     120
+Pen           10     20
+Backpack      900    1800
+Water bottle  250    500
+Lunch box     350    700
+Desk lamp     1200   2400</pre></div></div>
+<div class="try"><p><b>Try it:</b> Show each product's name and its stock value (<code>price * stock</code>).</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, price * stock <span class="k">AS</span> stock_value
+<span class="k">FROM</span> products;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name          stock_value
+------------  -----------
+Notebook      7200
+Pen           5000
+Backpack      13500
+Water bottle  10000
+Lunch box     0
+Desk lamp     9600</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="5"> I finished this lesson</label></article>
+<article id="l6"><div class="num" aria-hidden="true">6</div><h3>Writing rules and comments</h3>
+<p class="hi" lang="hi">Text हमेशा single quotes में लिखिए, और query के अंत में semicolon लगाइए।</p>
+<p>End each query with <code>;</code>. You can split a query over many lines.</p>
+<p>SQL words work in capital or small letters. Most people write them in capitals so they stand out.</p>
+<p>Put text inside single quotes: <code>'Pune'</code>. Numbers need no quotes. If the text has a single quote in it, write it two times.</p>
+<p>A comment starts with <code>--</code>. For a long comment, use <code>/* */</code>. The database skips comments.</p>
+<h4>Comments and quotes</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c">-- One line comment</span>
+<span class="c">/* This comment
+   uses two lines */</span>
+<span class="k">select</span> <span class="s">&#x27;small letters also work&#x27;</span> <span class="k">AS</span> note;
+
+<span class="k">SELECT</span> <span class="s">&#x27;It&#x27;&#x27;s a good day&#x27;</span> <span class="k">AS</span> message;</code></pre><div class="out"><span>Output</span><pre tabindex="0">note
+-----------------------
+small letters also work
+
+message
+---------------
+It&#x27;s a good day</pre></div></div>
+<div class="try"><p><b>Try it:</b> Show the text <code>Ravi's shop</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> <span class="s">&#x27;Ravi&#x27;&#x27;s shop&#x27;</span> <span class="k">AS</span> shop_name;</code></pre><div class="out"><span>Output</span><pre tabindex="0">shop_name
+-----------
+Ravi&#x27;s shop</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="6"> I finished this lesson</label></article>
+<h2 class="part" id="part2"><small>Part 2</small>Filter and sort</h2>
+<article id="l7"><div class="num" aria-hidden="true">7</div><h3>WHERE: filter rows</h3>
+<p class="hi" lang="hi">WHERE से सिर्फ़ वही rows मिलती हैं जो शर्त पूरी करती हैं।</p>
+<p><code>WHERE</code> keeps only the rows where the condition is true.</p>
+<p>Compare with <code>=</code>, <code>&lt;&gt;</code> (not equal), <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> and <code>&lt;=</code>. SQL uses one <code>=</code> to compare, not two.</p>
+<h4>Compare numbers</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> price &gt; <span class="n">300</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name       price
+---------  -----
+Backpack   900
+Lunch box  350
+Desk lamp  1200</pre></div></div>
+<h4>Compare text</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, city
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> city = <span class="s">&#x27;Pune&#x27;</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name   city
+-----  ----
+Asha   Pune
+Meena  Pune</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find products that have no stock left.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, stock
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> stock = <span class="n">0</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name       stock
+---------  -----
+Lunch box  0</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="7"> I finished this lesson</label></article>
+<article id="l8"><div class="num" aria-hidden="true">8</div><h3>AND, OR, NOT</h3>
+<p class="hi" lang="hi">AND में दोनों शर्तें सही होनी चाहिए, OR में कोई एक।</p>
+<p><code>AND</code> needs both conditions to be true. <code>OR</code> needs at least one. <code>NOT</code> turns the answer around.</p>
+<p><code>AND</code> is checked before <code>OR</code>. Use brackets to make your meaning clear.</p>
+<h4>Join two conditions</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, city, age
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> city = <span class="s">&#x27;Delhi&#x27;</span> <span class="k">AND</span> age &gt; <span class="n">30</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name  city   age
+----  -----  ---
+Ravi  Delhi  35</pre></div></div>
+<h4>Brackets change the answer</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c">-- Kitchen or Bags, and the price must be under 300</span>
+<span class="k">SELECT</span> name, category, price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> (category = <span class="s">&#x27;Kitchen&#x27;</span> <span class="k">OR</span> category = <span class="s">&#x27;Bags&#x27;</span>)
+  <span class="k">AND</span> price &lt; <span class="n">300</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name          category  price
+------------  --------  -----
+Water bottle  Kitchen   250</pre></div></div>
+<h4>The same query without brackets</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c">-- Now the price rule is only for Bags</span>
+<span class="k">SELECT</span> name, category, price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Bags&#x27;</span> <span class="k">AND</span> price &lt; <span class="n">300</span>
+   <span class="k">OR</span> category = <span class="s">&#x27;Kitchen&#x27;</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name          category  price
+------------  --------  -----
+Water bottle  Kitchen   250
+Lunch box     Kitchen   350</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find customers from Pune or Mumbai who are older than 25.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, city, age
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> (city = <span class="s">&#x27;Pune&#x27;</span> <span class="k">OR</span> city = <span class="s">&#x27;Mumbai&#x27;</span>)
+  <span class="k">AND</span> age &gt; <span class="n">25</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name  city    age
+----  ------  ---
+Asha  Pune    28
+John  Mumbai  41</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="8"> I finished this lesson</label></article>
+<article id="l9"><div class="num" aria-hidden="true">9</div><h3>IN and BETWEEN</h3>
+<p class="hi" lang="hi">IN से list में खोजते हैं, और BETWEEN से दो values के बीच।</p>
+<p><code>IN</code> checks if a value is in a list. It is shorter than many <code>OR</code> conditions.</p>
+<p><code>BETWEEN 100 AND 400</code> includes both ends: 100 and 400 also match. It works with dates too.</p>
+<h4>Match a list</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, city
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> city <span class="k">IN</span> (<span class="s">&#x27;Delhi&#x27;</span>, <span class="s">&#x27;Mumbai&#x27;</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">name  city
+----  ------
+Ravi  Delhi
+John  Mumbai
+Sara  Delhi</pre></div></div>
+<h4>Match a range</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> price <span class="k">BETWEEN</span> <span class="n">60</span> <span class="k">AND</span> <span class="n">350</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name          price
+------------  -----
+Notebook      60
+Water bottle  250
+Lunch box     350</pre></div></div>
+<h4>A range of dates</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> id, order_date
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date <span class="k">BETWEEN</span> <span class="s">&#x27;2026-02-01&#x27;</span> <span class="k">AND</span> <span class="s">&#x27;2026-02-28&#x27;</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">id  order_date
+--  ----------
+4   2026-02-02
+5   2026-02-14
+6   2026-02-20</pre></div></div>
+<div class="try"><p><b>Try it:</b> Show products that are not in the Kitchen or Home category.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, category
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category <span class="k">NOT</span> <span class="k">IN</span> (<span class="s">&#x27;Kitchen&#x27;</span>, <span class="s">&#x27;Home&#x27;</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">name      category
+--------  ----------
+Notebook  Stationery
+Pen       Stationery
+Backpack  Bags</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="9"> I finished this lesson</label></article>
+<article id="l10"><div class="num" aria-hidden="true">10</div><h3>LIKE: search in text</h3>
+<p class="hi" lang="hi">% का मतलब है कुछ भी, और _ का मतलब है ठीक एक अक्षर।</p>
+<p><code>LIKE</code> finds text that fits a pattern. <code>%</code> means any number of characters, even none. <code>_</code> means exactly one character.</p>
+<p>In SQLite and usually in MySQL, <code>LIKE</code> treats <code>A</code> and <code>a</code> as the same. In PostgreSQL they are different, so use <code>ILIKE</code> there.</p>
+<h4>Starts with, contains, one letter</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name <span class="k">FROM</span> products <span class="k">WHERE</span> name <span class="k">LIKE</span> <span class="s">&#x27;B%&#x27;</span>;
+<span class="k">SELECT</span> name <span class="k">FROM</span> products <span class="k">WHERE</span> name <span class="k">LIKE</span> <span class="s">&#x27;%bo%&#x27;</span>;
+<span class="k">SELECT</span> name <span class="k">FROM</span> customers <span class="k">WHERE</span> name <span class="k">LIKE</span> <span class="s">&#x27;_ohn&#x27;</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name
+--------
+Backpack
+
+name
+------------
+Notebook
+Water bottle
+Lunch box
+
+name
+----
+John</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find customers whose name ends with <code>a</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> name <span class="k">LIKE</span> <span class="s">&#x27;%a&#x27;</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name
+-----
+Asha
+Meena
+Sara</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="10"> I finished this lesson</label></article>
+<article id="l11"><div class="num" aria-hidden="true">11</div><h3>NULL: missing values</h3>
+<p class="hi" lang="hi">NULL का मतलब है कि value पता नहीं है। यह 0 या खाली text नहीं है।</p>
+<p><code>NULL</code> means there is no value. It is not zero and not empty text.</p>
+<p>You cannot find it with <code>=</code>. Write <code>IS NULL</code> or <code>IS NOT NULL</code>.</p>
+<p><code>COALESCE(a, b)</code> gives the first value that is not <code>NULL</code>. It is good for showing a default.</p>
+<h4>Find missing values</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name <span class="k">FROM</span> customers <span class="k">WHERE</span> city <span class="k">IS</span> <span class="k">NULL</span>;
+
+<span class="c">-- This finds nothing, because NULL is never equal to anything</span>
+<span class="k">SELECT</span> COUNT(*) <span class="k">AS</span> found <span class="k">FROM</span> customers <span class="k">WHERE</span> city = <span class="k">NULL</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name
+-----
+Imran
+
+found
+-----
+0</pre></div></div>
+<h4>NULL rows are easy to lose</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c">-- Imran&#x27;s city is unknown, so he is not in this list</span>
+<span class="k">SELECT</span> name, city <span class="k">FROM</span> customers <span class="k">WHERE</span> city &lt;&gt; <span class="s">&#x27;Delhi&#x27;</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name   city
+-----  ------
+Asha   Pune
+Meena  Pune
+John   Mumbai</pre></div></div>
+<h4>Show a default value</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, COALESCE(city, <span class="s">&#x27;Not given&#x27;</span>) <span class="k">AS</span> city
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> id &gt;= <span class="n">5</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name   city
+-----  ---------
+Sara   Delhi
+Imran  Not given</pre></div></div>
+<div class="try"><p><b>Try it:</b> Show all customers who are not from Delhi, including those with no city.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, city
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> city &lt;&gt; <span class="s">&#x27;Delhi&#x27;</span> <span class="k">OR</span> city <span class="k">IS</span> <span class="k">NULL</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name   city
+-----  ------
+Asha   Pune
+Meena  Pune
+John   Mumbai
+Imran  NULL</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="11"> I finished this lesson</label></article>
+<article id="l12"><div class="num" aria-hidden="true">12</div><h3>ORDER BY and LIMIT</h3>
+<p class="hi" lang="hi">ORDER BY से क्रम लगता है, और LIMIT से गिनी-चुनी rows मिलती हैं।</p>
+<p>Without <code>ORDER BY</code>, a database can give rows in any order. Add it whenever the order matters.</p>
+<p><code>ASC</code> means small to big and is the default. <code>DESC</code> means big to small. You can sort by more than one column.</p>
+<p><code>LIMIT 3</code> gives only three rows. <code>OFFSET</code> skips some rows first, which is how apps make page 1, page 2 and so on. SQL Server uses <code>TOP</code> instead of <code>LIMIT</code>.</p>
+<h4>The three highest prices</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, price
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> price <span class="k">DESC</span>
+<span class="k">LIMIT</span> <span class="n">3</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name       price
+---------  -----
+Desk lamp  1200
+Backpack   900
+Lunch box  350</pre></div></div>
+<h4>Sort by two columns</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> city, name
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> city <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+<span class="k">ORDER</span> <span class="k">BY</span> city, name;</code></pre><div class="out"><span>Output</span><pre tabindex="0">city    name
+------  -----
+Delhi   Ravi
+Delhi   Sara
+Mumbai  John
+Pune    Asha
+Pune    Meena</pre></div></div>
+<h4>Page 2, with two rows on each page</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> id, name
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> id
+<span class="k">LIMIT</span> <span class="n">2</span> <span class="k">OFFSET</span> <span class="n">2</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">id  name
+--  ------------
+3   Backpack
+4   Water bottle</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find the youngest customer.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, age
+<span class="k">FROM</span> customers
+<span class="k">ORDER</span> <span class="k">BY</span> age
+<span class="k">LIMIT</span> <span class="n">1</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name   age
+-----  ---
+Meena  22</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="12"> I finished this lesson</label></article>
+<article id="l13"><div class="num" aria-hidden="true">13</div><h3>DISTINCT: remove repeats</h3>
+<p class="hi" lang="hi">DISTINCT एक जैसी rows को सिर्फ़ एक बार दिखाता है।</p>
+<p><code>DISTINCT</code> removes repeated rows from the result. It looks at all the columns you select, not only the first one.</p>
+<h4>Each category once</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> category
+<span class="k">FROM</span> products
+<span class="k">ORDER</span> <span class="k">BY</span> category;</code></pre><div class="out"><span>Output</span><pre tabindex="0">category
+----------
+Bags
+Home
+Kitchen
+Stationery</pre></div></div>
+<h4>Count different values</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> COUNT(<span class="k">DISTINCT</span> customer_id) <span class="k">AS</span> buyers
+<span class="k">FROM</span> orders;</code></pre><div class="out"><span>Output</span><pre tabindex="0">buyers
+------
+5</pre></div></div>
+<div class="try"><p><b>Try it:</b> Show each city once. Leave out the missing city.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> <span class="k">DISTINCT</span> city
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> city <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>
+<span class="k">ORDER</span> <span class="k">BY</span> city;</code></pre><div class="out"><span>Output</span><pre tabindex="0">city
+------
+Delhi
+Mumbai
+Pune</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="13"> I finished this lesson</label></article>
+<h2 class="part" id="part3"><small>Part 3</small>Calculate and group</h2>
+<article id="l14"><div class="num" aria-hidden="true">14</div><h3>Numbers and math</h3>
+<p class="hi" lang="hi">SQL में जोड़, घटा, गुणा, भाग और rounding सब हो सकता है।</p>
+<p>Use <code>+  -  *  /</code> and <code>%</code> (remainder).</p>
+<p>Be careful with division. In SQLite and PostgreSQL, a whole number divided by a whole number gives a whole number, so <code>7 / 2</code> is 3. Write <code>7.0 / 2</code> to keep the decimal part. MySQL gives 3.5.</p>
+<p><code>ROUND(x, 2)</code> keeps two decimal places. <code>ABS(x)</code> removes the minus sign.</p>
+<h4>Division and remainder</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> <span class="n">7</span> / <span class="n">2</span> <span class="k">AS</span> whole, <span class="n">7.0</span> / <span class="n">2</span> <span class="k">AS</span> exact, <span class="n">7</span> % <span class="n">2</span> <span class="k">AS</span> remainder;</code></pre><div class="out"><span>Output</span><pre tabindex="0">whole  exact  remainder
+-----  -----  ---------
+3      3.5    1</pre></div></div>
+<h4>Round a result</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> ROUND(<span class="n">10.0</span> / <span class="n">3</span>, <span class="n">2</span>) <span class="k">AS</span> rounded, ABS(-<span class="n">15</span>) <span class="k">AS</span> positive;</code></pre><div class="out"><span>Output</span><pre tabindex="0">rounded  positive
+-------  --------
+3.33     15</pre></div></div>
+<h4>Add 18% tax to a price</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, price, ROUND(price * <span class="n">1.18</span>, <span class="n">2</span>) <span class="k">AS</span> with_tax
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> price &lt; <span class="n">300</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name          price  with_tax
+------------  -----  --------
+Notebook      60     70.8
+Pen           10     11.8
+Water bottle  250    295.0</pre></div></div>
+<div class="try"><p><b>Try it:</b> Show each Kitchen product with 10% off.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, ROUND(price * <span class="n">0.90</span>, <span class="n">2</span>) <span class="k">AS</span> sale_price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> category = <span class="s">&#x27;Kitchen&#x27;</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name          sale_price
+------------  ----------
+Water bottle  225.0
+Lunch box     315.0</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="14"> I finished this lesson</label></article>
+<article id="l15"><div class="num" aria-hidden="true">15</div><h3>Text functions</h3>
+<p class="hi" lang="hi">Text को जोड़ना, छोटा-बड़ा करना, काटना और बदलना।</p>
+<p><code>||</code> joins text in SQLite and PostgreSQL. In MySQL, use <code>CONCAT(a, b)</code>.</p>
+<p><code>UPPER</code> and <code>LOWER</code> change the letter case. <code>LENGTH</code> counts characters. <code>TRIM</code> removes spaces from both ends.</p>
+<p><code>SUBSTR(text, start, count)</code> takes a part. In SQL, the first character is number 1, not 0.</p>
+<h4>Join and change text</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name || <span class="s">&#x27; - &#x27;</span> || city <span class="k">AS</span> label,
+       UPPER(city) <span class="k">AS</span> city_caps
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> city = <span class="s">&#x27;Pune&#x27;</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">label         city_caps
+------------  ---------
+Asha - Pune   PUNE
+Meena - Pune  PUNE</pre></div></div>
+<h4>Cut, clean and replace</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> SUBSTR(<span class="s">&#x27;Backpack&#x27;</span>, <span class="n">1</span>, <span class="n">4</span>) <span class="k">AS</span> part,
+       LENGTH(<span class="s">&#x27;Backpack&#x27;</span>) <span class="k">AS</span> letters,
+       TRIM(<span class="s">&#x27;  tea  &#x27;</span>) <span class="k">AS</span> clean,
+       REPLACE(<span class="s">&#x27;red pen&#x27;</span>, <span class="s">&#x27;red&#x27;</span>, <span class="s">&#x27;blue&#x27;</span>) <span class="k">AS</span> changed;</code></pre><div class="out"><span>Output</span><pre tabindex="0">part  letters  clean  changed
+----  -------  -----  --------
+Back  8        tea    blue pen</pre></div></div>
+<div class="try"><p><b>Try it:</b> Show the first letter of each staff member's name.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, SUBSTR(name, <span class="n">1</span>, <span class="n">1</span>) <span class="k">AS</span> first_letter
+<span class="k">FROM</span> staff;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name    first_letter
+------  ------------
+Neha    N
+Arjun   A
+Kavya   K
+Dev     D
+Farah   F
+Vikram  V</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="15"> I finished this lesson</label></article>
+<article id="l16"><div class="num" aria-hidden="true">16</div><h3>Dates and time</h3>
+<p class="hi" lang="hi">SQLite में तारीख YYYY-MM-DD की तरह लिखिए, ताकि तुलना और क्रम सही रहे।</p>
+<p>SQLite saves dates as text. Always use the form <code>YYYY-MM-DD</code>. Then sorting and comparing work correctly.</p>
+<p><code>date()</code> can add or remove days. <code>strftime()</code> takes out a part, such as <code>%Y</code> (year) or <code>%m</code> (month). <code>julianday()</code> helps you count days between dates.</p>
+<p><code>date('now')</code> is today in UTC time. For your local date, write <code>date('now', 'localtime')</code>. Date functions are different in each database, so check its manual.</p>
+<h4>Add days and count days</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> date(<span class="s">&#x27;2026-01-01&#x27;</span>, <span class="s">&#x27;+60 days&#x27;</span>) <span class="k">AS</span> later,
+       julianday(<span class="s">&#x27;2026-12-31&#x27;</span>) - julianday(<span class="s">&#x27;2026-01-01&#x27;</span>) <span class="k">AS</span> days;</code></pre><div class="out"><span>Output</span><pre tabindex="0">later       days
+----------  -----
+2026-03-02  364.0</pre></div></div>
+<h4>Orders in March</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> id, order_date, strftime(<span class="s">&#x27;%d&#x27;</span>, order_date) <span class="k">AS</span> day
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> strftime(<span class="s">&#x27;%m&#x27;</span>, order_date) = <span class="s">&#x27;03&#x27;</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">id  order_date  day
+--  ----------  ---
+7   2026-03-03  03
+8   2026-03-09  09
+9   2026-03-15  15
+10  2026-03-28  28</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find the date 7 days before 1 March 2026.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> date(<span class="s">&#x27;2026-03-01&#x27;</span>, <span class="s">&#x27;-7 days&#x27;</span>) <span class="k">AS</span> week_before;</code></pre><div class="out"><span>Output</span><pre tabindex="0">week_before
+-----------
+2026-02-22</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="16"> I finished this lesson</label></article>
+<article id="l17"><div class="num" aria-hidden="true">17</div><h3>CASE: if and else in SQL</h3>
+<p class="hi" lang="hi">CASE से शर्त के हिसाब से अलग-अलग value दिखाते हैं।</p>
+<p><code>CASE</code> checks conditions from top to bottom and stops at the first true one. <code>ELSE</code> is used when nothing matched. Finish with <code>END</code>.</p>
+<h4>Give each product a label</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, stock,
+  <span class="k">CASE</span>
+    <span class="k">WHEN</span> stock = <span class="n">0</span> <span class="k">THEN</span> <span class="s">&#x27;Sold out&#x27;</span>
+    <span class="k">WHEN</span> stock &lt; <span class="n">20</span> <span class="k">THEN</span> <span class="s">&#x27;Low&#x27;</span>
+    <span class="k">ELSE</span> <span class="s">&#x27;OK&#x27;</span>
+  <span class="k">END</span> <span class="k">AS</span> status
+<span class="k">FROM</span> products;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name          stock  status
+------------  -----  --------
+Notebook      120    OK
+Pen           500    OK
+Backpack      15     Low
+Water bottle  40     OK
+Lunch box     0      Sold out
+Desk lamp     8      Low</pre></div></div>
+<div class="try"><p><b>Try it:</b> Label customers as <code>Under 30</code> or <code>30 and over</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, age,
+  <span class="k">CASE</span> <span class="k">WHEN</span> age &lt; <span class="n">30</span> <span class="k">THEN</span> <span class="s">&#x27;Under 30&#x27;</span> <span class="k">ELSE</span> <span class="s">&#x27;30 and over&#x27;</span> <span class="k">END</span> <span class="k">AS</span> age_group
+<span class="k">FROM</span> customers;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name   age  age_group
+-----  ---  -----------
+Asha   28   Under 30
+Ravi   35   30 and over
+Meena  22   Under 30
+John   41   30 and over
+Sara   30   30 and over
+Imran  26   Under 30</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="17"> I finished this lesson</label></article>
+<article id="l18"><div class="num" aria-hidden="true">18</div><h3>COUNT, SUM, AVG, MIN, MAX</h3>
+<p class="hi" lang="hi">ये functions कई rows से एक जवाब बनाते हैं, जैसे कुल या औसत।</p>
+<p>These are called aggregate functions. They read many rows and give one answer.</p>
+<p><code>COUNT(*)</code> counts rows. <code>COUNT(city)</code> counts only rows where the city is not <code>NULL</code>. The others also skip <code>NULL</code>.</p>
+<h4>Facts about all products</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> COUNT(*) <span class="k">AS</span> products,
+       MIN(price) <span class="k">AS</span> lowest,
+       MAX(price) <span class="k">AS</span> highest,
+       ROUND(AVG(price), <span class="n">2</span>) <span class="k">AS</span> average,
+       SUM(stock) <span class="k">AS</span> pieces
+<span class="k">FROM</span> products;</code></pre><div class="out"><span>Output</span><pre tabindex="0">products  lowest  highest  average  pieces
+--------  ------  -------  -------  ------
+6         10      1200     461.67   683</pre></div></div>
+<h4>COUNT(*) and COUNT(column)</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> COUNT(*) <span class="k">AS</span> customers, COUNT(city) <span class="k">AS</span> with_city
+<span class="k">FROM</span> customers;</code></pre><div class="out"><span>Output</span><pre tabindex="0">customers  with_city
+---------  ---------
+6          5</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find the total of all staff salaries.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> SUM(salary) <span class="k">AS</span> total_salary
+<span class="k">FROM</span> staff;</code></pre><div class="out"><span>Output</span><pre tabindex="0">total_salary
+------------
+370000</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="18"> I finished this lesson</label></article>
+<article id="l19"><div class="num" aria-hidden="true">19</div><h3>GROUP BY</h3>
+<p class="hi" lang="hi">GROUP BY एक जैसी rows का समूह बनाता है, फिर हर समूह का हिसाब देता है।</p>
+<p><code>GROUP BY</code> puts rows with the same value together. The aggregate function then runs once for each group.</p>
+<p>Each column in <code>SELECT</code> should be in <code>GROUP BY</code> or inside an aggregate function. SQLite may let you break this rule and pick any row's value. PostgreSQL gives an error.</p>
+<h4>Products in each category</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> category, COUNT(*) <span class="k">AS</span> items, MAX(price) <span class="k">AS</span> top_price
+<span class="k">FROM</span> products
+<span class="k">GROUP</span> <span class="k">BY</span> category
+<span class="k">ORDER</span> <span class="k">BY</span> category;</code></pre><div class="out"><span>Output</span><pre tabindex="0">category    items  top_price
+----------  -----  ---------
+Bags        1      900
+Home        1      1200
+Kitchen     2      350
+Stationery  2      60</pre></div></div>
+<h4>Orders in each month</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> strftime(<span class="s">&#x27;%Y-%m&#x27;</span>, order_date) <span class="k">AS</span> month,
+       COUNT(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> month
+<span class="k">ORDER</span> <span class="k">BY</span> month;</code></pre><div class="out"><span>Output</span><pre tabindex="0">month    orders
+-------  ------
+2026-01  3
+2026-02  3
+2026-03  4</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find the average salary of each team.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> team, AVG(salary) <span class="k">AS</span> average_salary
+<span class="k">FROM</span> staff
+<span class="k">GROUP</span> <span class="k">BY</span> team
+<span class="k">ORDER</span> <span class="k">BY</span> team;</code></pre><div class="out"><span>Output</span><pre tabindex="0">team    average_salary
+------  --------------
+Office  90000.0
+Sales   50000.0
+Tech    65000.0</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="19"> I finished this lesson</label></article>
+<article id="l20"><div class="num" aria-hidden="true">20</div><h3>HAVING: filter groups</h3>
+<p class="hi" lang="hi">WHERE rows को छाँटता है, और HAVING पूरे समूह को।</p>
+<p><code>WHERE</code> filters rows before grouping. <code>HAVING</code> filters groups after grouping. So a condition with <code>COUNT</code> or <code>SUM</code> goes in <code>HAVING</code>.</p>
+<p>You write a query in one order, but think of it as running in this order: <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>SELECT</code>, <code>ORDER BY</code>, <code>LIMIT</code>.</p>
+<h4>Customers with more than two orders</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> customer_id, COUNT(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders
+<span class="k">GROUP</span> <span class="k">BY</span> customer_id
+<span class="k">HAVING</span> COUNT(*) &gt; <span class="n">2</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">customer_id  orders
+-----------  ------
+1            3</pre></div></div>
+<h4>WHERE and HAVING together</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> category, SUM(stock) <span class="k">AS</span> pieces
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> price &lt; <span class="n">1000</span>          <span class="c">-- filter rows first</span>
+<span class="k">GROUP</span> <span class="k">BY</span> category
+<span class="k">HAVING</span> SUM(stock) &gt; <span class="n">20</span>      <span class="c">-- then filter groups</span>
+<span class="k">ORDER</span> <span class="k">BY</span> pieces <span class="k">DESC</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">category    pieces
+----------  ------
+Stationery  620
+Kitchen     40</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find teams that have two or more people.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> team, COUNT(*) <span class="k">AS</span> people
+<span class="k">FROM</span> staff
+<span class="k">GROUP</span> <span class="k">BY</span> team
+<span class="k">HAVING</span> COUNT(*) &gt;= <span class="n">2</span>
+<span class="k">ORDER</span> <span class="k">BY</span> team;</code></pre><div class="out"><span>Output</span><pre tabindex="0">team   people
+-----  ------
+Sales  3
+Tech   2</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="20"> I finished this lesson</label></article>
+<h2 class="part" id="part4"><small>Part 4</small>Join tables</h2>
+<article id="l21"><div class="num" aria-hidden="true">21</div><h3>Keys connect tables</h3>
+<p class="hi" lang="hi">Primary key हर row की पहचान है। Foreign key दूसरी table की row की ओर इशारा करती है।</p>
+<p>A <b>primary key</b> is a value that is different for each row, usually <code>id</code>. Two customers can have the same name, but never the same id.</p>
+<p>A <b>foreign key</b> holds the id of a row in another table. In <code>orders</code>, <code>customer_id</code> points to <code>customers.id</code>.</p>
+<p>This way we save each customer's details once. One customer can have many orders. This is called a one-to-many relationship.</p>
+<h4>Follow a key by hand</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c">-- Who made order 2?</span>
+<span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders <span class="k">WHERE</span> id = <span class="n">2</span>;
+
+<span class="c">-- Now look up that id</span>
+<span class="k">SELECT</span> name, city <span class="k">FROM</span> customers <span class="k">WHERE</span> id = <span class="n">2</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">customer_id
+-----------
+2
+
+name  city
+----  -----
+Ravi  Delhi</pre></div></div>
+<div class="try"><p><b>Try it:</b> Which product was in order 6? Use two queries.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> product_id <span class="k">FROM</span> orders <span class="k">WHERE</span> id = <span class="n">6</span>;
+<span class="k">SELECT</span> name <span class="k">FROM</span> products <span class="k">WHERE</span> id = <span class="n">5</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">product_id
+----------
+5
+
+name
+---------
+Lunch box</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="21"> I finished this lesson</label></article>
+<article id="l22"><div class="num" aria-hidden="true">22</div><h3>INNER JOIN</h3>
+<p class="hi" lang="hi">JOIN दो tables की मिलती हुई rows को एक साथ दिखाता है।</p>
+<p><code>JOIN</code> puts matching rows from two tables side by side. <code>ON</code> says how they match. <code>JOIN</code> and <code>INNER JOIN</code> are the same thing.</p>
+<p>Short names such as <code>o</code> and <code>c</code> save typing. When both tables have a column with the same name, write the table first: <code>c.name</code>.</p>
+<p>Rows with no match are left out.</p>
+<h4>Each order with its customer</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> o.id, c.name, o.order_date
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> customers <span class="k">AS</span> c <span class="k">ON</span> c.id = o.customer_id
+<span class="k">ORDER</span> <span class="k">BY</span> o.id
+<span class="k">LIMIT</span> <span class="n">5</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">id  name   order_date
+--  -----  ----------
+1   Asha   2026-01-05
+2   Ravi   2026-01-12
+3   Asha   2026-01-20
+4   Meena  2026-02-02
+5   John   2026-02-14</pre></div></div>
+<h4>Calculate across two tables</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> o.id, p.name, o.quantity,
+       p.price * o.quantity <span class="k">AS</span> total
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.id = o.product_id
+<span class="k">WHERE</span> o.quantity &gt;= <span class="n">5</span>
+<span class="k">ORDER</span> <span class="k">BY</span> o.id;</code></pre><div class="out"><span>Output</span><pre tabindex="0">id  name      quantity  total
+--  --------  --------  -----
+1   Notebook  5         300
+3   Pen       10        100
+8   Notebook  10        600
+10  Pen       20        200</pre></div></div>
+<div class="try"><p><b>Try it:</b> Count the orders of each customer by name.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> c.name, COUNT(*) <span class="k">AS</span> orders
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> customers <span class="k">AS</span> c <span class="k">ON</span> c.id = o.customer_id
+<span class="k">GROUP</span> <span class="k">BY</span> c.id, c.name
+<span class="k">ORDER</span> <span class="k">BY</span> c.name;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name   orders
+-----  ------
+Asha   3
+John   1
+Meena  2
+Ravi   2
+Sara   2</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="22"> I finished this lesson</label></article>
+<article id="l23"><div class="num" aria-hidden="true">23</div><h3>LEFT JOIN</h3>
+<p class="hi" lang="hi">LEFT JOIN पहली table की सभी rows रखता है, चाहे दूसरी में match न हो।</p>
+<p><code>LEFT JOIN</code> keeps every row from the first table. If there is no match, the columns of the second table are <code>NULL</code>.</p>
+<p><code>RIGHT JOIN</code> keeps every row from the second table, and <code>FULL JOIN</code> keeps both sides. SQLite has them from version 3.39. MySQL has no <code>FULL JOIN</code>.</p>
+<h4>Include customers with no orders</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> c.name, COUNT(o.id) <span class="k">AS</span> orders
+<span class="k">FROM</span> customers <span class="k">AS</span> c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.customer_id = c.id
+<span class="k">GROUP</span> <span class="k">BY</span> c.id, c.name
+<span class="k">ORDER</span> <span class="k">BY</span> c.id;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name   orders
+-----  ------
+Asha   3
+Ravi   2
+Meena  2
+John   1
+Sara   2
+Imran  0</pre></div></div>
+<h4>Find rows with no match</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c">-- Customers who have never ordered</span>
+<span class="k">SELECT</span> c.name
+<span class="k">FROM</span> customers <span class="k">AS</span> c
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.customer_id = c.id
+<span class="k">WHERE</span> o.id <span class="k">IS</span> <span class="k">NULL</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name
+-----
+Imran</pre></div></div>
+<h4>Put the extra condition in ON</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c">-- If &quot;quantity &gt; 5&quot; was in WHERE, products</span>
+<span class="c">-- without a match would disappear</span>
+<span class="k">SELECT</span> p.name, o.id <span class="k">AS</span> big_order
+<span class="k">FROM</span> products <span class="k">AS</span> p
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders <span class="k">AS</span> o
+  <span class="k">ON</span> o.product_id = p.id <span class="k">AND</span> o.quantity &gt; <span class="n">5</span>
+<span class="k">ORDER</span> <span class="k">BY</span> p.id, o.id;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name          big_order
+------------  ---------
+Notebook      8
+Pen           3
+Pen           10
+Backpack      NULL
+Water bottle  NULL
+Lunch box     NULL
+Desk lamp     NULL</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find products that nobody has ordered.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> p.name
+<span class="k">FROM</span> products <span class="k">AS</span> p
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.product_id = p.id
+<span class="k">WHERE</span> o.id <span class="k">IS</span> <span class="k">NULL</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name
+---------
+Desk lamp</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="23"> I finished this lesson</label></article>
+<article id="l24"><div class="num" aria-hidden="true">24</div><h3>Join many tables and self join</h3>
+<p class="hi" lang="hi">एक query में कई tables जोड़ सकते हैं, और एक table को खुद से भी।</p>
+<p>Add one <code>JOIN</code> for each extra table.</p>
+<p>A <b>self join</b> joins a table to itself. Give it two different short names. In <code>staff</code>, <code>manager_id</code> is the id of another row in the same table.</p>
+<h4>Customer, product and total</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> c.name <span class="k">AS</span> customer, p.name <span class="k">AS</span> product,
+       o.quantity * p.price <span class="k">AS</span> total
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> customers <span class="k">AS</span> c <span class="k">ON</span> c.id = o.customer_id
+<span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.id = o.product_id
+<span class="k">WHERE</span> o.order_date &gt;= <span class="s">&#x27;2026-03-01&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> o.id;</code></pre><div class="out"><span>Output</span><pre tabindex="0">customer  product       total
+--------  ------------  -----
+Ravi      Water bottle  250
+Meena     Notebook      600
+Asha      Lunch box     700
+Sara      Pen           200</pre></div></div>
+<h4>Each worker and their manager</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> s.name, m.name <span class="k">AS</span> manager
+<span class="k">FROM</span> staff <span class="k">AS</span> s
+<span class="k">LEFT</span> <span class="k">JOIN</span> staff <span class="k">AS</span> m <span class="k">ON</span> m.id = s.manager_id
+<span class="k">ORDER</span> <span class="k">BY</span> s.id;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name    manager
+------  -------
+Neha    NULL
+Arjun   Neha
+Kavya   Arjun
+Dev     Arjun
+Farah   Neha
+Vikram  Farah</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find the total money spent by each customer, biggest first.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> c.name, SUM(o.quantity * p.price) <span class="k">AS</span> spent
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> customers <span class="k">AS</span> c <span class="k">ON</span> c.id = o.customer_id
+<span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.id = o.product_id
+<span class="k">GROUP</span> <span class="k">BY</span> c.id, c.name
+<span class="k">ORDER</span> <span class="k">BY</span> spent <span class="k">DESC</span>, c.name;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name   spent
+-----  -----
+John   1800
+Ravi   1150
+Asha   1100
+Meena  1100
+Sara   550</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="24"> I finished this lesson</label></article>
+<article id="l25"><div class="num" aria-hidden="true">25</div><h3>UNION, INTERSECT, EXCEPT</h3>
+<p class="hi" lang="hi">दो queries के नतीजों को ऊपर-नीचे जोड़ना या उनकी तुलना करना।</p>
+<p>A join puts tables side by side. <code>UNION</code> puts results one below the other. Both queries need the same number of columns.</p>
+<p><code>UNION</code> removes repeats. <code>UNION ALL</code> keeps them and is faster. <code>INTERSECT</code> gives rows found in both results. <code>EXCEPT</code> gives rows found only in the first.</p>
+<h4>One list of all people</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, <span class="s">&#x27;customer&#x27;</span> <span class="k">AS</span> type <span class="k">FROM</span> customers <span class="k">WHERE</span> id &lt;= <span class="n">2</span>
+<span class="k">UNION</span> <span class="k">ALL</span>
+<span class="k">SELECT</span> name, <span class="s">&#x27;staff&#x27;</span> <span class="k">FROM</span> staff <span class="k">WHERE</span> id &lt;= <span class="n">2</span>
+<span class="k">ORDER</span> <span class="k">BY</span> type, name;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name   type
+-----  --------
+Asha   customer
+Ravi   customer
+Arjun  staff
+Neha   staff</pre></div></div>
+<h4>Compare two results</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c">-- Bought in January and also in March</span>
+<span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders <span class="k">WHERE</span> order_date <span class="k">LIKE</span> <span class="s">&#x27;2026-01%&#x27;</span>
+<span class="k">INTERSECT</span>
+<span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders <span class="k">WHERE</span> order_date <span class="k">LIKE</span> <span class="s">&#x27;2026-03%&#x27;</span>;
+
+<span class="c">-- Bought in March but not in January</span>
+<span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders <span class="k">WHERE</span> order_date <span class="k">LIKE</span> <span class="s">&#x27;2026-03%&#x27;</span>
+<span class="k">EXCEPT</span>
+<span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders <span class="k">WHERE</span> order_date <span class="k">LIKE</span> <span class="s">&#x27;2026-01%&#x27;</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">customer_id
+-----------
+1
+2
+
+customer_id
+-----------
+3
+5</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find product ids that were never ordered. Use <code>EXCEPT</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> id <span class="k">FROM</span> products
+<span class="k">EXCEPT</span>
+<span class="k">SELECT</span> product_id <span class="k">FROM</span> orders;</code></pre><div class="out"><span>Output</span><pre tabindex="0">id
+--
+6</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="25"> I finished this lesson</label></article>
+<h2 class="part" id="part5"><small>Part 5</small>Create and change data</h2>
+<article id="l26"><div class="num" aria-hidden="true">26</div><h3>CREATE TABLE and data types</h3>
+<p class="hi" lang="hi">Table बनाते समय हर column का नाम और type बताते हैं।</p>
+<p>The main SQLite types are <code>INTEGER</code> (whole number), <code>REAL</code> (decimal number), <code>TEXT</code> and <code>BLOB</code> (raw data, such as an image).</p>
+<p>Other databases have more types, for example <code>VARCHAR(100)</code>, <code>DATE</code>, <code>BOOLEAN</code> and <code>DECIMAL(10,2)</code>.</p>
+<p>For money, do not use <code>REAL</code>, because decimals can have tiny errors. Save paise as a whole number, or use <code>DECIMAL</code> in MySQL and PostgreSQL.</p>
+<p><code>CREATE TABLE ... AS SELECT</code> makes a table from a query. It is an easy way to get a copy to practise on. The copy has the data, but not the keys and rules.</p>
+<h4>A new table</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> movies;
+<span class="k">CREATE</span> <span class="k">TABLE</span> movies (
+  id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  title TEXT,
+  rating REAL,
+  year INTEGER
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> movies (title, rating, year) <span class="k">VALUES</span> (<span class="s">&#x27;Rainy Day&#x27;</span>, <span class="n">8.5</span>, <span class="n">2024</span>);
+<span class="k">SELECT</span> * <span class="k">FROM</span> movies;</code></pre><div class="out"><span>Output</span><pre tabindex="0">id  title      rating  year
+--  ---------  ------  ----
+1   Rainy Day  8.5     2024</pre></div></div>
+<h4>Make a table from a query</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> kitchen_items;
+<span class="k">CREATE</span> <span class="k">TABLE</span> kitchen_items <span class="k">AS</span>
+<span class="k">SELECT</span> name, price <span class="k">FROM</span> products <span class="k">WHERE</span> category = <span class="s">&#x27;Kitchen&#x27;</span>;
+
+<span class="k">SELECT</span> * <span class="k">FROM</span> kitchen_items;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name          price
+------------  -----
+Water bottle  250
+Lunch box     350</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a <code>students</code> table with an id, a name and marks. Add one student.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> students;
+<span class="k">CREATE</span> <span class="k">TABLE</span> students (id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>, name TEXT, marks INTEGER);
+<span class="k">INSERT</span> <span class="k">INTO</span> students (name, marks) <span class="k">VALUES</span> (<span class="s">&#x27;Meena&#x27;</span>, <span class="n">91</span>);
+<span class="k">SELECT</span> * <span class="k">FROM</span> students;</code></pre><div class="out"><span>Output</span><pre tabindex="0">id  name   marks
+--  -----  -----
+1   Meena  91</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="26"> I finished this lesson</label></article>
+<article id="l27"><div class="num" aria-hidden="true">27</div><h3>Constraints: rules for data</h3>
+<p class="hi" lang="hi">Constraints गलत data को table में जाने से रोकते हैं।</p>
+<p>A constraint is a rule on a column. The database refuses a row that breaks it.</p>
+<p><code>NOT NULL</code>: a value is needed. <code>UNIQUE</code>: no repeats. <code>CHECK</code>: a condition must be true. <code>DEFAULT</code>: the value used when you give none.</p>
+<p><code>REFERENCES</code> makes a foreign key. SQLite checks foreign keys only after you run <code>PRAGMA foreign_keys = ON;</code> in each connection. Other databases normally check them always.</p>
+<p>The exact words of the error can look a little different in your tool.</p>
+<h4>Rules and a default</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> users;
+<span class="k">CREATE</span> <span class="k">TABLE</span> users (
+  id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  email TEXT <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">UNIQUE</span>,
+  age INTEGER <span class="k">CHECK</span> (age &gt;= <span class="n">18</span>),
+  country TEXT <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">DEFAULT</span> <span class="s">&#x27;India&#x27;</span>
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> users (email, age) <span class="k">VALUES</span> (<span class="s">&#x27;asha@example.com&#x27;</span>, <span class="n">20</span>);
+<span class="k">SELECT</span> * <span class="k">FROM</span> users;
+
+<span class="c">-- The same email again is refused</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> users (email, age) <span class="k">VALUES</span> (<span class="s">&#x27;asha@example.com&#x27;</span>, <span class="n">30</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">id  email             age  country
+--  ----------------  ---  -------
+1   asha@example.com  20   India
+
+Error: UNIQUE constraint failed: users.email</pre></div></div>
+<h4>Foreign key check</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">PRAGMA</span> foreign_keys = <span class="k">ON</span>;
+<span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> reviews;
+<span class="k">CREATE</span> <span class="k">TABLE</span> reviews (
+  id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  product_id INTEGER <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> products(id),
+  stars INTEGER <span class="k">CHECK</span> (stars <span class="k">BETWEEN</span> <span class="n">1</span> <span class="k">AND</span> <span class="n">5</span>)
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> reviews (product_id, stars) <span class="k">VALUES</span> (<span class="n">1</span>, <span class="n">5</span>);
+
+<span class="c">-- There is no product 99</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> reviews (product_id, stars) <span class="k">VALUES</span> (<span class="n">99</span>, <span class="n">4</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">Error: FOREIGN KEY constraint failed</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a table where the price cannot be negative, then try to add -5.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> snacks;
+<span class="k">CREATE</span> <span class="k">TABLE</span> snacks (name TEXT, price INTEGER <span class="k">CHECK</span> (price &gt;= <span class="n">0</span>));
+<span class="k">INSERT</span> <span class="k">INTO</span> snacks <span class="k">VALUES</span> (<span class="s">&#x27;Samosa&#x27;</span>, -<span class="n">5</span>);</code></pre><div class="out"><span>Output</span><pre tabindex="0">Error: CHECK constraint failed: price &gt;= 0</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="27"> I finished this lesson</label></article>
+<article id="l28"><div class="num" aria-hidden="true">28</div><h3>INSERT: add rows</h3>
+<p class="hi" lang="hi">INSERT से नई rows जुड़ती हैं। Column के नाम हमेशा लिखिए।</p>
+<p>Write the column names, then the values in the same order. You can add many rows in one <code>INSERT</code>.</p>
+<p>In SQLite, an <code>INTEGER PRIMARY KEY</code> column gets the next number by itself, so you can leave it out.</p>
+<p>An <b>upsert</b> adds a row, or updates it if it is already there. <code>excluded</code> means the new row you tried to add. MySQL uses <code>ON DUPLICATE KEY UPDATE</code> instead.</p>
+<h4>Add many rows</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> notes;
+<span class="k">CREATE</span> <span class="k">TABLE</span> notes (id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>, body TEXT);
+<span class="k">INSERT</span> <span class="k">INTO</span> notes (body) <span class="k">VALUES</span> (<span class="s">&#x27;Buy milk&#x27;</span>), (<span class="s">&#x27;Call Ravi&#x27;</span>), (<span class="s">&#x27;Read SQL&#x27;</span>);
+<span class="k">SELECT</span> * <span class="k">FROM</span> notes;</code></pre><div class="out"><span>Output</span><pre tabindex="0">id  body
+--  ---------
+1   Buy milk
+2   Call Ravi
+3   Read SQL</pre></div></div>
+<h4>Add or update (upsert)</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> basket;
+<span class="k">CREATE</span> <span class="k">TABLE</span> basket (item TEXT <span class="k">PRIMARY</span> <span class="k">KEY</span>, qty INTEGER);
+<span class="k">INSERT</span> <span class="k">INTO</span> basket <span class="k">VALUES</span> (<span class="s">&#x27;Pen&#x27;</span>, <span class="n">2</span>);
+
+<span class="k">INSERT</span> <span class="k">INTO</span> basket <span class="k">VALUES</span> (<span class="s">&#x27;Pen&#x27;</span>, <span class="n">3</span>)
+<span class="k">ON</span> <span class="k">CONFLICT</span> (item) <span class="k">DO</span> <span class="k">UPDATE</span> <span class="k">SET</span> qty = basket.qty + excluded.qty;
+
+<span class="k">SELECT</span> * <span class="k">FROM</span> basket;</code></pre><div class="out"><span>Output</span><pre tabindex="0">item  qty
+----  ---
+Pen   5</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a <code>cities</code> table and copy every different customer city into it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> cities;
+<span class="k">CREATE</span> <span class="k">TABLE</span> cities (name TEXT);
+<span class="k">INSERT</span> <span class="k">INTO</span> cities (name)
+<span class="k">SELECT</span> <span class="k">DISTINCT</span> city <span class="k">FROM</span> customers <span class="k">WHERE</span> city <span class="k">IS</span> <span class="k">NOT</span> <span class="k">NULL</span>;
+<span class="k">SELECT</span> name <span class="k">FROM</span> cities <span class="k">ORDER</span> <span class="k">BY</span> name;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name
+------
+Delhi
+Mumbai
+Pune</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="28"> I finished this lesson</label></article>
+<article id="l29"><div class="num" aria-hidden="true">29</div><h3>UPDATE: change rows</h3>
+<p class="hi" lang="hi">UPDATE के साथ WHERE ज़रूर लिखिए, नहीं तो सभी rows बदल जाएँगी।</p>
+<p><code>UPDATE</code> changes values in rows that already exist. <code>SET</code> says what to change, and <code>WHERE</code> says which rows.</p>
+<p><b>If you forget <code>WHERE</code>, every row changes.</b> First run a <code>SELECT</code> with the same <code>WHERE</code> and check the rows.</p>
+<p>This example uses a copy, so your shop data stays the same.</p>
+<h4>Change one row, then many</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> price_list;
+<span class="k">CREATE</span> <span class="k">TABLE</span> price_list <span class="k">AS</span> <span class="k">SELECT</span> name, category, price <span class="k">FROM</span> products;
+
+<span class="k">UPDATE</span> price_list <span class="k">SET</span> price = <span class="n">12</span> <span class="k">WHERE</span> name = <span class="s">&#x27;Pen&#x27;</span>;
+
+<span class="k">UPDATE</span> price_list <span class="k">SET</span> price = price + <span class="n">50</span>
+<span class="k">WHERE</span> category = <span class="s">&#x27;Kitchen&#x27;</span>;
+
+<span class="k">SELECT</span> name, price <span class="k">FROM</span> price_list;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name          price
+------------  -----
+Notebook      60
+Pen           12
+Backpack      900
+Water bottle  300
+Lunch box     400
+Desk lamp     1200</pre></div></div>
+<div class="try"><p><b>Try it:</b> On a copy of <code>staff</code>, give the Tech team 5000 more.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> staff_copy;
+<span class="k">CREATE</span> <span class="k">TABLE</span> staff_copy <span class="k">AS</span> <span class="k">SELECT</span> name, team, salary <span class="k">FROM</span> staff;
+<span class="k">UPDATE</span> staff_copy <span class="k">SET</span> salary = salary + <span class="n">5000</span> <span class="k">WHERE</span> team = <span class="s">&#x27;Tech&#x27;</span>;
+<span class="k">SELECT</span> name, salary <span class="k">FROM</span> staff_copy <span class="k">WHERE</span> team = <span class="s">&#x27;Tech&#x27;</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name    salary
+------  ------
+Farah   80000
+Vikram  60000</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="29"> I finished this lesson</label></article>
+<article id="l30"><div class="num" aria-hidden="true">30</div><h3>DELETE: remove rows</h3>
+<p class="hi" lang="hi">DELETE rows हटाता है, और DROP TABLE पूरी table हटाता है।</p>
+<p><code>DELETE</code> removes the rows that match <code>WHERE</code>. <b>Without <code>WHERE</code>, it removes every row.</b></p>
+<p><code>DROP TABLE</code> removes the table itself. You cannot undo these after the change is saved, so keep backups of real data.</p>
+<p>Many apps do a <b>soft delete</b>: they save a date in a <code>deleted_at</code> column and hide that row. Then it can come back.</p>
+<h4>Delete some rows</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> stock_list;
+<span class="k">CREATE</span> <span class="k">TABLE</span> stock_list <span class="k">AS</span> <span class="k">SELECT</span> name, stock <span class="k">FROM</span> products;
+
+<span class="k">DELETE</span> <span class="k">FROM</span> stock_list <span class="k">WHERE</span> stock &lt; <span class="n">20</span>;
+<span class="k">SELECT</span> * <span class="k">FROM</span> stock_list;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name          stock
+------------  -----
+Notebook      120
+Pen           500
+Water bottle  40</pre></div></div>
+<h4>Soft delete</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> posts;
+<span class="k">CREATE</span> <span class="k">TABLE</span> posts (id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>, title TEXT, deleted_at TEXT);
+<span class="k">INSERT</span> <span class="k">INTO</span> posts (title) <span class="k">VALUES</span> (<span class="s">&#x27;First&#x27;</span>), (<span class="s">&#x27;Second&#x27;</span>);
+
+<span class="k">UPDATE</span> posts <span class="k">SET</span> deleted_at = <span class="s">&#x27;2026-04-01&#x27;</span> <span class="k">WHERE</span> id = <span class="n">1</span>;
+<span class="k">SELECT</span> id, title <span class="k">FROM</span> posts <span class="k">WHERE</span> deleted_at <span class="k">IS</span> <span class="k">NULL</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">id  title
+--  ------
+2   Second</pre></div></div>
+<div class="try"><p><b>Try it:</b> On a copy of <code>customers</code>, delete those with no city and count the rest.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> customers_copy;
+<span class="k">CREATE</span> <span class="k">TABLE</span> customers_copy <span class="k">AS</span> <span class="k">SELECT</span> * <span class="k">FROM</span> customers;
+<span class="k">DELETE</span> <span class="k">FROM</span> customers_copy <span class="k">WHERE</span> city <span class="k">IS</span> <span class="k">NULL</span>;
+<span class="k">SELECT</span> COUNT(*) <span class="k">AS</span> remaining <span class="k">FROM</span> customers_copy;</code></pre><div class="out"><span>Output</span><pre tabindex="0">remaining
+---------
+5</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="30"> I finished this lesson</label></article>
+<article id="l31"><div class="num" aria-hidden="true">31</div><h3>ALTER TABLE: change a table</h3>
+<p class="hi" lang="hi">ALTER TABLE से बनी हुई table में नया column जोड़ते हैं या नाम बदलते हैं।</p>
+<p><code>ALTER TABLE</code> changes the shape of a table that already has data. You can add, rename or remove a column, or rename the table.</p>
+<p>Old rows get <code>NULL</code> in a new column, unless you give a <code>DEFAULT</code>. SQLite can do only a few kinds of change. MySQL and PostgreSQL can do more.</p>
+<h4>Add and rename a column</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> members;
+<span class="k">CREATE</span> <span class="k">TABLE</span> members (id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>, name TEXT);
+<span class="k">INSERT</span> <span class="k">INTO</span> members (name) <span class="k">VALUES</span> (<span class="s">&#x27;Asha&#x27;</span>), (<span class="s">&#x27;Ravi&#x27;</span>);
+
+<span class="k">ALTER</span> <span class="k">TABLE</span> members <span class="k">ADD</span> <span class="k">COLUMN</span> points INTEGER <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">DEFAULT</span> <span class="n">0</span>;
+<span class="k">ALTER</span> <span class="k">TABLE</span> members <span class="k">RENAME</span> <span class="k">COLUMN</span> name <span class="k">TO</span> full_name;
+
+<span class="k">SELECT</span> * <span class="k">FROM</span> members;</code></pre><div class="out"><span>Output</span><pre tabindex="0">id  full_name  points
+--  ---------  ------
+1   Asha       0
+2   Ravi       0</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a table with two columns, then add a <code>phone</code> column.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> contacts;
+<span class="k">CREATE</span> <span class="k">TABLE</span> contacts (id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>, name TEXT);
+<span class="k">INSERT</span> <span class="k">INTO</span> contacts (name) <span class="k">VALUES</span> (<span class="s">&#x27;Sara&#x27;</span>);
+<span class="k">ALTER</span> <span class="k">TABLE</span> contacts <span class="k">ADD</span> <span class="k">COLUMN</span> phone TEXT;
+<span class="k">SELECT</span> * <span class="k">FROM</span> contacts;</code></pre><div class="out"><span>Output</span><pre tabindex="0">id  name  phone
+--  ----  -----
+1   Sara  NULL</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="31"> I finished this lesson</label></article>
+<article id="l32"><div class="num" aria-hidden="true">32</div><h3>Design good tables</h3>
+<p class="hi" lang="hi">एक जानकारी एक ही जगह रखिए। इसे normalization कहते हैं।</p>
+<p>Save each fact in one place. If a customer's city is written in 100 orders, you must change 100 rows when they move. Splitting data into clean tables is called <b>normalization</b>.</p>
+<p>Three simple rules: one value in one cell, one subject in one table, and link tables with ids.</p>
+<p>A student can join many courses, and a course has many students. This <b>many-to-many</b> relationship needs a third table in the middle.</p>
+<h4>Students, courses and a table between them</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> enrolments;
+<span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> learners;
+<span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> courses;
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> learners (id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>, name TEXT <span class="k">NOT</span> <span class="k">NULL</span>);
+<span class="k">CREATE</span> <span class="k">TABLE</span> courses (id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>, title TEXT <span class="k">NOT</span> <span class="k">NULL</span>);
+<span class="k">CREATE</span> <span class="k">TABLE</span> enrolments (
+  learner_id INTEGER <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> learners(id),
+  course_id INTEGER <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> courses(id),
+  <span class="k">PRIMARY</span> <span class="k">KEY</span> (learner_id, course_id)   <span class="c">-- no repeated pair</span>
+);
+
+<span class="k">INSERT</span> <span class="k">INTO</span> learners <span class="k">VALUES</span> (<span class="n">1</span>, <span class="s">&#x27;Asha&#x27;</span>), (<span class="n">2</span>, <span class="s">&#x27;Ravi&#x27;</span>);
+<span class="k">INSERT</span> <span class="k">INTO</span> courses <span class="k">VALUES</span> (<span class="n">1</span>, <span class="s">&#x27;SQL&#x27;</span>), (<span class="n">2</span>, <span class="s">&#x27;HTML&#x27;</span>);
+<span class="k">INSERT</span> <span class="k">INTO</span> enrolments <span class="k">VALUES</span> (<span class="n">1</span>, <span class="n">1</span>), (<span class="n">1</span>, <span class="n">2</span>), (<span class="n">2</span>, <span class="n">1</span>);
+
+<span class="k">SELECT</span> l.name, c.title
+<span class="k">FROM</span> enrolments <span class="k">AS</span> e
+<span class="k">JOIN</span> learners <span class="k">AS</span> l <span class="k">ON</span> l.id = e.learner_id
+<span class="k">JOIN</span> courses <span class="k">AS</span> c <span class="k">ON</span> c.id = e.course_id
+<span class="k">ORDER</span> <span class="k">BY</span> l.name, c.title;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name  title
+----  -----
+Asha  HTML
+Asha  SQL
+Ravi  SQL</pre></div></div>
+<div class="try"><p><b>Try it:</b> A <code>phones</code> column has <code>'111,222'</code> in one cell. Make a better design.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> phones;
+<span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> persons;
+<span class="k">CREATE</span> <span class="k">TABLE</span> persons (id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>, name TEXT);
+<span class="k">CREATE</span> <span class="k">TABLE</span> phones (
+  person_id INTEGER <span class="k">REFERENCES</span> persons(id),
+  number TEXT
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> persons <span class="k">VALUES</span> (<span class="n">1</span>, <span class="s">&#x27;Ravi&#x27;</span>);
+<span class="k">INSERT</span> <span class="k">INTO</span> phones <span class="k">VALUES</span> (<span class="n">1</span>, <span class="s">&#x27;111&#x27;</span>), (<span class="n">1</span>, <span class="s">&#x27;222&#x27;</span>);
+<span class="k">SELECT</span> p.name, ph.number
+<span class="k">FROM</span> persons <span class="k">AS</span> p <span class="k">JOIN</span> phones <span class="k">AS</span> ph <span class="k">ON</span> ph.person_id = p.id
+<span class="k">ORDER</span> <span class="k">BY</span> ph.number;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name  number
+----  ------
+Ravi  111
+Ravi  222</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="32"> I finished this lesson</label></article>
+<h2 class="part" id="part6"><small>Part 6</small>Next level</h2>
+<article id="l33"><div class="num" aria-hidden="true">33</div><h3>Subqueries and EXISTS</h3>
+<p class="hi" lang="hi">एक query के अंदर दूसरी query। अंदर वाली का जवाब बाहर वाली इस्तेमाल करती है।</p>
+<p>A subquery is a query inside brackets. It can give one value, a list or a whole table.</p>
+<p><code>EXISTS</code> is true when the inner query finds at least one row. Here the inner query uses a column from the outer query, so it is called a <b>correlated</b> subquery.</p>
+<p>Be careful: if the list inside <code>NOT IN</code> has a <code>NULL</code>, you get no rows at all. <code>NOT EXISTS</code> does not have this problem.</p>
+<h4>Compare with the average</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, price
+<span class="k">FROM</span> products
+<span class="k">WHERE</span> price &gt; (<span class="k">SELECT</span> AVG(price) <span class="k">FROM</span> products);</code></pre><div class="out"><span>Output</span><pre tabindex="0">name       price
+---------  -----
+Backpack   900
+Desk lamp  1200</pre></div></div>
+<h4>Use a list from another table</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name
+<span class="k">FROM</span> customers
+<span class="k">WHERE</span> id <span class="k">IN</span> (
+  <span class="k">SELECT</span> customer_id <span class="k">FROM</span> orders <span class="k">WHERE</span> product_id = <span class="n">3</span>
+);</code></pre><div class="out"><span>Output</span><pre tabindex="0">name
+----
+Ravi
+John</pre></div></div>
+<h4>Rows with nothing related</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> c.name
+<span class="k">FROM</span> customers <span class="k">AS</span> c
+<span class="k">WHERE</span> <span class="k">NOT</span> <span class="k">EXISTS</span> (
+  <span class="k">SELECT</span> <span class="n">1</span> <span class="k">FROM</span> orders <span class="k">AS</span> o <span class="k">WHERE</span> o.customer_id = c.id
+);</code></pre><div class="out"><span>Output</span><pre tabindex="0">name
+-----
+Imran</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find the staff member with the highest salary, using a subquery.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, salary
+<span class="k">FROM</span> staff
+<span class="k">WHERE</span> salary = (<span class="k">SELECT</span> MAX(salary) <span class="k">FROM</span> staff);</code></pre><div class="out"><span>Output</span><pre tabindex="0">name  salary
+----  ------
+Neha  90000</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="33"> I finished this lesson</label></article>
+<article id="l34"><div class="num" aria-hidden="true">34</div><h3>WITH: name your steps (CTE)</h3>
+<p class="hi" lang="hi">WITH से बड़ी query को छोटे, नाम वाले हिस्सों में बाँटते हैं।</p>
+<p><code>WITH</code> gives a name to a query, and then you use that name like a table. It is called a CTE (common table expression). It makes long queries easy to read.</p>
+<p>A <b>recursive</b> CTE uses its own result again and again. It can make a list of numbers or walk through a tree, such as managers and their teams. It needs a stopping condition.</p>
+<h4>Spending in two clear steps</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">WITH</span> spending <span class="k">AS</span> (
+  <span class="k">SELECT</span> o.customer_id, SUM(o.quantity * p.price) <span class="k">AS</span> total
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.id = o.product_id
+  <span class="k">GROUP</span> <span class="k">BY</span> o.customer_id
+)
+<span class="k">SELECT</span> c.name, s.total
+<span class="k">FROM</span> spending <span class="k">AS</span> s
+<span class="k">JOIN</span> customers <span class="k">AS</span> c <span class="k">ON</span> c.id = s.customer_id
+<span class="k">WHERE</span> s.total &gt; <span class="n">1000</span>
+<span class="k">ORDER</span> <span class="k">BY</span> s.total <span class="k">DESC</span>, c.name;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name   total
+-----  -----
+John   1800
+Ravi   1150
+Asha   1100
+Meena  1100</pre></div></div>
+<h4>Everyone below Neha, with levels</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> tree <span class="k">AS</span> (
+  <span class="k">SELECT</span> id, name, <span class="n">1</span> <span class="k">AS</span> level <span class="k">FROM</span> staff <span class="k">WHERE</span> manager_id <span class="k">IS</span> <span class="k">NULL</span>
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> s.id, s.name, t.level + <span class="n">1</span>
+  <span class="k">FROM</span> staff <span class="k">AS</span> s
+  <span class="k">JOIN</span> tree <span class="k">AS</span> t <span class="k">ON</span> s.manager_id = t.id
+)
+<span class="k">SELECT</span> level, name <span class="k">FROM</span> tree <span class="k">ORDER</span> <span class="k">BY</span> level, name;</code></pre><div class="out"><span>Output</span><pre tabindex="0">level  name
+-----  ------
+1      Neha
+2      Arjun
+2      Farah
+3      Dev
+3      Kavya
+3      Vikram</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make the numbers 1 to 5 with a recursive CTE.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">WITH</span> <span class="k">RECURSIVE</span> counter <span class="k">AS</span> (
+  <span class="k">SELECT</span> <span class="n">1</span> <span class="k">AS</span> n
+  <span class="k">UNION</span> <span class="k">ALL</span>
+  <span class="k">SELECT</span> n + <span class="n">1</span> <span class="k">FROM</span> counter <span class="k">WHERE</span> n &lt; <span class="n">5</span>
+)
+<span class="k">SELECT</span> n <span class="k">FROM</span> counter;</code></pre><div class="out"><span>Output</span><pre tabindex="0">n
+-
+1
+2
+3
+4
+5</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="34"> I finished this lesson</label></article>
+<article id="l35"><div class="num" aria-hidden="true">35</div><h3>Window functions</h3>
+<p class="hi" lang="hi">Window function समूह का हिसाब देता है, पर हर row को बनाए रखता है।</p>
+<p><code>GROUP BY</code> turns many rows into one. A window function also looks at many rows, but it keeps every row. You can spot it by the word <code>OVER</code>.</p>
+<p><code>PARTITION BY</code> makes the groups. <code>ORDER BY</code> inside <code>OVER</code> sets the order.</p>
+<p><code>ROW_NUMBER</code> always counts 1, 2, 3. <code>RANK</code> gives equal rows the same number and then skips. <code>DENSE_RANK</code> does not skip. <code>LAG</code> reads the row before.</p>
+<h4>Compare each salary with its team</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, team, salary,
+       AVG(salary) <span class="k">OVER</span> (<span class="k">PARTITION</span> <span class="k">BY</span> team) <span class="k">AS</span> team_average
+<span class="k">FROM</span> staff
+<span class="k">ORDER</span> <span class="k">BY</span> team, salary <span class="k">DESC</span>, name;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name    team    salary  team_average
+------  ------  ------  ------------
+Neha    Office  90000   90000.0
+Arjun   Sales   60000   50000.0
+Dev     Sales   45000   50000.0
+Kavya   Sales   45000   50000.0
+Farah   Tech    75000   65000.0
+Vikram  Tech    55000   65000.0</pre></div></div>
+<h4>Three ways to rank</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> name, salary,
+       ROW_NUMBER() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> salary, name) <span class="k">AS</span> row_num,
+       RANK() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> salary) <span class="k">AS</span> rnk,
+       DENSE_RANK() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> salary) <span class="k">AS</span> dense
+<span class="k">FROM</span> staff
+<span class="k">ORDER</span> <span class="k">BY</span> salary, name;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name    salary  row_num  rnk  dense
+------  ------  -------  ---  -----
+Dev     45000   1        1    1
+Kavya   45000   2        1    1
+Vikram  55000   3        3    2
+Arjun   60000   4        4    3
+Farah   75000   5        5    4
+Neha    90000   6        6    5</pre></div></div>
+<h4>Running total and the row before</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> order_date, quantity,
+       SUM(quantity) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> order_date) <span class="k">AS</span> running,
+       LAG(quantity) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> order_date) <span class="k">AS</span> before
+<span class="k">FROM</span> orders
+<span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2026-03-01&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> order_date;</code></pre><div class="out"><span>Output</span><pre tabindex="0">order_date  quantity  running  before
+----------  --------  -------  ------
+2026-03-03  1         1        NULL
+2026-03-09  10        11       1
+2026-03-15  2         13       10
+2026-03-28  20        33       2</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find the costliest product in each category.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">WITH</span> ranked <span class="k">AS</span> (
+  <span class="k">SELECT</span> name, category, price,
+         ROW_NUMBER() <span class="k">OVER</span> (
+           <span class="k">PARTITION</span> <span class="k">BY</span> category <span class="k">ORDER</span> <span class="k">BY</span> price <span class="k">DESC</span>
+         ) <span class="k">AS</span> n
+  <span class="k">FROM</span> products
+)
+<span class="k">SELECT</span> category, name, price
+<span class="k">FROM</span> ranked <span class="k">WHERE</span> n = <span class="n">1</span>
+<span class="k">ORDER</span> <span class="k">BY</span> category;</code></pre><div class="out"><span>Output</span><pre tabindex="0">category    name       price
+----------  ---------  -----
+Bags        Backpack   900
+Home        Desk lamp  1200
+Kitchen     Lunch box  350
+Stationery  Notebook   60</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="35"> I finished this lesson</label></article>
+<article id="l36"><div class="num" aria-hidden="true">36</div><h3>Views and triggers</h3>
+<p class="hi" lang="hi">View एक save की हुई query है। Trigger अपने-आप चलने वाला code है।</p>
+<p>A <b>view</b> is a saved query with a name. You read it like a table. It keeps no data of its own, so it always shows the latest rows.</p>
+<p>A <b>trigger</b> runs by itself when rows are added, changed or deleted. It is useful for keeping a history. Use only a few, because hidden work is hard to find later.</p>
+<h4>Make and use a view</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">VIEW</span> <span class="k">IF</span> <span class="k">EXISTS</span> order_details;
+<span class="k">CREATE</span> <span class="k">VIEW</span> order_details <span class="k">AS</span>
+<span class="k">SELECT</span> o.id, c.name <span class="k">AS</span> customer, p.name <span class="k">AS</span> product,
+       o.quantity * p.price <span class="k">AS</span> total
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> customers <span class="k">AS</span> c <span class="k">ON</span> c.id = o.customer_id
+<span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.id = o.product_id;
+
+<span class="k">SELECT</span> * <span class="k">FROM</span> order_details <span class="k">WHERE</span> total &gt;= <span class="n">700</span> <span class="k">ORDER</span> <span class="k">BY</span> id;</code></pre><div class="out"><span>Output</span><pre tabindex="0">id  customer  product    total
+--  --------  ---------  -----
+2   Ravi      Backpack   900
+5   John      Backpack   1800
+9   Asha      Lunch box  700</pre></div></div>
+<h4>Keep a history with a trigger</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> menu;
+<span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> price_history;
+<span class="k">CREATE</span> <span class="k">TABLE</span> menu (item TEXT, price INTEGER);
+<span class="k">CREATE</span> <span class="k">TABLE</span> price_history (item TEXT, old_price INTEGER, new_price INTEGER);
+
+<span class="k">CREATE</span> <span class="k">TRIGGER</span> save_price <span class="k">AFTER</span> <span class="k">UPDATE</span> <span class="k">OF</span> price <span class="k">ON</span> menu
+<span class="k">BEGIN</span>
+  <span class="k">INSERT</span> <span class="k">INTO</span> price_history <span class="k">VALUES</span> (OLD.item, OLD.price, NEW.price);
+<span class="k">END</span>;
+
+<span class="k">INSERT</span> <span class="k">INTO</span> menu <span class="k">VALUES</span> (<span class="s">&#x27;Tea&#x27;</span>, <span class="n">10</span>);
+<span class="k">UPDATE</span> menu <span class="k">SET</span> price = <span class="n">15</span> <span class="k">WHERE</span> item = <span class="s">&#x27;Tea&#x27;</span>;
+<span class="k">SELECT</span> * <span class="k">FROM</span> price_history;</code></pre><div class="out"><span>Output</span><pre tabindex="0">item  old_price  new_price
+----  ---------  ---------
+Tea   10         15</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a view that shows only products in stock, then count its rows.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">VIEW</span> <span class="k">IF</span> <span class="k">EXISTS</span> in_stock;
+<span class="k">CREATE</span> <span class="k">VIEW</span> in_stock <span class="k">AS</span> <span class="k">SELECT</span> * <span class="k">FROM</span> products <span class="k">WHERE</span> stock &gt; <span class="n">0</span>;
+<span class="k">SELECT</span> COUNT(*) <span class="k">AS</span> available <span class="k">FROM</span> in_stock;</code></pre><div class="out"><span>Output</span><pre tabindex="0">available
+---------
+5</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="36"> I finished this lesson</label></article>
+<article id="l37"><div class="num" aria-hidden="true">37</div><h3>Transactions</h3>
+<p class="hi" lang="hi">Transaction में या तो सारे काम पूरे होते हैं, या कोई भी नहीं।</p>
+<p>Think about sending money. Taking it from one account and adding it to another must both happen, or neither. A transaction joins such steps together.</p>
+<p><code>BEGIN</code> starts it. <code>COMMIT</code> saves everything. <code>ROLLBACK</code> cancels everything since <code>BEGIN</code>.</p>
+<p>Good databases promise four things, called <b>ACID</b>: all steps or none (Atomicity), rules stay true (Consistency), users do not disturb each other (Isolation), and saved data stays saved (Durability).</p>
+<h4>Save both steps together</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> accounts;
+<span class="k">CREATE</span> <span class="k">TABLE</span> accounts (owner TEXT <span class="k">PRIMARY</span> <span class="k">KEY</span>, balance INTEGER);
+<span class="k">INSERT</span> <span class="k">INTO</span> accounts <span class="k">VALUES</span> (<span class="s">&#x27;Asha&#x27;</span>, <span class="n">500</span>), (<span class="s">&#x27;Ravi&#x27;</span>, <span class="n">100</span>);
+
+<span class="k">BEGIN</span>;
+<span class="k">UPDATE</span> accounts <span class="k">SET</span> balance = balance - <span class="n">200</span> <span class="k">WHERE</span> owner = <span class="s">&#x27;Asha&#x27;</span>;
+<span class="k">UPDATE</span> accounts <span class="k">SET</span> balance = balance + <span class="n">200</span> <span class="k">WHERE</span> owner = <span class="s">&#x27;Ravi&#x27;</span>;
+<span class="k">COMMIT</span>;
+
+<span class="k">SELECT</span> * <span class="k">FROM</span> accounts;</code></pre><div class="out"><span>Output</span><pre tabindex="0">owner  balance
+-----  -------
+Asha   300
+Ravi   300</pre></div></div>
+<h4>Cancel a mistake</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> tasks;
+<span class="k">CREATE</span> <span class="k">TABLE</span> tasks (title TEXT);
+<span class="k">INSERT</span> <span class="k">INTO</span> tasks <span class="k">VALUES</span> (<span class="s">&#x27;Learn joins&#x27;</span>), (<span class="s">&#x27;Build a project&#x27;</span>);
+
+<span class="k">BEGIN</span>;
+<span class="k">DELETE</span> <span class="k">FROM</span> tasks;          <span class="c">-- oops, no WHERE</span>
+<span class="k">SELECT</span> COUNT(*) <span class="k">AS</span> during <span class="k">FROM</span> tasks;
+<span class="k">ROLLBACK</span>;                   <span class="c">-- bring the rows back</span>
+
+<span class="k">SELECT</span> COUNT(*) <span class="k">AS</span> after_rollback <span class="k">FROM</span> tasks;</code></pre><div class="out"><span>Output</span><pre tabindex="0">during
+------
+0
+
+after_rollback
+--------------
+2</pre></div></div>
+<div class="try"><p><b>Try it:</b> Add a row inside a transaction, cancel it, and show that the table is empty.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> test_rows;
+<span class="k">CREATE</span> <span class="k">TABLE</span> test_rows (n INTEGER);
+<span class="k">BEGIN</span>;
+<span class="k">INSERT</span> <span class="k">INTO</span> test_rows <span class="k">VALUES</span> (<span class="n">1</span>);
+<span class="k">ROLLBACK</span>;
+<span class="k">SELECT</span> COUNT(*) <span class="k">AS</span> total <span class="k">FROM</span> test_rows;</code></pre><div class="out"><span>Output</span><pre tabindex="0">total
+-----
+0</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="37"> I finished this lesson</label></article>
+<article id="l38"><div class="num" aria-hidden="true">38</div><h3>Indexes and speed</h3>
+<p class="hi" lang="hi">Index किताब की सूची जैसा है: सही row जल्दी मिल जाती है।</p>
+<p>Without an index, the database may read the whole table to find one row. An index is like the index of a book: it goes to the right place directly.</p>
+<p>Add an index on columns you often use in <code>WHERE</code>, <code>JOIN</code> or <code>ORDER BY</code>. A primary key already has fast lookup. Do not index everything, because each index makes adding and changing rows slower.</p>
+<p><code>EXPLAIN QUERY PLAN</code> shows how SQLite will run a query. <code>SCAN</code> means it reads the whole table. <code>SEARCH</code> means it goes straight to the matching rows. Your tool may show the plan as a table.</p>
+<p>Putting a function on the column, like <code>strftime('%m', order_date) = '03'</code>, normally stops the index from helping. A range such as <code>order_date &gt;= '2026-03-01'</code> can use it.</p>
+<h4>Before and after an index</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">INDEX</span> <span class="k">IF</span> <span class="k">EXISTS</span> idx_orders_customer;
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> orders <span class="k">WHERE</span> customer_id = <span class="n">3</span>;
+
+<span class="k">CREATE</span> <span class="k">INDEX</span> idx_orders_customer <span class="k">ON</span> orders (customer_id);
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> orders <span class="k">WHERE</span> customer_id = <span class="n">3</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">QUERY PLAN
+`--SCAN orders
+
+QUERY PLAN
+`--SEARCH orders USING INDEX idx_orders_customer (customer_id=?)</pre></div></div>
+<h4>Function or range?</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">INDEX</span> <span class="k">IF</span> <span class="k">EXISTS</span> idx_orders_date;
+<span class="k">CREATE</span> <span class="k">INDEX</span> idx_orders_date <span class="k">ON</span> orders (order_date);
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> orders <span class="k">WHERE</span> strftime(<span class="s">&#x27;%m&#x27;</span>, order_date) = <span class="s">&#x27;03&#x27;</span>;
+
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> orders <span class="k">WHERE</span> order_date &gt;= <span class="s">&#x27;2026-03-01&#x27;</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">QUERY PLAN
+`--SCAN orders
+
+QUERY PLAN
+`--SEARCH orders USING INDEX idx_orders_date (order_date&gt;?)</pre></div></div>
+<div class="try"><p><b>Try it:</b> Add an index for searching customers by city, then check the plan.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">INDEX</span> <span class="k">IF</span> <span class="k">EXISTS</span> idx_customers_city;
+<span class="k">CREATE</span> <span class="k">INDEX</span> idx_customers_city <span class="k">ON</span> customers (city);
+<span class="k">EXPLAIN</span> <span class="k">QUERY</span> <span class="k">PLAN</span>
+<span class="k">SELECT</span> name <span class="k">FROM</span> customers <span class="k">WHERE</span> city = <span class="s">&#x27;Pune&#x27;</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">QUERY PLAN
+`--SEARCH customers USING INDEX idx_customers_city (city=?)</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="38"> I finished this lesson</label></article>
+<article id="l39"><div class="num" aria-hidden="true">39</div><h3>Keep data safe</h3>
+<p class="hi" lang="hi">User का लिखा text कभी सीधे SQL में मत जोड़िए। हमेशा placeholder लगाइए।</p>
+<p><b>SQL injection</b> happens when an app joins user text into a query. The user can then type SQL and change what the query does.</p>
+<p>The fix is a <b>placeholder</b>, such as <code>?</code>. You send the query and the values separately, so the value is never read as SQL. Most languages have this feature. This example uses Python.</p>
+<p>Give each user only the access they need. PostgreSQL and MySQL use <code>GRANT</code> and <code>REVOKE</code> for this. SQLite has no users, because it is only a file. Also take backups, and never save passwords as plain text.</p>
+<h4>The wrong way and the right way (Python)</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> sqlite3
+
+db = sqlite3.connect(<span class="s">&quot;:memory:&quot;</span>)
+db.execute(<span class="s">&quot;CREATE TABLE users (name TEXT, secret TEXT)&quot;</span>)
+db.execute(<span class="s">&quot;INSERT INTO users VALUES (&#x27;Asha&#x27;, &#x27;A1&#x27;), (&#x27;Ravi&#x27;, &#x27;R2&#x27;)&quot;</span>)
+
+typed = <span class="s">&quot;nobody&#x27; OR &#x27;1&#x27;=&#x27;1&quot;</span>      <span class="c"># what a bad user types</span>
+
+<span class="c"># WRONG: joins user text into the SQL</span>
+bad = <span class="s">&quot;SELECT * FROM users WHERE name = &#x27;&quot;</span> + typed + <span class="s">&quot;&#x27;&quot;</span>
+print(<span class="s">&quot;Wrong way:&quot;</span>, db.execute(bad).fetchall())
+
+<span class="c"># RIGHT: the value is sent separately</span>
+good = <span class="s">&quot;SELECT * FROM users WHERE name = ?&quot;</span>
+print(<span class="s">&quot;Right way:&quot;</span>, db.execute(good, (typed,)).fetchall())</code></pre><div class="out"><span>Output</span><pre tabindex="0">Wrong way: [(&#x27;Asha&#x27;, &#x27;A1&#x27;), (&#x27;Ravi&#x27;, &#x27;R2&#x27;)]
+Right way: []</pre></div></div>
+<h4>Give read-only access (PostgreSQL)</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> sales (id INTEGER, amount INTEGER);
+<span class="k">INSERT</span> <span class="k">INTO</span> sales <span class="k">VALUES</span> (<span class="n">1</span>, <span class="n">500</span>);
+<span class="k">CREATE</span> <span class="k">ROLE</span> report_reader;
+<span class="k">GRANT</span> <span class="k">SELECT</span> <span class="k">ON</span> sales <span class="k">TO</span> report_reader;
+
+<span class="k">SET</span> <span class="k">ROLE</span> report_reader;      <span class="c">-- act as that user</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> sales;
+<span class="k">DELETE</span> <span class="k">FROM</span> sales;</code></pre><div class="out"><span>Output</span><pre tabindex="0"> id | amount 
+----+--------
+  1 |    500
+
+ERROR:  permission denied for table sales</pre></div></div>
+<div class="try"><p><b>Try it:</b> Rewrite this safely in Python: <code>"... WHERE id = " + user_id</code></p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> sqlite3
+
+db = sqlite3.connect(<span class="s">&quot;:memory:&quot;</span>)
+db.execute(<span class="s">&quot;CREATE TABLE items (id INTEGER, name TEXT)&quot;</span>)
+db.execute(<span class="s">&quot;INSERT INTO items VALUES (1, &#x27;Pen&#x27;)&quot;</span>)
+
+user_id = <span class="s">&quot;1&quot;</span>
+row = db.execute(<span class="s">&quot;SELECT name FROM items WHERE id = ?&quot;</span>, (user_id,)).fetchone()
+print(row[<span class="n">0</span>])</code></pre><div class="out"><span>Output</span><pre tabindex="0">Pen</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="39"> I finished this lesson</label></article>
+<article id="l40"><div class="num" aria-hidden="true">40</div><h3>SQLite, MySQL and PostgreSQL</h3>
+<p class="hi" lang="hi">मुख्य SQL सब जगह एक जैसा है, बस कुछ शब्द और functions बदलते हैं।</p>
+<p><b>SQLite</b> is one file with no server. It is good for phones, small apps and learning. <b>MySQL</b> is common for websites. <b>PostgreSQL</b> is strong for big apps and complex queries. The last two run as a server that many users connect to.</p>
+<p>Most of this course works in all of them. The common differences are id numbers, joining text and dates.</p>
+<p>The PostgreSQL and MySQL examples below do not run in SQLite. In MySQL, the matching words are <code>AUTO_INCREMENT</code>, <code>CONCAT()</code> and <code>CURDATE()</code>.</p>
+<h4>The same table in PostgreSQL</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> people (
+  id INTEGER <span class="k">GENERATED</span> <span class="k">ALWAYS</span> <span class="k">AS</span> <span class="k">IDENTITY</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  name VARCHAR(<span class="n">50</span>) <span class="k">NOT</span> <span class="k">NULL</span>,
+  joined DATE <span class="k">NOT</span> <span class="k">NULL</span>,
+  fee DECIMAL(<span class="n">10</span>,<span class="n">2</span>) <span class="k">NOT</span> <span class="k">NULL</span>
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> people (name, joined, fee) <span class="k">VALUES</span> (<span class="s">&#x27;Asha&#x27;</span>, <span class="s">&#x27;2026-01-10&#x27;</span>, <span class="n">499.50</span>);
+
+<span class="k">SELECT</span> id, name, joined + <span class="n">30</span> <span class="k">AS</span> trial_ends, fee * <span class="n">2</span> <span class="k">AS</span> double_fee
+<span class="k">FROM</span> people;</code></pre><div class="out"><span>Output</span><pre tabindex="0"> id | name | trial_ends | double_fee 
+----+------+------------+------------
+  1 | Asha | 2026-02-09 |     999.00</pre></div></div>
+<h4>The same table in MySQL</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">CREATE</span> <span class="k">TABLE</span> people (
+  id INT <span class="k">AUTO_INCREMENT</span> <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  name VARCHAR(<span class="n">50</span>) <span class="k">NOT</span> <span class="k">NULL</span>,
+  joined DATE <span class="k">NOT</span> <span class="k">NULL</span>,
+  fee DECIMAL(<span class="n">10</span>,<span class="n">2</span>) <span class="k">NOT</span> <span class="k">NULL</span>
+);
+<span class="k">INSERT</span> <span class="k">INTO</span> people (name, joined, fee) <span class="k">VALUES</span> (<span class="s">&#x27;Asha&#x27;</span>, <span class="s">&#x27;2026-01-10&#x27;</span>, <span class="n">499.50</span>);
+
+<span class="k">SELECT</span> CONCAT(name, <span class="s">&#x27; - &#x27;</span>, fee) <span class="k">AS</span> label <span class="k">FROM</span> people;</code></pre></div>
+<div class="try"><p><b>Try it:</b> Which SQLite version are you using? Ask the database.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> sqlite_version() <span class="k">AS</span> version;   <span class="c">-- your number can be different</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">version
+-------
+3.55.0</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="40"> I finished this lesson</label></article>
+<h2 class="part" id="part7"><small>Part 7</small>Build projects</h2>
+<article id="l41"><div class="num" aria-hidden="true">41</div><h3>Project: library book tracker</h3>
+<p class="hi" lang="hi">Library का छोटा system: किताबें, सदस्य और कौन-सी किताब किसके पास है।</p>
+<p>This project uses table design, constraints, joins and dates. A loan with no return date means the book is still outside.</p>
+<p>The report uses the fixed date 2026-04-20, so your result will match. In a real app, use <code>date('now')</code>.</p>
+<h4>Step 1: make the tables</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> loans;
+<span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> library_books;
+<span class="k">DROP</span> <span class="k">TABLE</span> <span class="k">IF</span> <span class="k">EXISTS</span> readers;
+
+<span class="k">CREATE</span> <span class="k">TABLE</span> library_books (
+  id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  title TEXT <span class="k">NOT</span> <span class="k">NULL</span>,
+  copies INTEGER <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">CHECK</span> (copies &gt;= <span class="n">0</span>)
+);
+<span class="k">CREATE</span> <span class="k">TABLE</span> readers (
+  id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  name TEXT <span class="k">NOT</span> <span class="k">NULL</span>
+);
+<span class="k">CREATE</span> <span class="k">TABLE</span> loans (
+  id INTEGER <span class="k">PRIMARY</span> <span class="k">KEY</span>,
+  book_id INTEGER <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> library_books(id),
+  reader_id INTEGER <span class="k">NOT</span> <span class="k">NULL</span> <span class="k">REFERENCES</span> readers(id),
+  due_date TEXT <span class="k">NOT</span> <span class="k">NULL</span>,
+  returned_on TEXT
+);
+
+<span class="k">INSERT</span> <span class="k">INTO</span> library_books <span class="k">VALUES</span>
+  (<span class="n">1</span>, <span class="s">&#x27;Learn SQL&#x27;</span>, <span class="n">2</span>), (<span class="n">2</span>, <span class="s">&#x27;Hindi Poems&#x27;</span>, <span class="n">1</span>), (<span class="n">3</span>, <span class="s">&#x27;Space Facts&#x27;</span>, <span class="n">3</span>);
+<span class="k">INSERT</span> <span class="k">INTO</span> readers <span class="k">VALUES</span> (<span class="n">1</span>, <span class="s">&#x27;Asha&#x27;</span>), (<span class="n">2</span>, <span class="s">&#x27;Ravi&#x27;</span>), (<span class="n">3</span>, <span class="s">&#x27;Meena&#x27;</span>);
+<span class="k">INSERT</span> <span class="k">INTO</span> loans (book_id, reader_id, due_date, returned_on) <span class="k">VALUES</span>
+  (<span class="n">1</span>, <span class="n">1</span>, <span class="s">&#x27;2026-04-10&#x27;</span>, <span class="k">NULL</span>),
+  (<span class="n">1</span>, <span class="n">2</span>, <span class="s">&#x27;2026-04-25&#x27;</span>, <span class="k">NULL</span>),
+  (<span class="n">2</span>, <span class="n">3</span>, <span class="s">&#x27;2026-04-05&#x27;</span>, <span class="s">&#x27;2026-04-04&#x27;</span>),
+  (<span class="n">3</span>, <span class="n">1</span>, <span class="s">&#x27;2026-04-15&#x27;</span>, <span class="k">NULL</span>);
+
+<span class="k">SELECT</span> COUNT(*) <span class="k">AS</span> loans <span class="k">FROM</span> loans;</code></pre><div class="out"><span>Output</span><pre tabindex="0">loans
+-----
+4</pre></div></div>
+<h4>Step 2: copies left for each book</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> b.title, b.copies - COUNT(l.id) <span class="k">AS</span> available
+<span class="k">FROM</span> library_books <span class="k">AS</span> b
+<span class="k">LEFT</span> <span class="k">JOIN</span> loans <span class="k">AS</span> l
+  <span class="k">ON</span> l.book_id = b.id <span class="k">AND</span> l.returned_on <span class="k">IS</span> <span class="k">NULL</span>
+<span class="k">GROUP</span> <span class="k">BY</span> b.id, b.title, b.copies
+<span class="k">ORDER</span> <span class="k">BY</span> b.id;</code></pre><div class="out"><span>Output</span><pre tabindex="0">title        available
+-----------  ---------
+Learn SQL    0
+Hindi Poems  1
+Space Facts  2</pre></div></div>
+<h4>Step 3: late books and the fine</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="c">-- Fine: 5 rupees for each late day</span>
+<span class="k">SELECT</span> r.name, b.title,
+  <span class="k">CAST</span>(julianday(<span class="s">&#x27;2026-04-20&#x27;</span>) - julianday(l.due_date) <span class="k">AS</span> INTEGER) <span class="k">AS</span> late_days,
+  <span class="k">CAST</span>(julianday(<span class="s">&#x27;2026-04-20&#x27;</span>) - julianday(l.due_date) <span class="k">AS</span> INTEGER) * <span class="n">5</span> <span class="k">AS</span> fine
+<span class="k">FROM</span> loans <span class="k">AS</span> l
+<span class="k">JOIN</span> readers <span class="k">AS</span> r <span class="k">ON</span> r.id = l.reader_id
+<span class="k">JOIN</span> library_books <span class="k">AS</span> b <span class="k">ON</span> b.id = l.book_id
+<span class="k">WHERE</span> l.returned_on <span class="k">IS</span> <span class="k">NULL</span> <span class="k">AND</span> l.due_date &lt; <span class="s">&#x27;2026-04-20&#x27;</span>
+<span class="k">ORDER</span> <span class="k">BY</span> late_days <span class="k">DESC</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name  title        late_days  fine
+----  -----------  ---------  ----
+Asha  Learn SQL    10         50
+Asha  Space Facts  5          25</pre></div></div>
+<div class="try"><p><b>Try it:</b> Show readers who have no book right now. Use the tables from step 1.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> r.name
+<span class="k">FROM</span> readers <span class="k">AS</span> r
+<span class="k">WHERE</span> <span class="k">NOT</span> <span class="k">EXISTS</span> (
+  <span class="k">SELECT</span> <span class="n">1</span> <span class="k">FROM</span> loans <span class="k">AS</span> l
+  <span class="k">WHERE</span> l.reader_id = r.id <span class="k">AND</span> l.returned_on <span class="k">IS</span> <span class="k">NULL</span>
+);</code></pre><div class="out"><span>Output</span><pre tabindex="0">name
+-----
+Meena</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="41"> I finished this lesson</label></article>
+<article id="l42"><div class="num" aria-hidden="true">42</div><h3>Project: shop sales report</h3>
+<p class="hi" lang="hi">Practice shop के data से वह report बनाइए जो दुकान का मालिक देखना चाहेगा।</p>
+<p>This project uses the practice shop from lesson 4. It answers three real questions: how much did we sell each month, who are the best customers, and what must we buy again?</p>
+<p>Each query is a pattern you can use again with your own data.</p>
+<h4>Sales by month, with the difference</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">WITH</span> monthly <span class="k">AS</span> (
+  <span class="k">SELECT</span> strftime(<span class="s">&#x27;%Y-%m&#x27;</span>, o.order_date) <span class="k">AS</span> month,
+         SUM(o.quantity * p.price) <span class="k">AS</span> sales
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.id = o.product_id
+  <span class="k">GROUP</span> <span class="k">BY</span> month
+)
+<span class="k">SELECT</span> month, sales,
+       sales - LAG(sales) <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> month) <span class="k">AS</span> difference
+<span class="k">FROM</span> monthly
+<span class="k">ORDER</span> <span class="k">BY</span> month;</code></pre><div class="out"><span>Output</span><pre tabindex="0">month    sales  difference
+-------  -----  ----------
+2026-01  1300   NULL
+2026-02  2650   1350
+2026-03  1750   -900</pre></div></div>
+<h4>Best customers and their share</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">WITH</span> spending <span class="k">AS</span> (
+  <span class="k">SELECT</span> c.name, SUM(o.quantity * p.price) <span class="k">AS</span> total
+  <span class="k">FROM</span> orders <span class="k">AS</span> o
+  <span class="k">JOIN</span> customers <span class="k">AS</span> c <span class="k">ON</span> c.id = o.customer_id
+  <span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.id = o.product_id
+  <span class="k">GROUP</span> <span class="k">BY</span> c.id, c.name
+)
+<span class="k">SELECT</span> RANK() <span class="k">OVER</span> (<span class="k">ORDER</span> <span class="k">BY</span> total <span class="k">DESC</span>) <span class="k">AS</span> place, name, total,
+       ROUND(<span class="n">100.0</span> * total / SUM(total) <span class="k">OVER</span> (), <span class="n">1</span>) <span class="k">AS</span> percent
+<span class="k">FROM</span> spending
+<span class="k">ORDER</span> <span class="k">BY</span> place, name;</code></pre><div class="out"><span>Output</span><pre tabindex="0">place  name   total  percent
+-----  -----  -----  -------
+1      John   1800   31.6
+2      Ravi   1150   20.2
+3      Asha   1100   19.3
+3      Meena  1100   19.3
+5      Sara   550    9.6</pre></div></div>
+<h4>What to buy again</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> p.name, p.stock, COALESCE(SUM(o.quantity), <span class="n">0</span>) <span class="k">AS</span> sold,
+  <span class="k">CASE</span>
+    <span class="k">WHEN</span> p.stock = <span class="n">0</span> <span class="k">THEN</span> <span class="s">&#x27;Buy now&#x27;</span>
+    <span class="k">WHEN</span> p.stock &lt; <span class="n">20</span> <span class="k">THEN</span> <span class="s">&#x27;Buy soon&#x27;</span>
+    <span class="k">ELSE</span> <span class="s">&#x27;OK&#x27;</span>
+  <span class="k">END</span> <span class="k">AS</span> action
+<span class="k">FROM</span> products <span class="k">AS</span> p
+<span class="k">LEFT</span> <span class="k">JOIN</span> orders <span class="k">AS</span> o <span class="k">ON</span> o.product_id = p.id
+<span class="k">GROUP</span> <span class="k">BY</span> p.id, p.name, p.stock
+<span class="k">ORDER</span> <span class="k">BY</span> p.stock;</code></pre><div class="out"><span>Output</span><pre tabindex="0">name          stock  sold  action
+------------  -----  ----  --------
+Lunch box     0      3     Buy now
+Desk lamp     8      0     Buy soon
+Backpack      15     3     Buy soon
+Water bottle  40     3     OK
+Notebook      120    15    OK
+Pen           500    30    OK</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find the sales of each category, biggest first.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">SELECT</span> p.category, SUM(o.quantity * p.price) <span class="k">AS</span> sales
+<span class="k">FROM</span> orders <span class="k">AS</span> o
+<span class="k">JOIN</span> products <span class="k">AS</span> p <span class="k">ON</span> p.id = o.product_id
+<span class="k">GROUP</span> <span class="k">BY</span> p.category
+<span class="k">ORDER</span> <span class="k">BY</span> sales <span class="k">DESC</span>;</code></pre><div class="out"><span>Output</span><pre tabindex="0">category    sales
+----------  -----
+Bags        2700
+Kitchen     1800
+Stationery  1200</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="42"> I finished this lesson</label></article>
+<section class="next">
+<h2 class="part">What to learn next</h2>
+<p>You now know the core of SQL. Pick one direction and build something small:</p>
+<ul>
+<li><b>Practise more:</b> make a database for your own expenses, marks or shop</li>
+<li><b>Bigger databases:</b> install PostgreSQL or MySQL and run these lessons there</li>
+<li><b>Websites and apps:</b> connect SQL to Python, PHP, Java or Node.js</li>
+<li><b>Data work:</b> SQL with pandas, Excel or a dashboard tool such as Power BI</li>
+</ul>
+<p>The official SQLite manual is at <a href="https://www.sqlite.org/lang.html">sqlite.org</a>.</p>
+</section>
+</main>
+</div>
+</div>
+<script>
+(function(){
+  var KEY='sql-course-done',done={};
+  try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  var boxes=document.querySelectorAll('.done input');
+  function show(){
+    var c=0;boxes.forEach(function(b){if(b.checked)c++});
+    document.getElementById('prog').value=c;
+    document.getElementById('count').textContent=c+' / '+boxes.length;
+  }
+  boxes.forEach(function(b){
+    b.checked=!!done[b.dataset.n];
+    b.addEventListener('change',function(){
+      done[b.dataset.n]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+      show();
+    });
+  });
+  show();
+  var small=window.matchMedia('(max-width:959px)').matches,menu=document.getElementById('menu');
+  if(small){
+    menu.open=false;
+    menu.addEventListener('click',function(e){if(e.target.tagName==='A')setTimeout(function(){menu.open=false;var t=document.querySelector(e.target.getAttribute('href'));if(t)t.scrollIntoView()},0)});
+  }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var code=btn.parentNode.querySelector('code');
+      function say(t){btn.textContent=t;setTimeout(function(){btn.textContent='Copy'},1500)}
+      function pick(){var r=document.createRange();r.selectNodeContents(code);var s=getSelection();s.removeAllRanges();s.addRange(r);say('Selected')}
+      if(navigator.clipboard)navigator.clipboard.writeText(code.textContent).then(function(){say('Copied')},pick);else pick();
+    });
+  });
+})();
+</script>
+</body>
+</html>
