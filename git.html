@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git Full Course for Beginners</title>
+<meta name="description" content="Learn Git from zero in simple English with Hindi notes. 42 lessons with examples, output and practice.">
+<style>
+:root{--bg:#f3f7f5;--card:#fff;--ink:#16302b;--soft:#4b635d;--line:#cfddd8;--acc:#0b6b57;--mark:#f2b632;--code:#12241f;--tint:#e3efea}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a17;--card:#152520;--ink:#e3eeea;--soft:#a3b8b1;--line:#2b4039;--acc:#6fd3b8;--mark:#f2b632;--code:#091210;--tint:#1c312a}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:15px}
+.bar a{font-weight:700;text-decoration:none;padding:8px 0;white-space:nowrap}
+.bar progress{flex:1;min-width:40px;height:8px;accent-color:var(--acc)}
+.bar span{white-space:nowrap}
+.wrap{max-width:1120px;margin:auto;padding:0 16px 64px}
+header{padding:40px 0 24px;max-width:680px}
+h1{font-size:clamp(2.1rem,8vw,3.4rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+header p{margin:0 0 10px;color:var(--soft)}
+nav{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 16px}
+nav summary{font-weight:700;padding:12px 0;cursor:pointer}
+nav h3{font-size:.95rem;margin:14px 0 2px}
+nav ol{margin:0 0 10px;padding-left:2em;color:var(--soft)}
+nav li a{display:block;padding:5px 0;text-decoration:none}
+nav li a:hover{text-decoration:underline}
+main{min-width:0;max-width:720px}
+.part{font-size:1.9rem;line-height:1.2;margin:56px 0 8px;padding-top:16px;border-top:4px solid var(--mark)}
+.part small{display:block;font-size:.95rem;font-weight:600;color:var(--soft)}
+article{position:relative;padding:28px 0 24px;border-bottom:1px solid var(--line)}
+article h3{font-size:1.45rem;line-height:1.25;margin:0 0 8px;padding-left:46px;min-height:34px;display:flex;align-items:center}
+.num{position:absolute;left:0;top:28px;width:34px;height:34px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:700;display:grid;place-items:center}
+.hi{background:var(--tint);border-radius:8px;padding:10px 14px;margin:12px 0}
+article p{margin:10px 0}
+h4{margin:20px 0 6px;font-size:1rem}
+p code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:.9em;white-space:pre-wrap;overflow-wrap:anywhere}
+pre,code{font-family:ui-monospace,Consolas,Menlo,"Roboto Mono",monospace}
+.ex{position:relative;border-radius:10px;overflow:hidden;background:var(--code);border:1px solid var(--line)}
+.ex pre{margin:0;overflow-x:auto;font-size:14px;line-height:1.6}
+.code{padding:44px 16px 16px;color:#e6f0ec}
+.k{color:#7fd6bd}.s{color:#f5cb6b}.c{color:#93aaa2}.n{color:#f4a58a}
+.copy{position:absolute;top:0;right:0;min-height:40px;min-width:64px;padding:0 14px;background:none;border:0;color:#cfe2db;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.copy:hover{color:#fff;text-decoration:underline}
+.out{background:var(--card);padding:10px 16px 14px}
+.out span{font-size:13px;font-weight:600;color:var(--soft)}
+.try{margin:22px 0 10px;padding:4px 16px 12px;border:1px dashed var(--acc);border-radius:10px}
+.try summary{cursor:pointer;color:var(--acc);font-weight:600;padding:8px 0}
+.done{display:inline-flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--acc)}
+.next{padding-top:8px}
+.next li{margin:6px 0}
+@media (min-width:960px){.cols{display:grid;grid-template-columns:290px 1fr;gap:56px;align-items:start}nav{position:sticky;top:72px;max-height:calc(100vh - 90px);overflow:auto}.part:first-child{margin-top:0}}
+@media print{.bar,nav,.copy,.done{display:none}}
+</style>
+</head>
+<body id="top">
+<div class="bar"><a href="index.html">Home</a><progress id="prog" max="42" value="0" aria-label="Lessons finished"></progress><span id="count">0 / 42</span></div>
+<div class="wrap">
+<header>
+<h1>Learn Git from zero</h1>
+<p>42 short lessons in simple English. Each one has an example, its output and a practice question.</p>
+<p lang="hi">हर lesson की शुरुआत में हिंदी में एक आसान line है। रोज़ एक या दो lesson कीजिए और commands खुद लिखकर चलाइए।</p>
+</header>
+<div class="cols">
+<nav aria-label="Lessons"><details id="menu" open><summary>All lessons</summary>
+<h3>Start here</h3><ol start="1">
+<li><a href="#l1">What is Git?</a></li>
+<li><a href="#l2">Install Git</a></li>
+<li><a href="#l3">Tell Git your name</a></li>
+<li><a href="#l4">Terminal basics</a></li>
+<li><a href="#l5">Your first repository</a></li>
+<li><a href="#l6">Add and commit</a></li>
+</ol>
+<h3>Everyday work</h3><ol start="7">
+<li><a href="#l7">The three areas</a></li>
+<li><a href="#l8">See the history with git log</a></li>
+<li><a href="#l9">See changes with git diff</a></li>
+<li><a href="#l10">Write good commit messages</a></li>
+<li><a href="#l11">Ignore files with .gitignore</a></li>
+<li><a href="#l12">Rename and delete files</a></li>
+<li><a href="#l13">Look at old versions</a></li>
+</ol>
+<h3>Undo mistakes</h3><ol start="14">
+<li><a href="#l14">Undo with git restore</a></li>
+<li><a href="#l15">Fix the last commit</a></li>
+<li><a href="#l16">Undo safely with git revert</a></li>
+<li><a href="#l17">Go back with git reset</a></li>
+<li><a href="#l18">Rescue lost commits</a></li>
+<li><a href="#l19">Put work aside with stash</a></li>
+</ol>
+<h3>Branches</h3><ol start="20">
+<li><a href="#l20">What is a branch?</a></li>
+<li><a href="#l21">Merge a branch</a></li>
+<li><a href="#l22">Merge commits and the graph</a></li>
+<li><a href="#l23">Fix a merge conflict</a></li>
+<li><a href="#l24">Rename and delete branches</a></li>
+<li><a href="#l25">Tags and versions</a></li>
+</ol>
+<h3>Remotes and GitHub</h3><ol start="26">
+<li><a href="#l26">Send work with git push</a></li>
+<li><a href="#l27">Copy a project with git clone</a></li>
+<li><a href="#l28">Get new work: fetch and pull</a></li>
+<li><a href="#l29">When push is rejected</a></li>
+<li><a href="#l30">Put your project on GitHub</a></li>
+<li><a href="#l31">Pull requests and forks</a></li>
+<li><a href="#l32">README and a free website</a></li>
+</ol>
+<h3>Next level</h3><ol start="33">
+<li><a href="#l33">Rebase</a></li>
+<li><a href="#l34">Clean up commits</a></li>
+<li><a href="#l35">Copy one commit: cherry-pick</a></li>
+<li><a href="#l36">Search the history</a></li>
+<li><a href="#l37">Find a bug with bisect</a></li>
+<li><a href="#l38">Shortcuts and hooks</a></li>
+<li><a href="#l39">How Git works inside</a></li>
+<li><a href="#l40">Work safely in a team</a></li>
+</ol>
+<h3>Build projects</h3><ol start="41">
+<li><a href="#l41">Project: a website with versions</a></li>
+<li><a href="#l42">Project: two friends, one recipe book</a></li>
+</ol>
+</details></nav>
+<main>
+<h2 class="part" id="part1"><small>Part 1</small>Start here</h2>
+<article id="l1"><div class="num" aria-hidden="true">1</div><h3>What is Git?</h3>
+<p class="hi" lang="hi">Git आपके project के हर बदलाव की history रखता है, ताकि आप कभी भी पुराने version पर लौट सकें।</p>
+<p>Think of a game with save points. If something goes wrong, you go back to the last save. Git does the same for your files. Each save is called a <b>commit</b>.</p>
+<p>With Git you can see what changed, when it changed and who changed it. Many people can also work on one project together.</p>
+<p><b>Git and GitHub are different.</b> Git is a free tool on your own computer. GitHub is a website that keeps a copy of your Git project online.</p>
+<h4>What a project history looks like</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git log</span> --oneline</code></pre><div class="out"><span>Output</span><pre tabindex="0">415015e (HEAD -&gt; main) Fix phone number
+1e9dcf7 Add contact form
+2c64354 Add home page</pre></div></div>
+<p>Each line is one commit. The letters and numbers on the left are its id. You will make a list like this yourself in lesson 8.</p>
+<div class="try"><p><b>Try it:</b> In the list above, which commit is the newest?</p><details><summary>Show answer</summary><p>The top one, <code>Fix phone number</code>. Git shows the newest commit first. <code>HEAD</code> means where you are now, and <code>main</code> is the name of the main line of work.</p></details></div>
+<label class="done"><input type="checkbox" data-n="1"> I finished this lesson</label></article>
+<article id="l2"><div class="num" aria-hidden="true">2</div><h3>Install Git</h3>
+<p class="hi" lang="hi">Git free है। Computer पर git-scm.com से, और Android पर Termux app में install कीजिए।</p>
+<p><b>Windows:</b> download Git from git-scm.com and install it. Then open the app named Git Bash and type the commands there.</p>
+<p><b>Mac:</b> open Terminal and run <code>xcode-select --install</code>.</p>
+<p><b>Linux (Ubuntu or Debian):</b> run <code>sudo apt install git</code>.</p>
+<p><b>Android phone:</b> install the free app Termux, open it and run <code>pkg install git nano</code>. All the main lessons work there too.</p>
+<p>This course uses new commands such as <code>git switch</code>, so use Git 2.28 or newer.</p>
+<h4>Check that Git is ready</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git</span> --version</code></pre><div class="out"><span>Output</span><pre tabindex="0">git version 2.43.0</pre></div></div>
+<p>Your number can be different. If you see a version number, Git is working.</p>
+<div class="try"><p><b>Try it:</b> Ask Git for short help about the <code>init</code> command.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git init</span> -h</code></pre><div class="out"><span>Output</span><pre tabindex="0">usage: git init [-q | --quiet] [--bare] [--template=&lt;template-directory&gt;]
+                [--separate-git-dir &lt;git-dir&gt;] [--object-format=&lt;format&gt;]
+                [-b &lt;branch-name&gt; | --initial-branch=&lt;branch-name&gt;]
+                [--shared[=&lt;permissions&gt;]] [&lt;directory&gt;]
+
+    --[no-]template &lt;template-directory&gt;
+                          directory from which templates will be used
+    --[no-]bare           create a bare repository
+    --shared[=&lt;permissions&gt;]
+                          specify that the git repository is to be shared amongst several users
+    -q, --[no-]quiet      be quiet
+    --[no-]separate-git-dir &lt;gitdir&gt;
+                          separate git dir from working tree
+    -b, --[no-]initial-branch &lt;name&gt;
+                          override the name of the initial branch
+    --[no-]object-format &lt;hash&gt;
+                          specify the hash algorithm to use</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="2"> I finished this lesson</label></article>
+<article id="l3"><div class="num" aria-hidden="true">3</div><h3>Tell Git your name</h3>
+<p class="hi" lang="hi">पहली बार Git को अपना नाम और email बताइए। यह हर commit के साथ लिखा जाता है।</p>
+<p>Do this once on each computer. Put your own name and email in place of the sample ones.</p>
+<p><code>--global</code> means the setting is for all your projects. The third line names the first branch <code>main</code>. The fourth line picks the simple editor nano, which Git opens when it needs a longer message.</p>
+<p>In nano, press Ctrl + O and Enter to save, then Ctrl + X to close.</p>
+<h4>Set up Git</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git config</span> --global user.name <span class="s">&quot;Asha Verma&quot;</span>
+<span class="k">git config</span> --global user.email <span class="s">&quot;asha@example.com&quot;</span>
+<span class="k">git config</span> --global init.defaultBranch main
+<span class="k">git config</span> --global core.editor nano</code></pre></div>
+<h4>See your settings</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git config</span> --global --list</code></pre><div class="out"><span>Output</span><pre tabindex="0">user.name=Asha Verma
+user.email=asha@example.com
+init.defaultbranch=main
+core.editor=nano</pre></div></div>
+<p>Do not skip this lesson. The other examples need these settings.</p>
+<div class="try"><p><b>Try it:</b> Show only your name, not all the settings.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git config</span> user.name</code></pre><div class="out"><span>Output</span><pre tabindex="0">Asha Verma</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="3"> I finished this lesson</label></article>
+<article id="l4"><div class="num" aria-hidden="true">4</div><h3>Terminal basics</h3>
+<p class="hi" lang="hi">Terminal में हम लिखकर computer को काम बताते हैं। Git के लिए बस 6-7 commands काफ़ी हैं।</p>
+<p><code>pwd</code> shows the folder you are in. <code>mkdir</code> makes a folder. <code>cd</code> goes into a folder, and <code>cd ..</code> goes back one step. <code>ls</code> lists files. <code>cat</code> shows what is inside a file.</p>
+<p><code>echo</code> prints text. With <code>&gt;</code> the text goes into a file and replaces what was there. With <code>&gt;&gt;</code> it is added at the end.</p>
+<p><code>~</code> means your home folder. <code>mkdir -p</code> does not complain if the folder is already there.</p>
+<h4>Make a folder and a file</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice/basics
+cd ~/git-practice/basics
+pwd
+echo <span class="s">&quot;Buy milk&quot;</span> &gt; list.txt
+echo <span class="s">&quot;Buy rice&quot;</span> &gt;&gt; list.txt
+ls
+cat list.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">/home/asha/git-practice/basics
+list.txt
+Buy milk
+Buy rice</pre></div></div>
+<p>Your home folder will have a different name. Every lesson makes its own folder inside <code>git-practice</code>, so you can start from any lesson. To do a lesson again, delete its folder first.</p>
+<div class="try"><p><b>Try it:</b> Add a third line to <code>list.txt</code> and show the file.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>echo <span class="s">&quot;Buy tea&quot;</span> &gt;&gt; list.txt
+cat list.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">Buy milk
+Buy rice
+Buy tea</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="4"> I finished this lesson</label></article>
+<article id="l5"><div class="num" aria-hidden="true">5</div><h3>Your first repository</h3>
+<p class="hi" lang="hi">Repository यानी वह folder जिसकी history Git रखता है। इसे git init से बनाते हैं।</p>
+<p>A <b>repository</b>, or repo, is a folder that Git is watching. <code>git init</code> turns a normal folder into a repo.</p>
+<p>Git keeps the whole history in a hidden folder named <code>.git</code>. Do not change or delete it. If you delete it, the history is gone.</p>
+<h4>Make a repo</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice/diary
+cd ~/git-practice/diary
+<span class="k">git init</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">Initialized empty Git repository in /home/asha/git-practice/diary/.git/</pre></div></div>
+<h4>Look at the hidden folder and the status</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>ls -A
+<span class="k">git status</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">.git
+On branch main
+
+No commits yet
+
+nothing to commit (create/copy files and use &quot;git add&quot; to track)</pre></div></div>
+<p><code>git status</code> is your best friend. It tells you where you are and what to do next. It never changes anything.</p>
+<div class="try"><p><b>Try it:</b> <code>git init</code> can also make the folder for you. Make a new repo named <code>todo</code> next to <code>diary</code> in one command.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>cd ~/git-practice
+<span class="k">git init</span> todo</code></pre><div class="out"><span>Output</span><pre tabindex="0">Initialized empty Git repository in /home/asha/git-practice/todo/.git/</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="5"> I finished this lesson</label></article>
+<article id="l6"><div class="num" aria-hidden="true">6</div><h3>Add and commit</h3>
+<p class="hi" lang="hi">पहले git add से file चुनिए, फिर git commit से save कीजिए।</p>
+<p>Saving in Git has two steps. <code>git add</code> picks the files for the next save. <code>git commit</code> makes the save. The text after <code>-m</code> is a short message about what you did.</p>
+<h4>A new file is untracked</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q notes
+cd notes
+echo <span class="s">&quot;Learn Git&quot;</span> &gt; notes.txt
+<span class="k">git status</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">On branch main
+
+No commits yet
+
+Untracked files:
+  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+        notes.txt
+
+nothing added to commit but untracked files present (use &quot;git add&quot; to track)</pre></div></div>
+<p>Untracked means Git can see the file but is not saving it yet. The <code>-q</code> after <code>git init</code> means quiet, so Git prints less.</p>
+<h4>Pick the file and save it</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git add</span> notes.txt
+<span class="k">git commit</span> -m <span class="s">&quot;Add notes file&quot;</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">[main (root-commit) 186fc10] Add notes file
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt</pre></div></div>
+<p>Your commit id will be different from the one here. That is true for every lesson.</p>
+<h4>Check again</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git status</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">On branch main
+nothing to commit, working tree clean</pre></div></div>
+<div class="try"><p><b>Try it:</b> Add one more line to the file and make a second commit.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>echo <span class="s">&quot;Practise every day&quot;</span> &gt;&gt; notes.txt
+<span class="k">git add</span> notes.txt
+<span class="k">git commit</span> -m <span class="s">&quot;Add daily practice&quot;</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">[main db4778a] Add daily practice
+ 1 file changed, 1 insertion(+)</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="6"> I finished this lesson</label></article>
+<h2 class="part" id="part2"><small>Part 2</small>Everyday work</h2>
+<article id="l7"><div class="num" aria-hidden="true">7</div><h3>The three areas</h3>
+<p class="hi" lang="hi">File तीन जगह से गुज़रती है: आपका folder, staging area, और फिर repository।</p>
+<p><b>Working folder:</b> the files you edit. <b>Staging area:</b> the changes you picked with <code>git add</code>. <b>Repository:</b> the changes you saved with <code>git commit</code>.</p>
+<p>It is like packing a parcel. You choose items, put them in the box, then close the box with a label. This lets you save only some of your changes.</p>
+<p><code>git status -s</code> is the short form. <code>??</code> is a new file, <code>A</code> is a new file that is staged, and <code>M</code> is a changed file. The left letter is for the staging area and the right letter is for your folder.</p>
+<h4>Two changes, but stage only one</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q parcel
+cd parcel
+echo <span class="s">&quot;Tea 10&quot;</span> &gt; menu.txt
+echo <span class="s">&quot;Open 9 to 5&quot;</span> &gt; time.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add menu and time&quot;</span>
+echo <span class="s">&quot;Coffee 20&quot;</span> &gt;&gt; menu.txt
+echo <span class="s">&quot;Closed on Sunday&quot;</span> &gt;&gt; time.txt
+<span class="k">git add</span> menu.txt
+<span class="k">git status</span> -s</code></pre><div class="out"><span>Output</span><pre tabindex="0">M  menu.txt
+ M time.txt</pre></div></div>
+<p><code>git add .</code> stages everything in the folder. Here <code>menu.txt</code> is staged, and <code>time.txt</code> is changed but not staged.</p>
+<h4>Only the staged change is saved</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git commit</span> -m <span class="s">&quot;Add coffee&quot;</span>
+<span class="k">git status</span> -s</code></pre><div class="out"><span>Output</span><pre tabindex="0">[main d2e3b5e] Add coffee
+ 1 file changed, 1 insertion(+)
+ M time.txt</pre></div></div>
+<div class="try"><p><b>Try it:</b> <code>git commit -a</code> stages all changed files that Git already knows, then commits. Use it to save <code>time.txt</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git commit</span> -a -m <span class="s">&quot;Add closing day&quot;</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">[main ede254b] Add closing day
+ 1 file changed, 1 insertion(+)</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="7"> I finished this lesson</label></article>
+<article id="l8"><div class="num" aria-hidden="true">8</div><h3>See the history with git log</h3>
+<p class="hi" lang="hi">git log पुराने सारे commits दिखाता है, सबसे नया सबसे ऊपर।</p>
+<p><code>git log</code> shows each commit with its id, author, date and message. If the list is long, press Space for more and <code>q</code> to close it.</p>
+<h4>Make three commits and read the log</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q tea-shop
+cd tea-shop
+echo <span class="s">&quot;Tea 10&quot;</span> &gt; tea.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add tea&quot;</span>
+echo <span class="s">&quot;Coffee 20&quot;</span> &gt; coffee.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add coffee&quot;</span>
+echo <span class="s">&quot;Tea 12&quot;</span> &gt; tea.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Raise tea price&quot;</span>
+<span class="k">git log</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">commit ca5e08ae91757f3077822803836d0ee4d2961448 (HEAD -&gt; main)
+Author: Asha Verma &lt;asha@example.com&gt;
+Date:   Wed Dec 30 10:39:00 2026 +0530
+
+    Raise tea price
+
+commit 1ead82ac3aa7aa758e7154260a2b208e130fd434
+Author: Asha Verma &lt;asha@example.com&gt;
+Date:   Wed Dec 30 10:38:00 2026 +0530
+
+    Add coffee
+
+commit bd97d00a631fb98bf52449bdcce66bb2dc15d845
+Author: Asha Verma &lt;asha@example.com&gt;
+Date:   Wed Dec 30 10:36:00 2026 +0530
+
+    Add tea</pre></div></div>
+<h4>One line for each commit</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git log</span> --oneline</code></pre><div class="out"><span>Output</span><pre tabindex="0">ca5e08a (HEAD -&gt; main) Raise tea price
+1ead82a Add coffee
+bd97d00 Add tea</pre></div></div>
+<h4>The last commit, with the files it changed</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git log</span> -1 --stat</code></pre><div class="out"><span>Output</span><pre tabindex="0">commit ca5e08ae91757f3077822803836d0ee4d2961448 (HEAD -&gt; main)
+Author: Asha Verma &lt;asha@example.com&gt;
+Date:   Wed Dec 30 10:39:00 2026 +0530
+
+    Raise tea price
+
+ tea.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)</pre></div></div>
+<p>More filters: <code>--author=Asha</code>, <code>--since=&quot;2 weeks ago&quot;</code> and <code>--grep=price</code> (search in messages).</p>
+<div class="try"><p><b>Try it:</b> Show only the commits that changed <code>tea.txt</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git log</span> --oneline -- tea.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">ca5e08a (HEAD -&gt; main) Raise tea price
+bd97d00 Add tea</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="8"> I finished this lesson</label></article>
+<article id="l9"><div class="num" aria-hidden="true">9</div><h3>See changes with git diff</h3>
+<p class="hi" lang="hi">git diff बताता है कि file में ठीक-ठीक क्या बदला। + नई line है और - हटाई गई line।</p>
+<p><code>git diff</code> compares your folder with the staging area. <code>git diff --staged</code> compares the staging area with the last commit. Look at it before every commit.</p>
+<p>A line with <code>-</code> was removed. A line with <code>+</code> was added. A changed line shows as one of each.</p>
+<h4>Before git add</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q price-list
+cd price-list
+printf <span class="s">&#x27;Pen 10\nBook 50\nBag 400\n&#x27;</span> &gt; prices.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add prices&quot;</span>
+printf <span class="s">&#x27;Pen 10\nBook 60\nBag 400\n&#x27;</span> &gt; prices.txt
+<span class="k">git diff</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">diff --git a/prices.txt b/prices.txt
+index 2cda81d..2dd3254 100644
+--- a/prices.txt
++++ b/prices.txt
+@@ -1,3 +1,3 @@
+ Pen 10
+-Book 50
++Book 60
+ Bag 400</pre></div></div>
+<p><code>printf</code> writes many lines at once, and <code>\n</code> starts a new line. The part between <code>@@</code> marks tells you which lines you are looking at.</p>
+<h4>After git add</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git add</span> prices.txt
+<span class="k">git diff</span>
+<span class="k">git diff</span> --staged --stat</code></pre><div class="out"><span>Output</span><pre tabindex="0"> prices.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)</pre></div></div>
+<p>The plain <code>git diff</code> printed nothing, because the change has moved to the staging area.</p>
+<h4>Compare two commits</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git commit</span> -q -m <span class="s">&quot;Raise book price&quot;</span>
+<span class="k">git diff</span> --stat HEAD~1 HEAD</code></pre><div class="out"><span>Output</span><pre tabindex="0"> prices.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)</pre></div></div>
+<p><code>HEAD</code> is the newest commit here and <code>HEAD~1</code> is the one before it.</p>
+<div class="try"><p><b>Try it:</b> Show the same two commits again, but mark only the words that changed.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git diff</span> --word-diff HEAD~1 HEAD</code></pre><div class="out"><span>Output</span><pre tabindex="0">diff --git a/prices.txt b/prices.txt
+index 2cda81d..2dd3254 100644
+--- a/prices.txt
++++ b/prices.txt
+@@ -1,3 +1,3 @@
+Pen 10
+Book [-50-]{+60+}
+Bag 400</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="9"> I finished this lesson</label></article>
+<article id="l10"><div class="num" aria-hidden="true">10</div><h3>Write good commit messages</h3>
+<p class="hi" lang="hi">अच्छा message बताता है कि क्या बदला और क्यों। एक commit में एक ही काम रखिए।</p>
+<p>Write the message as an order: <code>Add login page</code>, <code>Fix wrong total</code>, <code>Remove old logo</code>. Keep the first line short, about 50 letters.</p>
+<p>Make one commit for one job. A small commit is easy to read, and easy to undo.</p>
+<p>If the reason is not clear, add a longer note. A second <code>-m</code> makes a new paragraph.</p>
+<h4>Bad and good messages</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>Bad:   update
+Bad:   changes done
+Good:  Fix wrong price of tea
+Good:  Add phone number to contact page</code></pre></div>
+<h4>A title and a reason</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q bills
+cd bills
+echo <span class="s">&quot;GST 5&quot;</span> &gt; tax.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add tax rate&quot;</span> -m <span class="s">&quot;The shop needs this rate to print bills.&quot;</span>
+<span class="k">git log</span> -1</code></pre><div class="out"><span>Output</span><pre tabindex="0">commit f0eacc2a085208ae5627e0fe314e157f57172f23 (HEAD -&gt; main)
+Author: Asha Verma &lt;asha@example.com&gt;
+Date:   Wed Dec 30 10:56:00 2026 +0530
+
+    Add tax rate
+    
+    The shop needs this rate to print bills.</pre></div></div>
+<div class="try"><p><b>Try it:</b> You changed the shop closing time from 8 to 9 in <code>time.txt</code>. Commit it with a good message.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>echo <span class="s">&quot;Closes at 9&quot;</span> &gt; time.txt
+<span class="k">git add</span> time.txt
+<span class="k">git commit</span> -m <span class="s">&quot;Change closing time to 9&quot;</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">[main 114d57a] Change closing time to 9
+ 1 file changed, 1 insertion(+)
+ create mode 100644 time.txt</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="10"> I finished this lesson</label></article>
+<article id="l11"><div class="num" aria-hidden="true">11</div><h3>Ignore files with .gitignore</h3>
+<p class="hi" lang="hi">.gitignore में उन files के नाम लिखिए जिन्हें Git को save नहीं करना है।</p>
+<p>Some files should not be in Git: passwords, large downloads, and files that a program makes again by itself, such as <code>node_modules</code>.</p>
+<p>Write their names in a file called <code>.gitignore</code>. <code>*.log</code> means every file that ends in <code>.log</code>. A <code>/</code> at the end means a folder.</p>
+<h4>Ignore a secret file and logs</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q app
+cd app
+echo <span class="s">&quot;PASSWORD=1234&quot;</span> &gt; .env
+echo <span class="s">&quot;started&quot;</span> &gt; app.log
+echo <span class="s">&quot;Hello&quot;</span> &gt; index.html
+printf <span class="s">&#x27;.env\n*.log\nnode_modules/\n&#x27;</span> &gt; .gitignore
+<span class="k">git status</span> -s</code></pre><div class="out"><span>Output</span><pre tabindex="0">?? .gitignore
+?? index.html</pre></div></div>
+<p><code>.env</code> and <code>app.log</code> are not in the list, so Git will not save them by mistake. Do commit the <code>.gitignore</code> file itself.</p>
+<h4>Which rule ignores this file?</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git check-ignore</span> -v app.log</code></pre><div class="out"><span>Output</span><pre tabindex="0">.gitignore:2:*.log      app.log</pre></div></div>
+<p><code>.gitignore</code> does not work on a file that is already saved in Git. First tell Git to stop tracking it. <code>--cached</code> keeps the file in your folder.</p>
+<h4>Stop tracking a file</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>echo <span class="s">&quot;draft&quot;</span> &gt; draft.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add first files&quot;</span>
+echo <span class="s">&quot;draft.txt&quot;</span> &gt;&gt; .gitignore
+<span class="k">git rm</span> --cached draft.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Stop tracking draft&quot;</span>
+ls</code></pre><div class="out"><span>Output</span><pre tabindex="0">rm &#x27;draft.txt&#x27;
+app.log
+draft.txt
+index.html</pre></div></div>
+<div class="try"><p><b>Try it:</b> Ignore all <code>.log</code> files but keep <code>important.log</code>. A <code>!</code> at the start means do not ignore.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>echo <span class="s">&#x27;!important.log&#x27;</span> &gt;&gt; .gitignore
+echo <span class="s">&quot;keep me&quot;</span> &gt; important.log
+<span class="k">git status</span> -s</code></pre><div class="out"><span>Output</span><pre tabindex="0"> M .gitignore
+?? important.log</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="11"> I finished this lesson</label></article>
+<article id="l12"><div class="num" aria-hidden="true">12</div><h3>Rename and delete files</h3>
+<p class="hi" lang="hi">git mv से नाम बदलिए और git rm से file हटाइए। पुरानी file history में रहती है।</p>
+<p><code>git mv old new</code> renames a file and stages the change. <code>git rm</code> deletes a file and stages that change. You still need to commit.</p>
+<h4>Rename one, delete one</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q cleanup
+cd cleanup
+echo <span class="s">&quot;About us&quot;</span> &gt; abuot.txt
+echo <span class="s">&quot;Old offer&quot;</span> &gt; offer.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add two pages&quot;</span>
+<span class="k">git mv</span> abuot.txt about.txt
+<span class="k">git rm</span> offer.txt
+<span class="k">git status</span> -s</code></pre><div class="out"><span>Output</span><pre tabindex="0">rm &#x27;offer.txt&#x27;
+R  abuot.txt -&gt; about.txt
+D  offer.txt</pre></div></div>
+<p><code>R</code> means renamed and <code>D</code> means deleted.</p>
+<h4>Save the change</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git commit</span> -m <span class="s">&quot;Fix file name and remove old offer&quot;</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">[main e91dfe6] Fix file name and remove old offer
+ 2 files changed, 1 deletion(-)
+ rename abuot.txt =&gt; about.txt (100%)
+ delete mode 100644 offer.txt</pre></div></div>
+<p>A deleted file is still in the old commits. So <code>git rm</code> is not enough to hide a password. Lesson 40 tells you what to do.</p>
+<div class="try"><p><b>Try it:</b> Move <code>about.txt</code> into a new folder named <code>pages</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir pages
+<span class="k">git mv</span> about.txt pages/about.txt
+<span class="k">git status</span> -s</code></pre><div class="out"><span>Output</span><pre tabindex="0">R  about.txt -&gt; pages/about.txt</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="12"> I finished this lesson</label></article>
+<article id="l13"><div class="num" aria-hidden="true">13</div><h3>Look at old versions</h3>
+<p class="hi" lang="hi">पुराने commit की file देख सकते हैं और चाहें तो वापस भी ला सकते हैं।</p>
+<p><code>HEAD</code> means the commit you are on now. <code>HEAD~1</code> is one commit before it, and <code>HEAD~2</code> is two before. You can also use a commit id from the log.</p>
+<p><code>git show</code> shows one commit. <code>git show HEAD~1:file</code> prints a file as it was then. Neither one changes your files.</p>
+<h4>Read an old copy</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q poem
+cd poem
+echo <span class="s">&quot;The sky is blue&quot;</span> &gt; poem.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;First line&quot;</span>
+echo <span class="s">&quot;The sky is grey&quot;</span> &gt; poem.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Change the colour&quot;</span>
+<span class="k">git show</span> HEAD~1:poem.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">The sky is blue</pre></div></div>
+<h4>See what the last commit did</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git show</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">commit da6bf1f37f2e804c1eb30e733955ff6f6f7e56ba (HEAD -&gt; main)
+Author: Asha Verma &lt;asha@example.com&gt;
+Date:   Wed Dec 30 11:20:00 2026 +0530
+
+    Change the colour
+
+diff --git a/poem.txt b/poem.txt
+index 435c891..f8cfb09 100644
+--- a/poem.txt
++++ b/poem.txt
+@@ -1 +1 @@
+-The sky is blue
++The sky is grey</pre></div></div>
+<div class="try"><p><b>Try it:</b> Bring the old <code>poem.txt</code> back into your folder. Use <code>git restore</code> with <code>--source</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git restore</span> --source=HEAD~1 poem.txt
+cat poem.txt
+<span class="k">git status</span> -s</code></pre><div class="out"><span>Output</span><pre tabindex="0">The sky is blue
+ M poem.txt</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="13"> I finished this lesson</label></article>
+<h2 class="part" id="part3"><small>Part 3</small>Undo mistakes</h2>
+<article id="l14"><div class="num" aria-hidden="true">14</div><h3>Undo with git restore</h3>
+<p class="hi" lang="hi">git restore से commit से पहले की गलती ठीक होती है।</p>
+<p><code>git restore file</code> throws away the changes in your folder that you did not stage. <b>Be careful:</b> Git cannot bring those changes back.</p>
+<p><code>git restore --staged file</code> only takes the file out of the staging area. Your edit stays safe in the file.</p>
+<h4>Throw away a bad edit</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q undo
+cd undo
+echo <span class="s">&quot;Good text&quot;</span> &gt; page.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add page&quot;</span>
+echo <span class="s">&quot;Oh no, a mistake&quot;</span> &gt; page.txt
+<span class="k">git restore</span> page.txt
+cat page.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">Good text</pre></div></div>
+<h4>Unstage, but keep the edit</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>echo <span class="s">&quot;New line&quot;</span> &gt;&gt; page.txt
+<span class="k">git add</span> page.txt
+<span class="k">git status</span> -s
+<span class="k">git restore</span> --staged page.txt
+<span class="k">git status</span> -s</code></pre><div class="out"><span>Output</span><pre tabindex="0">M  page.txt
+ M page.txt</pre></div></div>
+<p>First <code>M</code> is on the left (staged). Then it moves to the right (not staged).</p>
+<div class="try"><p><b>Try it:</b> You deleted <code>page.txt</code> by mistake with <code>rm page.txt</code>. Bring it back.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>rm page.txt
+<span class="k">git restore</span> page.txt
+cat page.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">Good text</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="14"> I finished this lesson</label></article>
+<article id="l15"><div class="num" aria-hidden="true">15</div><h3>Fix the last commit</h3>
+<p class="hi" lang="hi">आखिरी commit में कुछ छूट गया? git commit --amend से उसे ठीक कीजिए।</p>
+<p><code>git commit --amend</code> makes the last commit again. Use it to fix a message or add a file you forgot.</p>
+<p>The new commit gets a new id. So do not amend a commit that you have already shared with other people.</p>
+<h4>Fix a wrong message</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q amend
+cd amend
+echo <span class="s">&quot;Hello&quot;</span> &gt; hello.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Ad helo file&quot;</span>
+<span class="k">git commit</span> -q --amend -m <span class="s">&quot;Add hello file&quot;</span>
+<span class="k">git log</span> --oneline</code></pre><div class="out"><span>Output</span><pre tabindex="0">3e1dad3 (HEAD -&gt; main) Add hello file</pre></div></div>
+<h4>Add a forgotten file</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>echo <span class="s">&quot;Bye&quot;</span> &gt; bye.txt
+<span class="k">git add</span> bye.txt
+<span class="k">git commit</span> -q --amend --no-edit
+<span class="k">git log</span> --oneline --stat</code></pre><div class="out"><span>Output</span><pre tabindex="0">8514687 (HEAD -&gt; main) Add hello file
+ bye.txt   | 1 +
+ hello.txt | 1 +
+ 2 files changed, 2 insertions(+)</pre></div></div>
+<p><code>--no-edit</code> keeps the old message. There is still only one commit, and it now has both files.</p>
+<div class="try"><p><b>Try it:</b> Change the message of the last commit to <code>Add hello and bye</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git commit</span> -q --amend -m <span class="s">&quot;Add hello and bye&quot;</span>
+<span class="k">git log</span> --oneline</code></pre><div class="out"><span>Output</span><pre tabindex="0">feecfc6 (HEAD -&gt; main) Add hello and bye</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="15"> I finished this lesson</label></article>
+<article id="l16"><div class="num" aria-hidden="true">16</div><h3>Undo safely with git revert</h3>
+<p class="hi" lang="hi">git revert पुराने commit का उल्टा commit बनाता है। History सुरक्षित रहती है।</p>
+<p><code>git revert</code> makes a new commit that does the opposite of an old one. The old commit stays in the history.</p>
+<p>This is the safe way to undo a commit that other people already have.</p>
+<h4>Undo the last commit</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q revert
+cd revert
+echo <span class="s">&quot;Rice 60&quot;</span> &gt; rate.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add rice rate&quot;</span>
+echo <span class="s">&quot;Rice 6&quot;</span> &gt; rate.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Change rice rate&quot;</span>
+<span class="k">git revert</span> --no-edit HEAD
+cat rate.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">[main 42e899b] Revert &quot;Change rice rate&quot;
+ Date: Wed Dec 30 11:48:00 2026 +0530
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Rice 60</pre></div></div>
+<h4>Both commits are in the history</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git log</span> --oneline</code></pre><div class="out"><span>Output</span><pre tabindex="0">42e899b (HEAD -&gt; main) Revert &quot;Change rice rate&quot;
+c4571a2 Change rice rate
+2bf81e5 Add rice rate</pre></div></div>
+<div class="try"><p><b>Try it:</b> Revert the revert. What does <code>rate.txt</code> say now?</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git revert</span> --no-edit HEAD
+cat rate.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">[main 0dc3ba1] Reapply &quot;Change rice rate&quot;
+ Date: Wed Dec 30 11:50:00 2026 +0530
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Rice 6</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="16"> I finished this lesson</label></article>
+<article id="l17"><div class="num" aria-hidden="true">17</div><h3>Go back with git reset</h3>
+<p class="hi" lang="hi">git reset branch को पीछे ले जाता है। --hard से बिना save किया काम मिट जाता है।</p>
+<p><code>git reset</code> moves your branch back to an older commit. There are three types.</p>
+<p><code>--soft</code> removes the commit but keeps its changes staged. <code>--mixed</code> is the normal type: it keeps the changes but unstages them. <code>--hard</code> <b>deletes</b> the changes from your folder too.</p>
+<p>Use <code>reset</code> only for commits that you have not shared. For shared commits, use <code>revert</code>.</p>
+<h4>Take back a commit, keep the work</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q reset
+cd reset
+echo <span class="s">&quot;one&quot;</span> &gt; file.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;One&quot;</span>
+echo <span class="s">&quot;two&quot;</span> &gt;&gt; file.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Two&quot;</span>
+echo <span class="s">&quot;three&quot;</span> &gt;&gt; file.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Three&quot;</span>
+<span class="k">git reset</span> --soft HEAD~1
+<span class="k">git log</span> --oneline
+<span class="k">git status</span> -s</code></pre><div class="out"><span>Output</span><pre tabindex="0">6f00a34 (HEAD -&gt; main) Two
+99d1150 One
+M  file.txt</pre></div></div>
+<p>The commit <code>Three</code> is gone from the log, but its line is still in the file and staged.</p>
+<h4>Go back fully</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git reset</span> --hard HEAD~1
+cat file.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">HEAD is now at 99d1150 One
+one</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a commit, then take it back so that the change stays in the file but is not staged.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>echo <span class="s">&quot;new&quot;</span> &gt;&gt; file.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;New&quot;</span>
+<span class="k">git reset</span> HEAD~1
+<span class="k">git log</span> --oneline</code></pre><div class="out"><span>Output</span><pre tabindex="0">Unstaged changes after reset:
+M       file.txt
+99d1150 (HEAD -&gt; main) One</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="17"> I finished this lesson</label></article>
+<article id="l18"><div class="num" aria-hidden="true">18</div><h3>Rescue lost commits</h3>
+<p class="hi" lang="hi">Commit खो गया? git reflog में हर कदम लिखा रहता है, वहाँ से वापस लाइए।</p>
+<p>Git keeps a private list of every place <code>HEAD</code> has been. <code>git reflog</code> shows it. So even after a wrong <code>git reset --hard</code>, a commit can be saved.</p>
+<p>This works only for work that you committed. Git removes very old, unused commits after some weeks. So commit often.</p>
+<h4>Lose a commit</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q rescue
+cd rescue
+echo <span class="s">&quot;Chapter 1&quot;</span> &gt; book.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Write chapter 1&quot;</span>
+echo <span class="s">&quot;Chapter 2&quot;</span> &gt;&gt; book.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Write chapter 2&quot;</span>
+<span class="k">git reset</span> -q --hard HEAD~1
+cat book.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">Chapter 1</pre></div></div>
+<h4>Find it in the reflog</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git reflog</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">bc508dc (HEAD -&gt; main) HEAD@{0}: reset: moving to HEAD~1
+02a7e5e HEAD@{1}: commit: Write chapter 2
+bc508dc (HEAD -&gt; main) HEAD@{2}: commit (initial): Write chapter 1</pre></div></div>
+<h4>Bring it back</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git reset</span> -q --hard <span class="s">&quot;HEAD@{1}&quot;</span>
+cat book.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">Chapter 1
+Chapter 2</pre></div></div>
+<p><code>HEAD@{1}</code> means where <code>HEAD</code> was one step ago. You can also use the commit id from the list.</p>
+<div class="try"><p><b>Try it:</b> Go back to chapter 1 again, but this time save the lost commit on a new branch named <code>saved</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git reset</span> -q --hard HEAD~1
+<span class="k">git branch</span> saved <span class="s">&quot;HEAD@{1}&quot;</span>
+<span class="k">git log</span> --oneline saved</code></pre><div class="out"><span>Output</span><pre tabindex="0">02a7e5e (saved) Write chapter 2
+bc508dc (HEAD -&gt; main) Write chapter 1</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="18"> I finished this lesson</label></article>
+<article id="l19"><div class="num" aria-hidden="true">19</div><h3>Put work aside with stash</h3>
+<p class="hi" lang="hi">अधूरा काम थोड़ी देर के लिए अलग रखना हो तो git stash।</p>
+<p>You are in the middle of some work, and an urgent job comes. <code>git stash</code> puts your changes away and gives you a clean folder. <code>git stash pop</code> brings them back.</p>
+<p>New files are not included unless you add <code>-u</code>.</p>
+<h4>Put changes away</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q stash
+cd stash
+echo <span class="s">&quot;Version 1&quot;</span> &gt; plan.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add plan&quot;</span>
+echo <span class="s">&quot;Half done idea&quot;</span> &gt;&gt; plan.txt
+<span class="k">git stash</span> push -m <span class="s">&quot;new idea&quot;</span>
+cat plan.txt
+<span class="k">git stash</span> list</code></pre><div class="out"><span>Output</span><pre tabindex="0">Saved working directory and index state On main: new idea
+Version 1
+stash@{0}: On main: new idea</pre></div></div>
+<h4>Bring them back</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git stash</span> pop
+cat plan.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">On branch main
+Changes not staged for commit:
+  (use &quot;git add &lt;file&gt;...&quot; to update what will be committed)
+  (use &quot;git restore &lt;file&gt;...&quot; to discard changes in working directory)
+        modified:   plan.txt
+
+no changes added to commit (use &quot;git add&quot; and/or &quot;git commit -a&quot;)
+Dropped refs/stash@{0} (e598b184a4bc58d0bb7f0afc9fcc2ea1270e31eb)
+Version 1
+Half done idea</pre></div></div>
+<p>Do not leave work in the stash for many days. It is easy to forget. A branch is a better place for longer work.</p>
+<div class="try"><p><b>Try it:</b> Stash the change together with a new file named <code>extra.txt</code>, then check that the folder is clean.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>echo <span class="s">&quot;more&quot;</span> &gt; extra.txt
+<span class="k">git stash</span> push -q -u -m <span class="s">&quot;plan and extra&quot;</span>
+<span class="k">git status</span> -s
+<span class="k">git stash</span> list</code></pre><div class="out"><span>Output</span><pre tabindex="0">stash@{0}: On main: plan and extra</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="19"> I finished this lesson</label></article>
+<h2 class="part" id="part4"><small>Part 4</small>Branches</h2>
+<article id="l20"><div class="num" aria-hidden="true">20</div><h3>What is a branch?</h3>
+<p class="hi" lang="hi">Branch यानी काम की अलग लाइन। नया काम करते समय main सुरक्षित रहता है।</p>
+<p>A branch is a separate line of work. You can try a new idea on a branch, and <code>main</code> stays as it was.</p>
+<p><code>git switch -c name</code> makes a branch and moves to it. <code>git switch name</code> moves to a branch that exists. <code>git branch</code> lists them, with <code>*</code> on the current one.</p>
+<p>Older lessons on the web use <code>git checkout -b name</code>. It does the same job as <code>git switch -c name</code>.</p>
+<h4>Work on a new branch</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q branch
+cd branch
+echo <span class="s">&quot;Home page&quot;</span> &gt; index.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add home page&quot;</span>
+<span class="k">git switch</span> -c dark-mode
+echo <span class="s">&quot;Dark colours&quot;</span> &gt; theme.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add dark theme&quot;</span>
+<span class="k">git branch</span>
+ls</code></pre><div class="out"><span>Output</span><pre tabindex="0">Switched to a new branch &#x27;dark-mode&#x27;
+* dark-mode
+  main
+index.txt
+theme.txt</pre></div></div>
+<h4>Go back to main</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git switch</span> main
+ls</code></pre><div class="out"><span>Output</span><pre tabindex="0">Switched to branch &#x27;main&#x27;
+index.txt</pre></div></div>
+<p><code>theme.txt</code> is not lost. It is safe on the other branch. Git changes the files in your folder when you switch.</p>
+<div class="try"><p><b>Try it:</b> Make a branch named <code>new-logo</code>, then print the name of the current branch only.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git switch</span> -q -c new-logo
+<span class="k">git branch</span> --show-current</code></pre><div class="out"><span>Output</span><pre tabindex="0">new-logo</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="20"> I finished this lesson</label></article>
+<article id="l21"><div class="num" aria-hidden="true">21</div><h3>Merge a branch</h3>
+<p class="hi" lang="hi">काम पूरा होने पर git merge से branch को main में मिलाइए।</p>
+<p>Merging brings the work of one branch into another. First switch to the branch that should <b>receive</b> the work, usually <code>main</code>. Then run <code>git merge</code>.</p>
+<p>If <code>main</code> has no new commits of its own, Git only moves it forward. This is called a <b>fast-forward</b>.</p>
+<h4>Merge into main</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q merge
+cd merge
+echo <span class="s">&quot;Home&quot;</span> &gt; site.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add home&quot;</span>
+<span class="k">git switch</span> -q -c contact
+echo <span class="s">&quot;Contact&quot;</span> &gt;&gt; site.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Add contact&quot;</span>
+<span class="k">git switch</span> -q main
+<span class="k">git merge</span> contact</code></pre><div class="out"><span>Output</span><pre tabindex="0">Updating 4cf273b..7316efa
+Fast-forward
+ site.txt | 1 +
+ 1 file changed, 1 insertion(+)</pre></div></div>
+<h4>Check the result</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>cat site.txt
+<span class="k">git log</span> --oneline</code></pre><div class="out"><span>Output</span><pre tabindex="0">Home
+Contact
+7316efa (HEAD -&gt; main, contact) Add contact
+4cf273b Add home</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a branch <code>help</code>, commit one line on it, and merge it into <code>main</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git switch</span> -q -c help
+echo <span class="s">&quot;Help&quot;</span> &gt;&gt; site.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Add help&quot;</span>
+<span class="k">git switch</span> -q main
+<span class="k">git merge</span> -q help
+cat site.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">Home
+Contact
+Help</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="21"> I finished this lesson</label></article>
+<article id="l22"><div class="num" aria-hidden="true">22</div><h3>Merge commits and the graph</h3>
+<p class="hi" lang="hi">जब दोनों branches में नया काम हो, तब Git एक merge commit बनाता है।</p>
+<p>Sometimes both branches have new commits. Then Git joins them with a new commit that has two parents. This is a <b>merge commit</b>.</p>
+<p><code>--no-edit</code> accepts the ready message. Without it, Git opens your editor. <code>git log --graph</code> draws the branches.</p>
+<h4>Both branches have new work</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q graph
+cd graph
+echo <span class="s">&quot;Welcome&quot;</span> &gt; home.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Start&quot;</span>
+<span class="k">git switch</span> -q -c gallery
+echo <span class="s">&quot;Photos&quot;</span> &gt; gallery.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add gallery&quot;</span>
+<span class="k">git switch</span> -q main
+echo <span class="s">&quot;Our story&quot;</span> &gt; about.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add about page&quot;</span>
+<span class="k">git merge</span> --no-edit gallery</code></pre><div class="out"><span>Output</span><pre tabindex="0">Merge made by the &#x27;ort&#x27; strategy.
+ gallery.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 gallery.txt</pre></div></div>
+<h4>Draw the history</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git log</span> --oneline --graph</code></pre><div class="out"><span>Output</span><pre tabindex="0">*   71b160b (HEAD -&gt; main) Merge branch &#x27;gallery&#x27;
+|\  
+| * 9bffed4 (gallery) Add gallery
+* | 08725ce Add about page
+|/  
+* 624f4b8 Start</pre></div></div>
+<p>Read the graph from the bottom up. The line splits after <code>Start</code> and joins again at the top.</p>
+<div class="try"><p><b>Try it:</b> Which branches are already merged into <code>main</code>?</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git branch</span> --merged main</code></pre><div class="out"><span>Output</span><pre tabindex="0">  gallery
+* main</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="22"> I finished this lesson</label></article>
+<article id="l23"><div class="num" aria-hidden="true">23</div><h3>Fix a merge conflict</h3>
+<p class="hi" lang="hi">दो branches ने एक ही line बदली तो conflict आता है। सही line आपको चुननी होती है।</p>
+<p>If both branches changed the same line, Git cannot decide which one is right. It stops and asks you. This is a <b>conflict</b>. It is normal, so do not worry.</p>
+<p>To fix it: open the file, keep the correct text, delete the three marker lines, then run <code>git add</code> and <code>git commit</code>.</p>
+<h4>Make a conflict</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q conflict
+cd conflict
+echo <span class="s">&quot;Tea 10&quot;</span> &gt; menu.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add tea&quot;</span>
+<span class="k">git switch</span> -q -c new-price
+echo <span class="s">&quot;Tea 15&quot;</span> &gt; menu.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Tea is 15&quot;</span>
+<span class="k">git switch</span> -q main
+echo <span class="s">&quot;Tea 12&quot;</span> &gt; menu.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Tea is 12&quot;</span>
+<span class="k">git merge</span> new-price</code></pre><div class="out"><span>Output</span><pre tabindex="0">Auto-merging menu.txt
+CONFLICT (content): Merge conflict in menu.txt
+Automatic merge failed; fix conflicts and then commit the result.</pre></div></div>
+<h4>Look inside the file</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>cat menu.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Tea 12
+=======
+Tea 15
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; new-price</pre></div></div>
+<p>The part above <code>=======</code> is from your current branch. The part below it is from the branch you are merging.</p>
+<h4>Write the correct text and finish</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>echo <span class="s">&quot;Tea 15&quot;</span> &gt; menu.txt
+<span class="k">git add</span> menu.txt
+<span class="k">git commit</span> -q -m <span class="s">&quot;Merge new price, tea is 15&quot;</span>
+<span class="k">git log</span> --oneline --graph</code></pre><div class="out"><span>Output</span><pre tabindex="0">*   6e9538d (HEAD -&gt; main) Merge new price, tea is 15
+|\  
+| * 6e92fab (new-price) Tea is 15
+* | 2cdfcec Tea is 12
+|/  
+* 76fe30a Add tea</pre></div></div>
+<p>Here <code>echo</code> writes the final text. In real work you edit the file in your code editor.</p>
+<div class="try"><p><b>Try it:</b> In the middle of a conflict you want to stop and go back to how things were. Make a new conflict and cancel it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git switch</span> -q -c try-20
+echo <span class="s">&quot;Tea 20&quot;</span> &gt; menu.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Tea is 20&quot;</span>
+<span class="k">git switch</span> -q main
+echo <span class="s">&quot;Tea 18&quot;</span> &gt; menu.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Tea is 18&quot;</span>
+<span class="k">git merge</span> try-20
+<span class="k">git merge</span> --abort
+cat menu.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">Auto-merging menu.txt
+CONFLICT (content): Merge conflict in menu.txt
+Automatic merge failed; fix conflicts and then commit the result.
+Tea 18</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="23"> I finished this lesson</label></article>
+<article id="l24"><div class="num" aria-hidden="true">24</div><h3>Rename and delete branches</h3>
+<p class="hi" lang="hi">Merge के बाद पुरानी branch हटा दीजिए, ताकि list साफ़ रहे।</p>
+<p>After a merge you do not need the branch any more. <code>git branch -d name</code> deletes it. Its commits stay in <code>main</code>.</p>
+<p>If the branch is not merged, <code>-d</code> refuses, to protect your work. <code>-D</code> deletes it anyway. <code>git branch -m old new</code> renames a branch.</p>
+<h4>Rename, then delete a merged branch</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q tidy
+cd tidy
+echo <span class="s">&quot;a&quot;</span> &gt; a.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;First&quot;</span>
+<span class="k">git branch</span> fix-1
+<span class="k">git branch</span> -m fix-1 fix-header
+<span class="k">git branch</span>
+<span class="k">git branch</span> -d fix-header</code></pre><div class="out"><span>Output</span><pre tabindex="0">  fix-header
+* main
+Deleted branch fix-header (was 10037c9).</pre></div></div>
+<h4>Git protects work that is not merged</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git switch</span> -q -c idea
+echo <span class="s">&quot;b&quot;</span> &gt; b.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Try an idea&quot;</span>
+<span class="k">git switch</span> -q main
+<span class="k">git branch</span> -d idea</code></pre><div class="out"><span>Output</span><pre tabindex="0">error: the branch &#x27;idea&#x27; is not fully merged.
+If you are sure you want to delete it, run &#x27;git branch -D idea&#x27;</pre></div></div>
+<div class="try"><p><b>Try it:</b> You are sure that you do not want <code>idea</code>. Delete it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git branch</span> -D idea</code></pre><div class="out"><span>Output</span><pre tabindex="0">Deleted branch idea (was d0c1eeb).</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="24"> I finished this lesson</label></article>
+<article id="l25"><div class="num" aria-hidden="true">25</div><h3>Tags and versions</h3>
+<p class="hi" lang="hi">Tag किसी खास commit को नाम देता है, जैसे v1.0।</p>
+<p>A tag is a fixed name for one commit. People use tags for releases, such as <code>v1.0</code>. A branch moves when you commit, but a tag stays.</p>
+<p>Many projects use three numbers, such as <code>2.4.1</code>. The first is for big changes that can break old use, the second is for new features, and the third is for small fixes.</p>
+<h4>Tag a release</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q tags
+cd tags
+echo <span class="s">&quot;App&quot;</span> &gt; app.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;First release&quot;</span>
+<span class="k">git tag</span> -a v1.0.0 -m <span class="s">&quot;First public version&quot;</span>
+echo <span class="s">&quot;Bug fixed&quot;</span> &gt;&gt; app.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Fix a bug&quot;</span>
+<span class="k">git tag</span> -a v1.0.1 -m <span class="s">&quot;Small fix&quot;</span>
+<span class="k">git tag</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">v1.0.0
+v1.0.1</pre></div></div>
+<h4>What changed between two versions?</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git log</span> --oneline v1.0.0..v1.0.1</code></pre><div class="out"><span>Output</span><pre tabindex="0">05eb09c (HEAD -&gt; main, tag: v1.0.1) Fix a bug</pre></div></div>
+<p><code>git push</code> does not send tags by itself. Use <code>git push origin v1.0.1</code> for one tag.</p>
+<div class="try"><p><b>Try it:</b> Show the message of each tag in the list.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git tag</span> -n</code></pre><div class="out"><span>Output</span><pre tabindex="0">v1.0.0          First public version
+v1.0.1          Small fix</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="25"> I finished this lesson</label></article>
+<h2 class="part" id="part5"><small>Part 5</small>Remotes and GitHub</h2>
+<article id="l26"><div class="num" aria-hidden="true">26</div><h3>Send work with git push</h3>
+<p class="hi" lang="hi">Remote यानी आपके repo की दूसरी copy, जैसे GitHub पर। git push काम वहाँ भेजता है।</p>
+<p>A <b>remote</b> is another copy of your repo, usually online. <code>origin</code> is the usual name for it. <code>git push</code> sends your commits there.</p>
+<p>To practise without internet, we make a folder that acts like a server. <code>--bare</code> makes a repo that has only history and no working files.</p>
+<h4>Make a practice server and a project</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice/push
+cd ~/git-practice/push
+<span class="k">git init</span> -q --bare server.git
+<span class="k">git init</span> -q shop
+cd shop
+echo <span class="s">&quot;Tea 10&quot;</span> &gt; menu.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add menu&quot;</span>
+<span class="k">git remote</span> add origin ../server.git
+<span class="k">git remote</span> -v</code></pre><div class="out"><span>Output</span><pre tabindex="0">origin  ../server.git (fetch)
+origin  ../server.git (push)</pre></div></div>
+<h4>Push for the first time</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git push</span> -u origin main</code></pre><div class="out"><span>Output</span><pre tabindex="0">To ../server.git
+ * [new branch]      main -&gt; main
+branch &#x27;main&#x27; set up to track &#x27;origin/main&#x27;.</pre></div></div>
+<p><code>-u</code> connects your <code>main</code> with the remote <code>main</code>. After this, plain <code>git push</code> is enough.</p>
+<h4>One more commit</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>echo <span class="s">&quot;Coffee 20&quot;</span> &gt;&gt; menu.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Add coffee&quot;</span>
+<span class="k">git status</span> -sb
+<span class="k">git push</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">## main...origin/main [ahead 1]
+To ../server.git
+   8850a22..27ab11e  main -&gt; main</pre></div></div>
+<p><code>[ahead 1]</code> means you have one commit that the server does not have yet.</p>
+<div class="try"><p><b>Try it:</b> Check that nothing is left to push.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git status</span> -sb</code></pre><div class="out"><span>Output</span><pre tabindex="0">## main...origin/main</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="26"> I finished this lesson</label></article>
+<article id="l27"><div class="num" aria-hidden="true">27</div><h3>Copy a project with git clone</h3>
+<p class="hi" lang="hi">git clone पूरे project और उसकी history की copy बनाता है।</p>
+<p><code>git clone</code> copies a whole project with all its history. It also sets up <code>origin</code> for you, so you can push and pull.</p>
+<p>For a project on GitHub, press the green Code button on its page, copy the address and use it with <code>git clone</code>. Here we clone a local folder, which works the same way.</p>
+<h4>Make a project and clone it</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice/clone
+cd ~/git-practice/clone
+<span class="k">git init</span> -q book
+cd book
+echo <span class="s">&quot;Page 1&quot;</span> &gt; page.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Write page 1&quot;</span>
+echo <span class="s">&quot;Page 2&quot;</span> &gt;&gt; page.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Write page 2&quot;</span>
+cd ..
+<span class="k">git clone</span> book book-copy</code></pre><div class="out"><span>Output</span><pre tabindex="0">Cloning into &#x27;book-copy&#x27;...
+done.</pre></div></div>
+<h4>Look inside the copy</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>cd book-copy
+cat page.txt
+<span class="k">git log</span> --oneline</code></pre><div class="out"><span>Output</span><pre tabindex="0">Page 1
+Page 2
+acc3333 (HEAD -&gt; main, origin/main, origin/HEAD) Write page 2
+8c1db05 Write page 1</pre></div></div>
+<p><code>origin/main</code> is your computer's note of where <code>main</code> is on the remote.</p>
+<h4>Clone from GitHub</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git clone</span> https://github.com/USERNAME/REPO.git</code></pre></div>
+<div class="try"><p><b>Try it:</b> List all the branches in the copy, with the remote ones.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git branch</span> -a</code></pre><div class="out"><span>Output</span><pre tabindex="0">* main
+  remotes/origin/HEAD -&gt; origin/main
+  remotes/origin/main</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="27"> I finished this lesson</label></article>
+<article id="l28"><div class="num" aria-hidden="true">28</div><h3>Get new work: fetch and pull</h3>
+<p class="hi" lang="hi">git fetch नई चीज़ें लाकर दिखाता है। git pull उन्हें आपके काम में मिला भी देता है।</p>
+<p><code>git fetch</code> downloads new commits but does not touch your files. <code>git pull</code> does a fetch and then joins the new work into your branch.</p>
+<p>Pull before you start work each day. Here one computer plays two people, Asha and Ravi, who share one server.</p>
+<h4>Asha shares a file and Ravi clones it</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice/pull
+cd ~/git-practice/pull
+<span class="k">git init</span> -q --bare team.git
+<span class="k">git clone</span> -q team.git asha
+cd asha
+echo <span class="s">&quot;Plan A&quot;</span> &gt; plan.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add plan&quot;</span>
+<span class="k">git push</span> -q origin main
+cd ..
+<span class="k">git clone</span> -q team.git ravi
+ls</code></pre><div class="out"><span>Output</span><pre tabindex="0">warning: You appear to have cloned an empty repository.
+asha
+ravi
+team.git</pre></div></div>
+<p>Git warns that the first clone is empty. That is fine, because the server is new.</p>
+<h4>Asha pushes more work</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>cd asha
+echo <span class="s">&quot;Plan B&quot;</span> &gt;&gt; plan.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Add plan B&quot;</span>
+<span class="k">git push</span> -q
+cd ../ravi</code></pre></div>
+<h4>Ravi looks first with fetch</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git fetch</span> -q
+<span class="k">git status</span> -sb
+<span class="k">git log</span> --oneline main..origin/main</code></pre><div class="out"><span>Output</span><pre tabindex="0">## main...origin/main [behind 1]
+7a34173 (origin/main, origin/HEAD) Add plan B</pre></div></div>
+<p><code>[behind 1]</code> means the server has one commit that Ravi does not have. <code>main..origin/main</code> lists it.</p>
+<h4>Ravi takes it</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git pull</span>
+cat plan.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">Updating 89ad290..7a34173
+Fast-forward
+ plan.txt | 1 +
+ 1 file changed, 1 insertion(+)
+Plan A
+Plan B</pre></div></div>
+<div class="try"><p><b>Try it:</b> Is there anything new now? Check with <code>git fetch</code> and <code>git status</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git fetch</span>
+<span class="k">git status</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">On branch main
+Your branch is up to date with &#x27;origin/main&#x27;.
+
+nothing to commit, working tree clean</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="28"> I finished this lesson</label></article>
+<article id="l29"><div class="num" aria-hidden="true">29</div><h3>When push is rejected</h3>
+<p class="hi" lang="hi">Push रुक जाए तो मतलब server पर नया काम है। पहले pull कीजिए, फिर push।</p>
+<p>If someone pushed before you, Git rejects your push so that their work is not lost. First take their work, then push again.</p>
+<p><code>git pull --rebase</code> puts your new commits on top of theirs. This keeps the history in one straight line.</p>
+<h4>Two people push at the same time</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice/reject
+cd ~/git-practice/reject
+<span class="k">git init</span> -q --bare team.git
+<span class="k">git clone</span> -q team.git asha 2&gt;/dev/null
+cd asha
+echo <span class="s">&quot;Team notes&quot;</span> &gt; notes.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add notes&quot;</span>
+<span class="k">git push</span> -q origin main
+cd ..
+<span class="k">git clone</span> -q team.git ravi
+cd asha
+echo <span class="s">&quot;From Asha&quot;</span> &gt; asha.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Asha adds a file&quot;</span>
+<span class="k">git push</span> -q
+cd ../ravi
+echo <span class="s">&quot;From Ravi&quot;</span> &gt; ravi.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Ravi adds a file&quot;</span>
+<span class="k">git push</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">To /home/asha/git-practice/reject/team.git
+ ! [rejected]        main -&gt; main (fetch first)
+error: failed to push some refs to &#x27;/home/asha/git-practice/reject/team.git&#x27;
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: &#x27;git pull&#x27; before pushing again.
+hint: See the &#x27;Note about fast-forwards&#x27; in &#x27;git push --help&#x27; for details.</pre></div></div>
+<p><code>2&gt;/dev/null</code> only hides the warning about the empty server.</p>
+<h4>Pull, then push</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git pull</span> -q --rebase
+<span class="k">git push</span> -q
+<span class="k">git log</span> --oneline</code></pre><div class="out"><span>Output</span><pre tabindex="0">ed76b6b (HEAD -&gt; main, origin/main, origin/HEAD) Ravi adds a file
+d3712e3 Asha adds a file
+0e1de60 Add notes</pre></div></div>
+<p>Do not use <code>git push --force</code> to fix this. It can delete other people's work.</p>
+<div class="try"><p><b>Try it:</b> You do not want to type <code>--rebase</code> each time. Make it the setting for this repo.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git config</span> pull.rebase true
+<span class="k">git config</span> pull.rebase</code></pre><div class="out"><span>Output</span><pre tabindex="0">true</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="29"> I finished this lesson</label></article>
+<article id="l30"><div class="num" aria-hidden="true">30</div><h3>Put your project on GitHub</h3>
+<p class="hi" lang="hi">GitHub पर account बनाइए, नया खाली repo बनाइए, फिर push कीजिए।</p>
+<p><b>1.</b> Make a free account on github.com. <b>2.</b> Press + and choose New repository. <b>3.</b> Give it a name. Leave it empty: no README, no licence. <b>4.</b> Copy its address.</p>
+<p>Then run the commands below in your project folder. Put your own user name and repo name in the address.</p>
+<p>GitHub does not accept your account password in the terminal. On Windows, Git opens a browser window to sign in. On other systems, use the GitHub CLI: install <code>gh</code> and run <code>gh auth login</code>. You can also use an SSH key.</p>
+<p>Choose Private if you do not want others to see the project.</p>
+<h4>Connect and push</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git remote</span> add origin https://github.com/USERNAME/REPO.git
+<span class="k">git branch</span> -M main
+<span class="k">git push</span> -u origin main</code></pre></div>
+<h4>Or use an SSH key</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>ssh-keygen -t ed25519 -C <span class="s">&quot;asha@example.com&quot;</span>
+cat ~/.ssh/id_ed25519.pub</code></pre></div>
+<p>Copy the line that <code>cat</code> shows into GitHub: Settings, then SSH and GPG keys. Only share the file that ends in <code>.pub</code>. Never share the other one. With SSH, the repo address starts with <code>git@github.com:</code>.</p>
+<h4>Change a wrong address</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q github
+cd github
+<span class="k">git remote</span> add origin https://github.com/asha/shp.git
+<span class="k">git remote</span> set-url origin https://github.com/asha/shop.git
+<span class="k">git remote</span> -v</code></pre><div class="out"><span>Output</span><pre tabindex="0">origin  https://github.com/asha/shop.git (fetch)
+origin  https://github.com/asha/shop.git (push)</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print only the address of <code>origin</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git remote</span> get-url origin</code></pre><div class="out"><span>Output</span><pre tabindex="0">https://github.com/asha/shop.git</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="30"> I finished this lesson</label></article>
+<article id="l31"><div class="num" aria-hidden="true">31</div><h3>Pull requests and forks</h3>
+<p class="hi" lang="hi">Pull request यानी team से कहना: मेरा काम देखिए और main में मिला दीजिए।</p>
+<p>In a team, people do not push straight to <code>main</code>. They push a branch and open a <b>pull request</b> (PR) on GitHub. Others read the changes, write comments and then merge.</p>
+<p>A <b>fork</b> is your own copy of another person's project on GitHub. Use it when you cannot push to their repo. Change your fork, then open a pull request to the original project.</p>
+<p>The steps are: make a branch, commit, push the branch, open the PR on GitHub, fix the comments, merge, delete the branch.</p>
+<h4>Push a branch</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice/pr
+cd ~/git-practice/pr
+<span class="k">git init</span> -q --bare server.git
+<span class="k">git clone</span> -q server.git work 2&gt;/dev/null
+cd work
+echo <span class="s">&quot;Hello&quot;</span> &gt; index.html
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add home page&quot;</span>
+<span class="k">git push</span> -q origin main
+<span class="k">git switch</span> -q -c add-footer
+echo <span class="s">&quot;Contact us&quot;</span> &gt;&gt; index.html
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Add footer&quot;</span>
+<span class="k">git push</span> -u origin add-footer</code></pre><div class="out"><span>Output</span><pre tabindex="0">To /home/asha/git-practice/pr/server.git
+ * [new branch]      add-footer -&gt; add-footer
+branch &#x27;add-footer&#x27; set up to track &#x27;origin/add-footer&#x27;.</pre></div></div>
+<p>On GitHub, open your repo after this. You will see a button named Compare and pull request.</p>
+<h4>What the PR will show</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git diff</span> --stat main...add-footer</code></pre><div class="out"><span>Output</span><pre tabindex="0"> index.html | 1 +
+ 1 file changed, 1 insertion(+)</pre></div></div>
+<h4>Keep your fork up to date</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git remote</span> add upstream https://github.com/OWNER/REPO.git
+<span class="k">git fetch</span> upstream
+<span class="k">git switch</span> main
+<span class="k">git merge</span> upstream/main</code></pre></div>
+<div class="try"><p><b>Try it:</b> The PR is merged. Delete the branch on the server.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git push</span> origin --delete add-footer</code></pre><div class="out"><span>Output</span><pre tabindex="0">To /home/asha/git-practice/pr/server.git
+ - [deleted]         add-footer</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="31"> I finished this lesson</label></article>
+<article id="l32"><div class="num" aria-hidden="true">32</div><h3>README and a free website</h3>
+<p class="hi" lang="hi">README project का परिचय है। GitHub Pages से आपकी site free में online हो जाती है।</p>
+<p><code>README.md</code> is the first thing people see on GitHub. Say what the project does, how to run it, and add a picture if you can. It uses Markdown: <code>#</code> makes a heading, <code>-</code> makes a list and <code>**text**</code> makes bold text.</p>
+<p>A <b>licence</b> tells others how they may use your code. MIT is a short and popular one. Without a licence, others do not get clear permission to use it.</p>
+<h4>Write a README</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q readme
+cd readme
+printf <span class="s">&#x27;# Tea Shop\n\nA small website for my tea shop.\n\n## How to run\n\n- Open `index.html` in a browser\n&#x27;</span> &gt; README.md
+<span class="k">git add</span> README.md
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add README&quot;</span>
+cat README.md</code></pre><div class="out"><span>Output</span><pre tabindex="0"># Tea Shop
+
+A small website for my tea shop.
+
+## How to run
+
+- Open `index.html` in a browser</pre></div></div>
+<p><b>Put a website online for free:</b> push a repo that has <code>index.html</code>. On GitHub, open Settings, then Pages. Under Branch choose <code>main</code> and <code>/ (root)</code>, then Save. After a few minutes your site is at <code>https://USERNAME.github.io/REPO/</code>.</p>
+<p>On a free account the repo must be public for this. Anyone can open the site, so keep private things out of it.</p>
+<div class="try"><p><b>Try it:</b> Add a heading named <code>Author</code> with your name to the README and commit it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>printf <span class="s">&#x27;\n## Author\n\nAsha Verma\n&#x27;</span> &gt;&gt; README.md
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Add author to README&quot;</span>
+<span class="k">git show</span> --stat --oneline</code></pre><div class="out"><span>Output</span><pre tabindex="0">eb6fc73 (HEAD -&gt; main) Add author to README
+ README.md | 4 ++++
+ 1 file changed, 4 insertions(+)</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="32"> I finished this lesson</label></article>
+<h2 class="part" id="part6"><small>Part 6</small>Next level</h2>
+<article id="l33"><div class="num" aria-hidden="true">33</div><h3>Rebase</h3>
+<p class="hi" lang="hi">Rebase आपके commits को main के सबसे नए commit के ऊपर रख देता है। History सीधी रहती है।</p>
+<p><code>git merge</code> joins two lines and keeps both. <code>git rebase</code> lifts your commits and puts them on top of the newest <code>main</code>. The history becomes one straight line.</p>
+<p><b>Golden rule:</b> rebase only your own branch that others are not using. Rebase makes new commits with new ids, and that causes trouble for people who have the old ones.</p>
+<h4>Your branch is behind main</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q rebase
+cd rebase
+echo <span class="s">&quot;Start&quot;</span> &gt; a.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Start&quot;</span>
+<span class="k">git switch</span> -q -c feature
+echo <span class="s">&quot;Feature&quot;</span> &gt; feature.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add feature&quot;</span>
+<span class="k">git switch</span> -q main
+echo <span class="s">&quot;Fix&quot;</span> &gt; fix.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Fix on main&quot;</span>
+<span class="k">git log</span> --oneline --graph --all</code></pre><div class="out"><span>Output</span><pre tabindex="0">* f17a36d (HEAD -&gt; main) Fix on main
+| * 458b9c5 (feature) Add feature
+|/  
+* 05a8139 Start</pre></div></div>
+<h4>Put the feature on top of main</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git switch</span> -q feature
+<span class="k">git rebase</span> -q main
+<span class="k">git log</span> --oneline --graph --all</code></pre><div class="out"><span>Output</span><pre tabindex="0">* bcb2bf2 (HEAD -&gt; feature) Add feature
+* f17a36d (main) Fix on main
+* 05a8139 Start</pre></div></div>
+<p>If there is a conflict, fix the file, run <code>git add</code>, then <code>git rebase --continue</code>. To cancel everything, run <code>git rebase --abort</code>.</p>
+<div class="try"><p><b>Try it:</b> Now merge <code>feature</code> into <code>main</code>. Why is it a fast-forward?</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git switch</span> -q main
+<span class="k">git merge</span> feature
+echo <span class="s">&quot;main had no extra commits, so it only moved forward&quot;</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">Updating f17a36d..bcb2bf2
+Fast-forward
+ feature.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 feature.txt
+main had no extra commits, so it only moved forward</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="33"> I finished this lesson</label></article>
+<article id="l34"><div class="num" aria-hidden="true">34</div><h3>Clean up commits</h3>
+<p class="hi" lang="hi">Share करने से पहले छोटे-छोटे commits को एक साफ़ commit में जोड़ सकते हैं।</p>
+<p><code>git rebase -i</code> lets you edit a list of your last commits. The <code>i</code> means interactive. Git opens the list in your editor.</p>
+<p>Change the word at the start of a line: <code>pick</code> keeps the commit, <code>reword</code> changes its message, <code>fixup</code> joins it to the commit above, and <code>drop</code> removes it. Then save and close.</p>
+<p>Do this only before you push.</p>
+<h4>Four commits, one is only a typo fix</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q squash
+cd squash
+echo <span class="s">&quot;Shop&quot;</span> &gt; shop.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Start shop&quot;</span>
+echo <span class="s">&quot;Crat page&quot;</span> &gt; cart.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add cart page&quot;</span>
+echo <span class="s">&quot;Cart page&quot;</span> &gt; cart.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;fix typo&quot;</span>
+echo <span class="s">&quot;Footer&quot;</span> &gt; footer.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add footer&quot;</span>
+<span class="k">git log</span> --oneline</code></pre><div class="out"><span>Output</span><pre tabindex="0">876f08e (HEAD -&gt; main) Add footer
+bb4f5a8 fix typo
+4f2ea08 Add cart page
+98fd9c0 Start shop</pre></div></div>
+<h4>Open the last three commits</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git rebase</span> -i HEAD~3</code></pre><div class="out"><span>Output</span><pre tabindex="0">Successfully rebased and updated refs/heads/main.</pre></div></div>
+<h4>The editor shows this list</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>pick 4f2ea08 Add cart page
+pick bb4f5a8 fix typo
+pick 876f08e Add footer</code></pre></div>
+<h4>Change it to this, then save and close</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>pick 4f2ea08 Add cart page
+fixup bb4f5a8 fix typo
+pick 876f08e Add footer</code></pre></div>
+<h4>The typo commit is now part of the cart commit</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git log</span> --oneline
+cat cart.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">193f5dc (HEAD -&gt; main) Add footer
+33e9f95 Add cart page
+98fd9c0 Start shop
+Cart page</pre></div></div>
+<div class="try"><p><b>Try it:</b> Join the last two commits into one without the editor. Use <code>git reset --soft</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git reset</span> --soft HEAD~2
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add cart page and footer&quot;</span>
+<span class="k">git log</span> --oneline</code></pre><div class="out"><span>Output</span><pre tabindex="0">5ce98db (HEAD -&gt; main) Add cart page and footer
+98fd9c0 Start shop</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="34"> I finished this lesson</label></article>
+<article id="l35"><div class="num" aria-hidden="true">35</div><h3>Copy one commit: cherry-pick</h3>
+<p class="hi" lang="hi">दूसरी branch से सिर्फ़ एक commit चाहिए, तो git cherry-pick।</p>
+<p><code>git cherry-pick</code> copies one commit onto your current branch. It is useful when an important fix is on another branch, but you do not want the rest of that branch.</p>
+<h4>Take only the fix</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q cherry
+cd cherry
+echo <span class="s">&quot;Price 100&quot;</span> &gt; price.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add price&quot;</span>
+<span class="k">git switch</span> -q -c experiment
+echo <span class="s">&quot;Test idea&quot;</span> &gt; idea.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Try an idea&quot;</span>
+echo <span class="s">&quot;Price 90&quot;</span> &gt; price.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Fix price&quot;</span>
+<span class="k">git switch</span> -q main
+<span class="k">git cherry-pick</span> experiment
+<span class="k">git log</span> --oneline
+ls</code></pre><div class="out"><span>Output</span><pre tabindex="0">[main e97cb38] Fix price
+ Date: Wed Dec 30 15:19:00 2026 +0530
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+e97cb38 (HEAD -&gt; main) Fix price
+205469a Add price
+price.txt</pre></div></div>
+<p>A branch name means its newest commit, so we got only <code>Fix price</code>. For any other commit, give its id. <code>idea.txt</code> did not come to <code>main</code>.</p>
+<div class="try"><p><b>Try it:</b> Copy the commit before the last one from <code>experiment</code> too.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git cherry-pick</span> experiment~1
+ls</code></pre><div class="out"><span>Output</span><pre tabindex="0">[main 7e3d2d7] Try an idea
+ Date: Wed Dec 30 15:18:00 2026 +0530
+ 1 file changed, 1 insertion(+)
+ create mode 100644 idea.txt
+idea.txt
+price.txt</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="35"> I finished this lesson</label></article>
+<article id="l36"><div class="num" aria-hidden="true">36</div><h3>Search the history</h3>
+<p class="hi" lang="hi">किसने कौन सी line कब लिखी, यह git blame बताता है। git grep से शब्द खोजिए।</p>
+<p><code>git blame</code> shows who last changed each line, and in which commit. <code>git grep</code> searches in the files of your project.</p>
+<p><code>git log -S&quot;text&quot;</code> finds the commits that added or removed some text. This is very useful for finding out when something changed.</p>
+<h4>Who wrote each line?</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q search
+cd search
+printf <span class="s">&#x27;Name: Tea Shop\nPhone: 11111\n&#x27;</span> &gt; info.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add shop info&quot;</span>
+printf <span class="s">&#x27;Name: Tea Shop\nPhone: 22222\n&#x27;</span> &gt; info.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Change phone&quot;</span> --author=<span class="s">&quot;Ravi &lt;ravi@example.com&gt;&quot;</span>
+<span class="k">git blame</span> --date=short info.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">^ab16818 (Asha Verma 2026-12-30 1) Name: Tea Shop
+fae45a45 (Ravi       2026-12-30 2) Phone: 22222</pre></div></div>
+<p>The <code>^</code> before an id means the very first commit of the project.</p>
+<h4>Find a word in the files</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git grep</span> -n <span class="s">&quot;Phone&quot;</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">info.txt:2:Phone: 22222</pre></div></div>
+<h4>When did 11111 come and go?</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git log</span> --oneline -S<span class="s">&quot;11111&quot;</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">fae45a4 (HEAD -&gt; main) Change phone
+ab16818 Add shop info</pre></div></div>
+<div class="try"><p><b>Try it:</b> Show the full history of <code>info.txt</code> with the changes, but only the last commit.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git log</span> -p -1 --format=%s -- info.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">Change phone
+
+diff --git a/info.txt b/info.txt
+index 744814c..3385e01 100644
+--- a/info.txt
++++ b/info.txt
+@@ -1,2 +1,2 @@
+ Name: Tea Shop
+-Phone: 11111
++Phone: 22222</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="36"> I finished this lesson</label></article>
+<article id="l37"><div class="num" aria-hidden="true">37</div><h3>Find a bug with bisect</h3>
+<p class="hi" lang="hi">100 commits में से bug वाला commit git bisect कुछ ही कदमों में खोज देता है।</p>
+<p>Something worked last week and is broken now. Which commit broke it? <code>git bisect</code> takes the middle commit and you say good or bad. Then it takes the middle of the rest. 100 commits need only about 7 checks.</p>
+<p>The loop below makes eight commits. The price becomes wrong in one of them.</p>
+<h4>Make eight commits with a hidden bug</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q bisect
+cd bisect
+echo <span class="s">&quot;50&quot;</span> &gt; price.txt
+for n in 1 2 3 4 5 6 7 8; do
+  if [ $n -eq 6 ]; then echo <span class="s">&quot;5&quot;</span> &gt; price.txt; fi
+  echo <span class="s">&quot;work $n&quot;</span> &gt;&gt; work.txt
+  git add .
+  git commit -q -m <span class="s">&quot;Step $n&quot;</span>
+done
+<span class="k">git log</span> --oneline
+cat price.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">2ab56f3 (HEAD -&gt; main) Step 8
+de46db1 Step 7
+4a55007 Step 6
+63d285c Step 5
+23376c3 Step 4
+29e8ebf Step 3
+27d658d Step 2
+73ae771 Step 1
+5</pre></div></div>
+<h4>Start the search</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git bisect</span> start
+<span class="k">git bisect</span> bad
+<span class="k">git bisect</span> good HEAD~7
+cat price.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">status: waiting for both good and bad commits
+status: waiting for good commit(s), bad commit known
+Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[23376c309f39a73c693988f30637642eaa96d289] Step 4
+50</pre></div></div>
+<p>The first commit was good and the last one is bad. Git has moved to a commit in the middle. The price is 50 here, so this commit is good.</p>
+<h4>Answer until Git finds it</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git bisect</span> good
+cat price.txt
+<span class="k">git bisect</span> bad
+cat price.txt
+<span class="k">git bisect</span> good</code></pre><div class="out"><span>Output</span><pre tabindex="0">Bisecting: 1 revision left to test after this (roughly 1 step)
+[4a55007a8092918ee1dffcdd89e00751072983b8] Step 6
+5
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[63d285c2d1a6b7b75228f6391c31da5d39842cdc] Step 5
+50
+4a55007a8092918ee1dffcdd89e00751072983b8 is the first bad commit
+commit 4a55007a8092918ee1dffcdd89e00751072983b8
+Author: Asha Verma &lt;asha@example.com&gt;
+Date:   Wed Dec 30 15:44:00 2026 +0530
+
+    Step 6
+
+ price.txt | 2 +-
+ work.txt  | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)</pre></div></div>
+<p>Good, then bad, then good. After three checks Git names the first bad commit: <code>Step 6</code>. End the search to go back to your branch.</p>
+<h4>End the search</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git bisect</span> reset</code></pre><div class="out"><span>Output</span><pre tabindex="0">Previous HEAD position was 63d285c Step 5
+Switched to branch &#x27;main&#x27;</pre></div></div>
+<div class="try"><p><b>Try it:</b> Let Git do all the checks itself. <code>git bisect run</code> needs a command that succeeds when the commit is good.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git bisect</span> start HEAD HEAD~7
+<span class="k">git bisect</span> run grep -q 50 price.txt
+<span class="k">git bisect</span> reset</code></pre><div class="out"><span>Output</span><pre tabindex="0">Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[23376c309f39a73c693988f30637642eaa96d289] Step 4
+running &#x27;grep&#x27; &#x27;-q&#x27; &#x27;50&#x27; &#x27;price.txt&#x27;
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[4a55007a8092918ee1dffcdd89e00751072983b8] Step 6
+running &#x27;grep&#x27; &#x27;-q&#x27; &#x27;50&#x27; &#x27;price.txt&#x27;
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[63d285c2d1a6b7b75228f6391c31da5d39842cdc] Step 5
+running &#x27;grep&#x27; &#x27;-q&#x27; &#x27;50&#x27; &#x27;price.txt&#x27;
+4a55007a8092918ee1dffcdd89e00751072983b8 is the first bad commit
+commit 4a55007a8092918ee1dffcdd89e00751072983b8
+Author: Asha Verma &lt;asha@example.com&gt;
+Date:   Wed Dec 30 15:44:00 2026 +0530
+
+    Step 6
+
+ price.txt | 2 +-
+ work.txt  | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+bisect found first bad commit
+Previous HEAD position was 63d285c Step 5
+Switched to branch &#x27;main&#x27;</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="37"> I finished this lesson</label></article>
+<article id="l38"><div class="num" aria-hidden="true">38</div><h3>Shortcuts and hooks</h3>
+<p class="hi" lang="hi">Alias से छोटा command बनाइए। Hook वह script है जो commit से पहले अपने-आप चलता है।</p>
+<p>An <b>alias</b> is your own short name for a long command.</p>
+<p>A <b>hook</b> is a script in the folder <code>.git/hooks</code>. Git runs it at a certain time. A <code>pre-commit</code> hook runs before each commit. If it ends with an error, the commit stops.</p>
+<p>Hooks are not copied by clone or push. Each person sets up their own.</p>
+<h4>Make a short command</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git config</span> --global alias.lg <span class="s">&quot;log --oneline --graph --all&quot;</span>
+mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q hooks
+cd hooks
+echo <span class="s">&quot;Hi&quot;</span> &gt; hi.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Say hi&quot;</span>
+<span class="k">git lg</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">* 1e267a7 (HEAD -&gt; main) Say hi</pre></div></div>
+<h4>Stop a commit that has a password in it</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>echo <span class="s">&#x27;#!/bin/sh&#x27;</span> &gt; .git/hooks/pre-commit
+echo <span class="s">&#x27;if git diff --staged | grep -qi &quot;password&quot;; then&#x27;</span> &gt;&gt; .git/hooks/pre-commit
+echo <span class="s">&#x27;  echo &quot;Stop: a password is in this commit&quot;&#x27;</span> &gt;&gt; .git/hooks/pre-commit
+echo <span class="s">&#x27;  exit 1&#x27;</span> &gt;&gt; .git/hooks/pre-commit
+echo <span class="s">&#x27;fi&#x27;</span> &gt;&gt; .git/hooks/pre-commit
+chmod +x .git/hooks/pre-commit
+echo <span class="s">&quot;password=1234&quot;</span> &gt; secret.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -m <span class="s">&quot;Add settings&quot;</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">Stop: a password is in this commit</pre></div></div>
+<p>The commit was not made. This check is simple and can miss things, so still read your changes with <code>git diff --staged</code>.</p>
+<div class="try"><p><b>Try it:</b> Make an alias <code>last</code> that shows the last commit in one line, and use it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git config</span> --global alias.last <span class="s">&quot;log -1 --oneline&quot;</span>
+<span class="k">git last</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">1e267a7 (HEAD -&gt; main) Say hi</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="38"> I finished this lesson</label></article>
+<article id="l39"><div class="num" aria-hidden="true">39</div><h3>How Git works inside</h3>
+<p class="hi" lang="hi">Git हर file और commit को एक id के साथ रखता है। Branch बस एक commit का नाम है।</p>
+<p>Git stores three main kinds of objects. A <b>blob</b> is the content of a file. A <b>tree</b> is a list of files in a folder. A <b>commit</b> points to one tree, to its parent commit, and has your name and message.</p>
+<p>Each object has an id made from its content. If one letter changes, the id changes. This is how Git can tell if something was damaged.</p>
+<p>A branch is only a small note that says which commit is the newest. That is why making a branch is so fast.</p>
+<h4>Look inside a commit</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q inside
+cd inside
+echo <span class="s">&quot;Hello&quot;</span> &gt; hello.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add hello&quot;</span>
+<span class="k">git cat-file</span> -p HEAD</code></pre><div class="out"><span>Output</span><pre tabindex="0">tree 8c3c7fbcd903744b20fd7567a1fcefa99133b5bc
+author Asha Verma &lt;asha@example.com&gt; 1798627260 +0530
+committer Asha Verma &lt;asha@example.com&gt; 1798627260 +0530
+
+Add hello</pre></div></div>
+<h4>Look at its tree and its file</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git cat-file</span> -p <span class="s">&quot;HEAD^{tree}&quot;</span>
+<span class="k">git cat-file</span> -p HEAD:hello.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">100644 blob e965047ad7c57865823c7d992b1d046ea66edf78    hello.txt
+Hello</pre></div></div>
+<h4>A branch is just an id</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git rev-parse</span> main
+cat .git/refs/heads/main</code></pre><div class="out"><span>Output</span><pre tabindex="0">38119396998de5364bf4d160cf9e015e3114adf9
+38119396998de5364bf4d160cf9e015e3114adf9</pre></div></div>
+<div class="try"><p><b>Try it:</b> What kind of object is <code>HEAD:hello.txt</code>? Ask Git.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git cat-file</span> -t HEAD:hello.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">blob</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="39"> I finished this lesson</label></article>
+<article id="l40"><div class="num" aria-hidden="true">40</div><h3>Work safely in a team</h3>
+<p class="hi" lang="hi">Password कभी commit न करें। गलती से हो जाए तो सबसे पहले password बदलिए।</p>
+<p><b>A simple way to work:</b> keep <code>main</code> always working. Make a small branch for each job. Pull often. Open a pull request. Let another person read it. Merge, then delete the branch.</p>
+<p><b>If you pushed a password or key:</b> change it at once on the website it belongs to. Deleting the file is not enough, because the old commit still has it, and others may have copied it already.</p>
+<p><b>If you must push a rebased branch of your own,</b> use <code>git push --force-with-lease</code>. It stops if someone else has pushed new work that you have not seen. Never do it on <code>main</code>.</p>
+<p><b>Line endings:</b> Windows and Mac or Linux end a line in different ways. A <code>.gitattributes</code> file keeps them the same for all.</p>
+<h4>Same line endings for all</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice
+cd ~/git-practice
+<span class="k">git init</span> -q team
+cd team
+echo <span class="s">&quot;* text=auto&quot;</span> &gt; .gitattributes
+echo <span class="s">&quot;Hello&quot;</span> &gt; hello.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Set line endings&quot;</span>
+<span class="k">git check-attr</span> text hello.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">hello.txt: text: auto</pre></div></div>
+<p><b>GitHub Actions</b> can check your project on every push. Save this file as <code>.github/workflows/check.yml</code>. It fails if <code>index.html</code> is missing.</p>
+<h4>A small automatic check</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>name: Check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: test -f index.html</code></pre></div>
+<div class="try"><p><b>Try it:</b> Did anyone ever commit a file named <code>.env</code> in this repo? Search all branches.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git log</span> --all --oneline -- .env
+echo <span class="s">&quot;No lines above means it was never committed&quot;</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">No lines above means it was never committed</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="40"> I finished this lesson</label></article>
+<h2 class="part" id="part7"><small>Part 7</small>Build projects</h2>
+<article id="l41"><div class="num" aria-hidden="true">41</div><h3>Project: a website with versions</h3>
+<p class="hi" lang="hi">अब तक सीखी चीज़ें जोड़कर एक छोटी website बनाइए: branch, merge, tag और push।</p>
+<p>You will build a small website the way real teams do. You start it, add a page on a branch, merge it, release version 1.0 and send it to a server.</p>
+<h4>Step 1: start the project</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice/project1
+cd ~/git-practice/project1
+<span class="k">git init</span> -q --bare server.git
+<span class="k">git init</span> -q website
+cd website
+echo <span class="s">&quot;&lt;h1&gt;Asha Tea Shop&lt;/h1&gt;&quot;</span> &gt; index.html
+printf <span class="s">&#x27;.env\n*.log\n&#x27;</span> &gt; .gitignore
+printf <span class="s">&#x27;# Tea Shop\n\nWebsite of my tea shop.\n&#x27;</span> &gt; README.md
+<span class="k">git add</span> .
+<span class="k">git commit</span> -m <span class="s">&quot;Start tea shop website&quot;</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">[main (root-commit) 0586540] Start tea shop website
+ 3 files changed, 6 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 README.md
+ create mode 100644 index.html</pre></div></div>
+<h4>Step 2: build a menu page on a branch</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git switch</span> -q -c menu-page
+echo <span class="s">&quot;&lt;h1&gt;Menu&lt;/h1&gt;&quot;</span> &gt; menu.html
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add menu page&quot;</span>
+echo <span class="s">&quot;&lt;p&gt;Tea 10, Coffee 20&lt;/p&gt;&quot;</span> &gt;&gt; menu.html
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Add prices to menu&quot;</span>
+<span class="k">git diff</span> --stat main</code></pre><div class="out"><span>Output</span><pre tabindex="0"> menu.html | 2 ++
+ 1 file changed, 2 insertions(+)</pre></div></div>
+<h4>Step 3: merge and clean up</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git switch</span> -q main
+<span class="k">git merge</span> --no-ff --no-edit menu-page
+<span class="k">git branch</span> -d menu-page</code></pre><div class="out"><span>Output</span><pre tabindex="0">Merge made by the &#x27;ort&#x27; strategy.
+ menu.html | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 menu.html
+Deleted branch menu-page (was c331b7d).</pre></div></div>
+<p><code>--no-ff</code> makes a merge commit even when a fast-forward is possible. So the history shows that these two commits were one job.</p>
+<h4>Step 4: release and push</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git tag</span> -a v1.0 -m <span class="s">&quot;First version&quot;</span>
+<span class="k">git remote</span> add origin ../server.git
+<span class="k">git push</span> -q -u origin main
+<span class="k">git push</span> -q origin v1.0
+<span class="k">git log</span> --oneline --graph</code></pre><div class="out"><span>Output</span><pre tabindex="0">*   7ee3610 (HEAD -&gt; main, tag: v1.0, origin/main) Merge branch &#x27;menu-page&#x27;
+|\  
+| * c331b7d Add prices to menu
+| * db503cb Add menu page
+|/  
+* 0586540 Start tea shop website</pre></div></div>
+<p>To put it on the internet, make an empty repo on GitHub. Set its address with <code>git remote set-url origin</code> and push again. Then turn on GitHub Pages as in lesson 32.</p>
+<div class="try"><p><b>Try it:</b> A customer finds a wrong price. Fix coffee to 25 on a branch, merge it and release <code>v1.1</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git switch</span> -q -c fix-coffee
+printf <span class="s">&#x27;&lt;h1&gt;Menu&lt;/h1&gt;\n&lt;p&gt;Tea 10, Coffee 25&lt;/p&gt;\n&#x27;</span> &gt; menu.html
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Fix coffee price&quot;</span>
+<span class="k">git switch</span> -q main
+<span class="k">git merge</span> -q fix-coffee
+<span class="k">git branch</span> -q -d fix-coffee
+<span class="k">git tag</span> -a v1.1 -m <span class="s">&quot;Correct coffee price&quot;</span>
+<span class="k">git push</span> -q origin main v1.1
+<span class="k">git log</span> --oneline v1.0..v1.1</code></pre><div class="out"><span>Output</span><pre tabindex="0">9ed3fcf (HEAD -&gt; main, tag: v1.1, origin/main) Fix coffee price</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="41"> I finished this lesson</label></article>
+<article id="l42"><div class="num" aria-hidden="true">42</div><h3>Project: two friends, one recipe book</h3>
+<p class="hi" lang="hi">दो लोग एक ही file पर काम करते हैं, conflict आता है, और वे उसे मिलकर ठीक करते हैं।</p>
+<p>This project is real team work on one computer. Asha and Ravi share a server. Both change the same line, so there is a conflict, and Ravi fixes it.</p>
+<h4>Step 1: set up the team</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>mkdir -p ~/git-practice/project2
+cd ~/git-practice/project2
+<span class="k">git init</span> -q --bare server.git
+<span class="k">git clone</span> -q server.git asha 2&gt;/dev/null
+cd asha
+printf <span class="s">&#x27;Tea recipe\nSugar: 1 spoon\nMilk: half cup\n&#x27;</span> &gt; tea.txt
+<span class="k">git add</span> .
+<span class="k">git commit</span> -q -m <span class="s">&quot;Add tea recipe&quot;</span>
+<span class="k">git push</span> -q origin main
+cd ..
+<span class="k">git clone</span> -q server.git ravi
+cd ravi
+<span class="k">git config</span> user.name <span class="s">&quot;Ravi Kumar&quot;</span>
+<span class="k">git config</span> user.email <span class="s">&quot;ravi@example.com&quot;</span>
+<span class="k">git log</span> --oneline</code></pre><div class="out"><span>Output</span><pre tabindex="0">65b87f9 (HEAD -&gt; main, origin/main, origin/HEAD) Add tea recipe</pre></div></div>
+<p>Without <code>--global</code>, a setting is only for this one repo. So commits made in this folder are by Ravi.</p>
+<h4>Step 2: both change the sugar line</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>cd ../asha
+printf <span class="s">&#x27;Tea recipe\nSugar: 2 spoons\nMilk: half cup\n&#x27;</span> &gt; tea.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Make tea sweeter&quot;</span>
+<span class="k">git push</span> -q
+cd ../ravi
+printf <span class="s">&#x27;Tea recipe\nSugar: none\nMilk: half cup\n&#x27;</span> &gt; tea.txt
+<span class="k">git commit</span> -q -a -m <span class="s">&quot;Make tea without sugar&quot;</span>
+<span class="k">git pull</span> --no-rebase</code></pre><div class="out"><span>Output</span><pre tabindex="0">From /home/asha/git-practice/project2/server
+   65b87f9..e8e576a  main       -&gt; origin/main
+Auto-merging tea.txt
+CONFLICT (content): Merge conflict in tea.txt
+Automatic merge failed; fix conflicts and then commit the result.</pre></div></div>
+<h4>Step 3: Ravi looks at the conflict</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>cat tea.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">Tea recipe
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Sugar: none
+=======
+Sugar: 2 spoons
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; e8e576afcf254a07ce7e9908e5169b5872dc0fd0
+Milk: half cup</pre></div></div>
+<h4>Step 4: they talk, choose and push</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>printf <span class="s">&#x27;Tea recipe\nSugar: 1 spoon, or none\nMilk: half cup\n&#x27;</span> &gt; tea.txt
+<span class="k">git add</span> tea.txt
+<span class="k">git commit</span> -q -m <span class="s">&quot;Merge sugar choices&quot;</span>
+<span class="k">git push</span> -q
+<span class="k">git log</span> --graph --format=<span class="s">&quot;%h %an: %s&quot;</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">*   20e1bb8 Ravi Kumar: Merge sugar choices
+|\  
+| * e8e576a Asha Verma: Make tea sweeter
+* | d658662 Ravi Kumar: Make tea without sugar
+|/  
+* 65b87f9 Asha Verma: Add tea recipe</pre></div></div>
+<h4>Step 5: Asha gets the final recipe</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>cd ../asha
+<span class="k">git pull</span> -q
+cat tea.txt</code></pre><div class="out"><span>Output</span><pre tabindex="0">Tea recipe
+Sugar: 1 spoon, or none
+Milk: half cup</pre></div></div>
+<div class="try"><p><b>Try it:</b> How many commits did each person make? Use <code>git shortlog</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">git shortlog</span> -s -n HEAD</code></pre><div class="out"><span>Output</span><pre tabindex="0">     2  Asha Verma
+     2  Ravi Kumar</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="42"> I finished this lesson</label></article>
+<section class="next">
+<h2 class="part">What to learn next</h2>
+<p>You now know the core of Git. Use it in every project from today, even a small one. Then pick one direction:</p>
+<ul>
+<li><b>Your own site online:</b> push your HTML and CSS practice to GitHub and turn on GitHub Pages</li>
+<li><b>Open source:</b> find a project you use, fix a small mistake in its text and open a pull request</li>
+<li><b>Automatic checks:</b> GitHub Actions, to test your code on every push</li>
+<li><b>Large projects:</b> git worktree, submodules and Git LFS for big files</li>
+</ul>
+<p>The free official book Pro Git is at <a href="https://git-scm.com/book">git-scm.com</a>.</p>
+</section>
+</main>
+</div>
+</div>
+<script>
+(function(){
+  var KEY='git-course-done',done={};
+  try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  var boxes=document.querySelectorAll('.done input');
+  function show(){
+    var c=0;boxes.forEach(function(b){if(b.checked)c++});
+    document.getElementById('prog').value=c;
+    document.getElementById('count').textContent=c+' / '+boxes.length;
+  }
+  boxes.forEach(function(b){
+    b.checked=!!done[b.dataset.n];
+    b.addEventListener('change',function(){
+      done[b.dataset.n]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+      show();
+    });
+  });
+  show();
+  var small=window.matchMedia('(max-width:959px)').matches,menu=document.getElementById('menu');
+  if(small){
+    menu.open=false;
+    menu.addEventListener('click',function(e){if(e.target.tagName==='A')setTimeout(function(){menu.open=false;var t=document.querySelector(e.target.getAttribute('href'));if(t)t.scrollIntoView()},0)});
+  }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var code=btn.parentNode.querySelector('code');
+      function say(t){btn.textContent=t;setTimeout(function(){btn.textContent='Copy'},1500)}
+      function pick(){var r=document.createRange();r.selectNodeContents(code);var s=getSelection();s.removeAllRanges();s.addRange(r);say('Selected')}
+      if(navigator.clipboard)navigator.clipboard.writeText(code.textContent).then(function(){say('Copied')},pick);else pick();
+    });
+  });
+})();
+</script>
+</body>
+</html>
