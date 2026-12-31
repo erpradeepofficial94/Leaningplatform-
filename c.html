@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C Full Course for Beginners</title>
+<meta name="description" content="Learn C from zero in simple English with Hindi notes. 43 lessons with examples, output and practice.">
+<style>
+:root{--bg:#f3f7f5;--card:#fff;--ink:#16302b;--soft:#4b635d;--line:#cfddd8;--acc:#0b6b57;--mark:#f2b632;--code:#12241f;--tint:#e3efea}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a17;--card:#152520;--ink:#e3eeea;--soft:#a3b8b1;--line:#2b4039;--acc:#6fd3b8;--mark:#f2b632;--code:#091210;--tint:#1c312a}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:15px}
+.bar a{font-weight:700;text-decoration:none;padding:8px 0;white-space:nowrap}
+.bar progress{flex:1;min-width:40px;height:8px;accent-color:var(--acc)}
+.bar span{white-space:nowrap}
+.wrap{max-width:1120px;margin:auto;padding:0 16px 64px}
+header{padding:40px 0 24px;max-width:680px}
+h1{font-size:clamp(2.1rem,8vw,3.4rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+header p{margin:0 0 10px;color:var(--soft)}
+nav{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 16px}
+nav summary{font-weight:700;padding:12px 0;cursor:pointer}
+nav h3{font-size:.95rem;margin:14px 0 2px}
+nav ol{margin:0 0 10px;padding-left:2em;color:var(--soft)}
+nav li a{display:block;padding:5px 0;text-decoration:none}
+nav li a:hover{text-decoration:underline}
+main{min-width:0;max-width:720px}
+.part{font-size:1.9rem;line-height:1.2;margin:56px 0 8px;padding-top:16px;border-top:4px solid var(--mark)}
+.part small{display:block;font-size:.95rem;font-weight:600;color:var(--soft)}
+article{position:relative;padding:28px 0 24px;border-bottom:1px solid var(--line)}
+article h3{font-size:1.45rem;line-height:1.25;margin:0 0 8px;padding-left:46px;min-height:34px;display:flex;align-items:center}
+.num{position:absolute;left:0;top:28px;width:34px;height:34px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:700;display:grid;place-items:center}
+.hi{background:var(--tint);border-radius:8px;padding:10px 14px;margin:12px 0}
+article p{margin:10px 0}
+h4{margin:20px 0 6px;font-size:1rem}
+p code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:.9em;white-space:pre-wrap;overflow-wrap:anywhere}
+pre,code{font-family:ui-monospace,Consolas,Menlo,"Roboto Mono",monospace}
+.ex{position:relative;border-radius:10px;overflow:hidden;background:var(--code);border:1px solid var(--line)}
+.ex pre{margin:0;overflow-x:auto;font-size:14px;line-height:1.6}
+.code{padding:44px 16px 16px;color:#e6f0ec}
+.k{color:#7fd6bd}.s{color:#f5cb6b}.c{color:#93aaa2}.n{color:#f4a58a}
+.copy{position:absolute;top:0;right:0;min-height:40px;min-width:64px;padding:0 14px;background:none;border:0;color:#cfe2db;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.copy:hover{color:#fff;text-decoration:underline}
+.out{background:var(--card);padding:10px 16px 14px}
+.out span{font-size:13px;font-weight:600;color:var(--soft)}
+.try{margin:22px 0 10px;padding:4px 16px 12px;border:1px dashed var(--acc);border-radius:10px}
+.try summary{cursor:pointer;color:var(--acc);font-weight:600;padding:8px 0}
+.done{display:inline-flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--acc)}
+.next{padding-top:8px}
+.next li{margin:6px 0}
+@media (min-width:960px){.cols{display:grid;grid-template-columns:290px 1fr;gap:56px;align-items:start}nav{position:sticky;top:72px;max-height:calc(100vh - 90px);overflow:auto}.part:first-child{margin-top:0}}
+@media print{.bar,nav,.copy,.done{display:none}}
+</style>
+</head>
+<body id="top">
+<div class="bar"><a href="index.html">Home</a><progress id="prog" max="43" value="0" aria-label="Lessons finished"></progress><span id="count">0 / 43</span></div>
+<div class="wrap">
+<header>
+<h1>Learn C from zero</h1>
+<p>43 short lessons in simple English. Each one has an example, its output and a practice question.</p>
+<p lang="hi">हर lesson की शुरुआत में हिंदी में एक आसान line है। रोज़ एक या दो lesson कीजिए और code खुद लिखकर चलाइए।</p>
+</header>
+<div class="cols">
+<nav aria-label="Lessons"><details id="menu" open><summary>All lessons</summary>
+<h3>Start here</h3><ol start="1">
+<li><a href="#l1">What is C?</a></li>
+<li><a href="#l2">Install a compiler and run</a></li>
+<li><a href="#l3">Your first program, line by line</a></li>
+<li><a href="#l4">Print with printf</a></li>
+<li><a href="#l5">Variables and data types</a></li>
+<li><a href="#l6">Sizes and limits of numbers</a></li>
+<li><a href="#l7">Take input with scanf</a></li>
+</ol>
+<h3>Operators and decisions</h3><ol start="8">
+<li><a href="#l8">Math operators</a></li>
+<li><a href="#l9">Compare and combine</a></li>
+<li><a href="#l10">if, else if, else</a></li>
+<li><a href="#l11">switch</a></li>
+<li><a href="#l12">Constants</a></li>
+</ol>
+<h3>Loops</h3><ol start="13">
+<li><a href="#l13">while and do while</a></li>
+<li><a href="#l14">for loop</a></li>
+<li><a href="#l15">break and continue</a></li>
+<li><a href="#l16">Loops inside loops</a></li>
+</ol>
+<h3>Functions</h3><ol start="17">
+<li><a href="#l17">Make a function</a></li>
+<li><a href="#l18">Prototypes and copies</a></li>
+<li><a href="#l19">Scope and static</a></li>
+<li><a href="#l20">Recursion</a></li>
+</ol>
+<h3>Arrays and strings</h3><ol start="21">
+<li><a href="#l21">Arrays</a></li>
+<li><a href="#l22">Tables: 2D arrays</a></li>
+<li><a href="#l23">Strings</a></li>
+<li><a href="#l24">String functions</a></li>
+<li><a href="#l25">Search and sort</a></li>
+</ol>
+<h3>Pointers and memory</h3><ol start="26">
+<li><a href="#l26">Pointers</a></li>
+<li><a href="#l27">Pointers and functions</a></li>
+<li><a href="#l28">Pointers and arrays</a></li>
+<li><a href="#l29">Ask for memory: malloc and free</a></li>
+<li><a href="#l30">Grow memory with realloc</a></li>
+<li><a href="#l31">Find memory bugs</a></li>
+</ol>
+<h3>Structs and files</h3><ol start="32">
+<li><a href="#l32">struct: keep related data together</a></li>
+<li><a href="#l33">Pointers to structs</a></li>
+<li><a href="#l34">enum and union</a></li>
+<li><a href="#l35">Linked list</a></li>
+<li><a href="#l36">Read and write files</a></li>
+</ol>
+<h3>Next level</h3><ol start="37">
+<li><a href="#l37">Handle errors</a></li>
+<li><a href="#l38">The preprocessor and macros</a></li>
+<li><a href="#l39">Many files, one program</a></li>
+<li><a href="#l40">Function pointers and qsort</a></li>
+<li><a href="#l41">Work with bits</a></li>
+</ol>
+<h3>Build projects</h3><ol start="42">
+<li><a href="#l42">Project: ATM menu</a></li>
+<li><a href="#l43">Project: student records</a></li>
+</ol>
+</details></nav>
+<main>
+<h2 class="part" id="part1"><small>Part 1</small>Start here</h2>
+<article id="l1"><div class="num" aria-hidden="true">1</div><h3>What is C?</h3>
+<p class="hi" lang="hi">C एक पुरानी, तेज़ और बहुत काम की language है। इसे सीखने से computer अंदर से समझ आता है।</p>
+<p>C was made around 1972 by Dennis Ritchie. It is still used today in operating systems such as Linux, in small devices, in games and inside other languages. The main version of Python is written in C.</p>
+<p>You write C in a text file. A tool called a <b>compiler</b> turns that file into a program the computer can run. Python reads your code while it runs, but C is changed into a program first. This is one reason why C is so fast.</p>
+<p>C is a small language. It does not hide much from you, so you must be careful. This course shows you the safe way from the start.</p>
+<h4>A complete C program</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    printf(<span class="s">&quot;Hello from C\n&quot;</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Hello from C</pre></div></div>
+<p>Do not worry about each word now. Lesson 3 explains every line.</p>
+<div class="try"><p><b>Try it:</b> Which tool turns your C file into a program?</p><details><summary>Show answer</summary><p>The <b>compiler</b>. In this course we use one called <code>gcc</code>. The next lesson shows how to install it.</p></details></div>
+<label class="done"><input type="checkbox" data-n="1"> I finished this lesson</label></article>
+<article id="l2"><div class="num" aria-hidden="true">2</div><h3>Install a compiler and run</h3>
+<p class="hi" lang="hi">पहले compiler install कीजिए। फिर दो काम: compile करना और run करना।</p>
+<p><b>Windows:</b> install MSYS2 from msys2.org. Open the app named MSYS2 UCRT64 and run <code>pacman -S mingw-w64-ucrt-x86_64-gcc</code>.</p>
+<p><b>Mac:</b> open Terminal and run <code>xcode-select --install</code>.</p>
+<p><b>Linux (Ubuntu or Debian):</b> run <code>sudo apt install build-essential</code>.</p>
+<p><b>Android phone:</b> install the free app Termux and run <code>pkg install clang nano</code>. If <code>gcc</code> is not found there, type <code>clang</code> in its place.</p>
+<p>You can also start with an online C compiler in your browser. Then you only paste the code and press Run.</p>
+<h4>Step 1: save this in a file named hello.c</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    printf(<span class="s">&quot;It works!\n&quot;</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre></div>
+<h4>Step 2: compile and run it</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">gcc</span> -Wall hello.c -o hello
+<span class="k">./hello</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">It works!</pre></div></div>
+<p><code>-o hello</code> gives the program its name. <code>-Wall</code> asks the compiler to warn you about common mistakes. Always use it.</p>
+<p>If you change the code, compile again. The old program does not change by itself.</p>
+<div class="try"><p><b>Try it:</b> Compile a file named <code>age.c</code> into a program named <code>age</code>. Which command do you type?</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">gcc</span> -Wall age.c -o age</code></pre></div><p>Then run it with <code>./age</code>.</p></details></div>
+<label class="done"><input type="checkbox" data-n="2"> I finished this lesson</label></article>
+<article id="l3"><div class="num" aria-hidden="true">3</div><h3>Your first program, line by line</h3>
+<p class="hi" lang="hi">हर C program main से शुरू होता है, और हर statement के अंत में semicolon ; लगता है।</p>
+<p><code>#include &lt;stdio.h&gt;</code> brings in ready tools for printing and reading. The name means standard input and output.</p>
+<p><code>int main(void)</code> is where the program starts. Everything between <code>{</code> and <code>}</code> belongs to it.</p>
+<p><code>return 0;</code> tells the computer that the program finished without a problem.</p>
+<p>Text after <code>//</code> is a comment. It is for people, and the compiler skips it. Use <code>/* */</code> for a long comment.</p>
+<h4>Read the comments</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>          <span class="c">// tools for printing</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {            <span class="c">// the program starts here</span>
+    printf(<span class="s">&quot;Line one\n&quot;</span>);   <span class="c">// each statement ends with ;</span>
+    printf(<span class="s">&quot;Line two\n&quot;</span>);
+    <span class="c">/* This comment
+       has two lines. */</span>
+    <span class="k">return</span> <span class="n">0</span>;               <span class="c">// 0 means all is well</span>
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Line one
+Line two</pre></div></div>
+<h4>What if you forget the semicolon?</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    printf(<span class="s">&quot;Hi\n&quot;</span>)
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre></div><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">gcc</span> oops.c -o oops</code></pre><div class="out"><span>Output</span><pre tabindex="0">oops.c: In function ‘main’:
+oops.c:4:19: error: expected ‘;’ before ‘return’
+    4 |     printf(&quot;Hi\n&quot;)
+      |                   ^
+      |                   ;
+    5 |     return 0;
+      |     ~~~~~~         </pre></div></div>
+<p>Read an error from the top. <code>oops.c:4</code> means line 4 of the file. The message says that a <code>;</code> is expected there.</p>
+<div class="try"><p><b>Try it:</b> Print your name on one line and your city on the next line.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    printf(<span class="s">&quot;Asha\n&quot;</span>);
+    printf(<span class="s">&quot;Pune\n&quot;</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Asha
+Pune</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="3"> I finished this lesson</label></article>
+<article id="l4"><div class="num" aria-hidden="true">4</div><h3>Print with printf</h3>
+<p class="hi" lang="hi">printf screen पर लिखता है। \n से नई line शुरू होती है।</p>
+<p><code>printf</code> does not start a new line by itself. You write <code>\n</code> where you want one.</p>
+<p>Some characters need a backslash: <code>\n</code> is a new line, <code>\t</code> is a tab space, <code>\&quot;</code> is a double quote and <code>\\</code> is one backslash. To print a percent sign, write <code>%%</code>.</p>
+<h4>Special characters</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    printf(<span class="s">&quot;One &quot;</span>);
+    printf(<span class="s">&quot;line\n&quot;</span>);
+    printf(<span class="s">&quot;Name\tMarks\n&quot;</span>);
+    printf(<span class="s">&quot;Ravi\t80\n&quot;</span>);
+    printf(<span class="s">&quot;She said \&quot;Hello\&quot;\n&quot;</span>);
+    printf(<span class="s">&quot;Battery: 50%%\n&quot;</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">One line
+Name	Marks
+Ravi	80
+She said &quot;Hello&quot;
+Battery: 50%</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print this small box with three <code>printf</code> lines: a row of 5 stars, a star with 3 spaces and a star, and a row of 5 stars.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    printf(<span class="s">&quot;*****\n&quot;</span>);
+    printf(<span class="s">&quot;*   *\n&quot;</span>);
+    printf(<span class="s">&quot;*****\n&quot;</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">*****
+*   *
+*****</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="4"> I finished this lesson</label></article>
+<article id="l5"><div class="num" aria-hidden="true">5</div><h3>Variables and data types</h3>
+<p class="hi" lang="hi">Variable एक डिब्बा है जिसमें value रहती है। C में पहले बताना पड़ता है कि डिब्बा किस type का है।</p>
+<p>You write the type first, then the name. <code>int</code> holds whole numbers. <code>double</code> holds numbers with a decimal point. <code>char</code> holds one character in single quotes.</p>
+<p>To print a variable, put a <b>format specifier</b> in the text: <code>%d</code> for int, <code>%f</code> for double and <code>%c</code> for char. <code>%.2f</code> shows two digits after the point.</p>
+<h4>Make and print variables</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> age = <span class="n">19</span>;
+    <span class="k">double</span> price = <span class="n">49.5</span>;
+    <span class="k">char</span> grade = <span class="s">&#x27;A&#x27;</span>;
+
+    printf(<span class="s">&quot;Age: %d\n&quot;</span>, age);
+    printf(<span class="s">&quot;Price: %.2f\n&quot;</span>, price);
+    printf(<span class="s">&quot;Grade: %c\n&quot;</span>, grade);
+
+    age = <span class="n">20</span>;                       <span class="c">// change the value</span>
+    printf(<span class="s">&quot;Next year: %d\n&quot;</span>, age);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Age: 19
+Price: 49.50
+Grade: A
+Next year: 20</pre></div></div>
+<p>Give every variable a first value. A variable inside a function that has no value holds garbage, which means any random old data.</p>
+<div class="try"><p><b>Try it:</b> Store a height of 1.65 and print it with one digit after the point, then with two.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">double</span> height = <span class="n">1.65</span>;
+    printf(<span class="s">&quot;%.1f\n&quot;</span>, height);
+    printf(<span class="s">&quot;%.2f\n&quot;</span>, height);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">1.6
+1.65</pre></div></div><p>You may expect 1.7 on the first line. A computer stores most decimal numbers only approximately, and here the stored value is a tiny bit less than 1.65, so it is rounded down.</p></details></div>
+<label class="done"><input type="checkbox" data-n="5"> I finished this lesson</label></article>
+<article id="l6"><div class="num" aria-hidden="true">6</div><h3>Sizes and limits of numbers</h3>
+<p class="hi" lang="hi">हर type की एक limit होती है। बहुत बड़ी संख्या के लिए long long लीजिए।</p>
+<p>Each type uses a fixed number of bytes, so it can only hold numbers up to a limit. <code>sizeof</code> tells you the number of bytes. The file <code>limits.h</code> has the limits.</p>
+<p>Use <code>long long</code> with <code>%lld</code> for very big whole numbers. Use <code>unsigned int</code> with <code>%u</code> for numbers that are never negative. The result of <code>sizeof</code> is printed with <code>%zu</code>.</p>
+<h4>See the sizes</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;limits.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    printf(<span class="s">&quot;char: %zu byte\n&quot;</span>, <span class="k">sizeof</span>(<span class="k">char</span>));
+    printf(<span class="s">&quot;int: %zu bytes\n&quot;</span>, <span class="k">sizeof</span>(<span class="k">int</span>));
+    printf(<span class="s">&quot;double: %zu bytes\n&quot;</span>, <span class="k">sizeof</span>(<span class="k">double</span>));
+    printf(<span class="s">&quot;long long: %zu bytes\n&quot;</span>, <span class="k">sizeof</span>(<span class="k">long</span> <span class="k">long</span>));
+    printf(<span class="s">&quot;Biggest int: %d\n&quot;</span>, INT_MAX);
+
+    <span class="k">long</span> <span class="k">long</span> people = <span class="n">8000000000LL</span>;
+    printf(<span class="s">&quot;People: %lld\n&quot;</span>, people);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">char: 1 byte
+int: 4 bytes
+double: 8 bytes
+long long: 8 bytes
+Biggest int: 2147483647
+People: 8000000000</pre></div></div>
+<p>These are the results on most phones and computers today. Going past the limit of an <code>int</code> is a bug called <b>overflow</b>, and C does not warn you while the program runs.</p>
+<div class="try"><p><b>Try it:</b> A video has 3000000000 views. Can an <code>int</code> hold it? Print it in the right type.</p><details><summary>Show answer</summary><p>No. The biggest <code>int</code> above is about 2.1 billion.</p><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">long</span> <span class="k">long</span> views = <span class="n">3000000000LL</span>;
+    printf(<span class="s">&quot;%lld\n&quot;</span>, views);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3000000000</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="6"> I finished this lesson</label></article>
+<article id="l7"><div class="num" aria-hidden="true">7</div><h3>Take input with scanf</h3>
+<p class="hi" lang="hi">scanf keyboard से value लेता है। Variable के नाम से पहले &amp; लगाना मत भूलिए।</p>
+<p><code>scanf</code> reads what the user types. <code>&amp;age</code> means the address of <code>age</code>, so that <code>scanf</code> knows where to put the value. Lesson 26 explains addresses.</p>
+<p>Use <code>%d</code> for int, but <code>%lf</code> for double. In <code>printf</code> a double is <code>%f</code>, so this is easy to mix up.</p>
+<p><code>scanf</code> gives back how many values it could read. Check it, because people may type letters where you want a number.</p>
+<h4>Ask for two values</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> age = <span class="n">0</span>;
+    <span class="k">double</span> height = <span class="n">0</span>;
+
+    printf(<span class="s">&quot;Your age: &quot;</span>);
+    <span class="k">if</span> (scanf(<span class="s">&quot;%d&quot;</span>, &amp;age) != <span class="n">1</span>) {
+        printf(<span class="s">&quot;That is not a number\n&quot;</span>);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    printf(<span class="s">&quot;Your height in metres: &quot;</span>);
+    <span class="k">if</span> (scanf(<span class="s">&quot;%lf&quot;</span>, &amp;height) != <span class="n">1</span>) {
+        printf(<span class="s">&quot;That is not a number\n&quot;</span>);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    printf(<span class="s">&quot;You are %d and %.2f m tall\n&quot;</span>, age, height);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Your age: 19
+Your height in metres: 1.62
+You are 19 and 1.62 m tall</pre></div></div>
+<p>Here the user typed 19 and 1.62. The next example is the same check when someone types a word.</p>
+<h4>When the input is wrong</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> n = <span class="n">0</span>;
+    printf(<span class="s">&quot;Type a number: &quot;</span>);
+    <span class="k">if</span> (scanf(<span class="s">&quot;%d&quot;</span>, &amp;n) == <span class="n">1</span>) {
+        printf(<span class="s">&quot;You typed %d\n&quot;</span>, n);
+    } <span class="k">else</span> {
+        printf(<span class="s">&quot;That is not a number\n&quot;</span>);
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Type a number: hello
+That is not a number</pre></div></div>
+<div class="try"><p><b>Try it:</b> Read two whole numbers and print their sum.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> a = <span class="n">0</span>, b = <span class="n">0</span>;
+    printf(<span class="s">&quot;Two numbers: &quot;</span>);
+    <span class="k">if</span> (scanf(<span class="s">&quot;%d %d&quot;</span>, &amp;a, &amp;b) != <span class="n">2</span>) {
+        printf(<span class="s">&quot;Please type two numbers\n&quot;</span>);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    printf(<span class="s">&quot;Sum: %d\n&quot;</span>, a + b);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Two numbers: 12 30
+Sum: 42</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="7"> I finished this lesson</label></article>
+<h2 class="part" id="part2"><small>Part 2</small>Operators and decisions</h2>
+<article id="l8"><div class="num" aria-hidden="true">8</div><h3>Math operators</h3>
+<p class="hi" lang="hi">ध्यान दें: C में 7 / 2 का जवाब 3 आता है, 3.5 नहीं।</p>
+<p>Use <code>+</code>, <code>-</code>, <code>*</code> and <code>/</code>. The <code>%</code> sign gives the remainder after division.</p>
+<p>When both sides are whole numbers, C throws away the part after the point. Write <code>(double)</code> before one of them to get the full answer. This change of type is called a <b>cast</b>.</p>
+<p><code>x += 5</code> is short for <code>x = x + 5</code>. <code>x++</code> adds 1 and <code>x--</code> takes away 1. Never divide a whole number by zero, because the program can crash.</p>
+<h4>Division and remainder</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> a = <span class="n">7</span>, b = <span class="n">2</span>;
+    printf(<span class="s">&quot;%d\n&quot;</span>, a / b);            <span class="c">// whole part only</span>
+    printf(<span class="s">&quot;%d\n&quot;</span>, a % b);            <span class="c">// remainder</span>
+    printf(<span class="s">&quot;%.1f\n&quot;</span>, (<span class="k">double</span>)a / b);  <span class="c">// full answer</span>
+
+    <span class="k">int</span> score = <span class="n">10</span>;
+    score += <span class="n">5</span>;
+    score++;
+    printf(<span class="s">&quot;%d\n&quot;</span>, score);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3
+1
+3.5
+16</pre></div></div>
+<h4>Ready math functions</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;math.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    printf(<span class="s">&quot;%.0f\n&quot;</span>, pow(<span class="n">2</span>, <span class="n">10</span>));   <span class="c">// 2 to the power 10</span>
+    printf(<span class="s">&quot;%.1f\n&quot;</span>, sqrt(<span class="n">81</span>));     <span class="c">// square root</span>
+    printf(<span class="s">&quot;%.0f\n&quot;</span>, ceil(<span class="n">4.2</span>));    <span class="c">// round up</span>
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">1024
+9.0
+5</pre></div></div>
+<p>With <code>math.h</code>, add <code>-lm</code> at the end when you compile on Linux: <code>gcc -Wall power.c -o power -lm</code>.</p>
+<div class="try"><p><b>Try it:</b> Change 135 minutes into hours and minutes.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> total = <span class="n">135</span>;
+    printf(<span class="s">&quot;%d hours %d minutes\n&quot;</span>, total / <span class="n">60</span>, total % <span class="n">60</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">2 hours 15 minutes</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="8"> I finished this lesson</label></article>
+<article id="l9"><div class="num" aria-hidden="true">9</div><h3>Compare and combine</h3>
+<p class="hi" lang="hi">Compare करने के लिए == लिखते हैं। एक = का मतलब value रखना है।</p>
+<p><code>==</code> equal, <code>!=</code> not equal, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code> and <code>&gt;=</code> compare two values. In C the answer is a number: 1 means true and 0 means false.</p>
+<p><code>&amp;&amp;</code> means and. <code>||</code> means or. <code>!</code> means not.</p>
+<p>Include <code>stdbool.h</code> to use the type <code>bool</code> with the words <code>true</code> and <code>false</code>.</p>
+<h4>True is 1, false is 0</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdbool.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> age = <span class="n">20</span>;
+    <span class="k">bool</span> has_ticket = <span class="k">false</span>;
+
+    printf(<span class="s">&quot;%d\n&quot;</span>, age &gt;= <span class="n">18</span>);
+    printf(<span class="s">&quot;%d\n&quot;</span>, age == <span class="n">18</span>);
+    printf(<span class="s">&quot;%d\n&quot;</span>, age &gt;= <span class="n">18</span> &amp;&amp; has_ticket);
+    printf(<span class="s">&quot;%d\n&quot;</span>, age &gt;= <span class="n">18</span> || has_ticket);
+    printf(<span class="s">&quot;%d\n&quot;</span>, !has_ticket);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">1
+0
+0
+1
+1</pre></div></div>
+<p>Do not write <code>1 &lt; x &lt; 10</code>. C reads it in a different way from maths. Write <code>x &gt; 1 &amp;&amp; x &lt; 10</code>.</p>
+<div class="try"><p><b>Try it:</b> Check if 45 is between 1 and 50, and also divides by 5.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> n = <span class="n">45</span>;
+    printf(<span class="s">&quot;%d\n&quot;</span>, n &gt;= <span class="n">1</span> &amp;&amp; n &lt;= <span class="n">50</span> &amp;&amp; n % <span class="n">5</span> == <span class="n">0</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">1</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="9"> I finished this lesson</label></article>
+<article id="l10"><div class="num" aria-hidden="true">10</div><h3>if, else if, else</h3>
+<p class="hi" lang="hi">अगर शर्त सही है तो एक काम, नहीं तो दूसरा काम।</p>
+<p>The condition goes inside <code>( )</code>. The code to run goes inside <code>{ }</code>. C checks from the top and runs only the first part that is true.</p>
+<p>Always write the <code>{ }</code>, even for one line. It saves you from bugs later.</p>
+<h4>Give a grade</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> marks = <span class="n">72</span>;
+
+    <span class="k">if</span> (marks &gt;= <span class="n">80</span>) {
+        printf(<span class="s">&quot;Grade A\n&quot;</span>);
+    } <span class="k">else</span> <span class="k">if</span> (marks &gt;= <span class="n">60</span>) {
+        printf(<span class="s">&quot;Grade B\n&quot;</span>);
+    } <span class="k">else</span> <span class="k">if</span> (marks &gt;= <span class="n">33</span>) {
+        printf(<span class="s">&quot;Grade C\n&quot;</span>);
+    } <span class="k">else</span> {
+        printf(<span class="s">&quot;Try again\n&quot;</span>);
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Grade B</pre></div></div>
+<h4>Short form with ? and :</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> n = <span class="n">7</span>;
+    <span class="k">const</span> <span class="k">char</span> *kind = (n % <span class="n">2</span> == <span class="n">0</span>) ? <span class="s">&quot;even&quot;</span> : <span class="s">&quot;odd&quot;</span>;
+    printf(<span class="s">&quot;%d is %s\n&quot;</span>, n, kind);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">7 is odd</pre></div></div>
+<p>Read it like this: is the condition true? Then take the first value, otherwise the second. <code>const char *</code> is a piece of text that you will not change, and <code>%s</code> prints it.</p>
+<div class="try"><p><b>Try it:</b> Print the bigger of two numbers.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> a = <span class="n">14</span>, b = <span class="n">25</span>;
+    <span class="k">if</span> (a &gt; b) {
+        printf(<span class="s">&quot;%d\n&quot;</span>, a);
+    } <span class="k">else</span> {
+        printf(<span class="s">&quot;%d\n&quot;</span>, b);
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">25</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="10"> I finished this lesson</label></article>
+<article id="l11"><div class="num" aria-hidden="true">11</div><h3>switch</h3>
+<p class="hi" lang="hi">जब एक ही value की कई possibilities हों, तब switch साफ़ दिखता है।</p>
+<p><code>switch</code> compares one whole number or character with many cases. <code>break</code> stops it. Without <code>break</code>, C also runs the next case, which is a common mistake.</p>
+<p><code>default</code> runs when no case matches. Two cases can share the same code.</p>
+<h4>A small menu</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">char</span> choice = <span class="s">&#x27;t&#x27;</span>;
+
+    <span class="k">switch</span> (choice) {
+        <span class="k">case</span> <span class="s">&#x27;t&#x27;</span>:
+        <span class="k">case</span> <span class="s">&#x27;T&#x27;</span>:
+            printf(<span class="s">&quot;Tea: Rs 10\n&quot;</span>);
+            <span class="k">break</span>;
+        <span class="k">case</span> <span class="s">&#x27;c&#x27;</span>:
+        <span class="k">case</span> <span class="s">&#x27;C&#x27;</span>:
+            printf(<span class="s">&quot;Coffee: Rs 20\n&quot;</span>);
+            <span class="k">break</span>;
+        <span class="k">default</span>:
+            printf(<span class="s">&quot;Not on the menu\n&quot;</span>);
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Tea: Rs 10</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print the day name for number 3, when 1 is Monday. Handle only 1 to 3.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> day = <span class="n">3</span>;
+    <span class="k">switch</span> (day) {
+        <span class="k">case</span> <span class="n">1</span>: printf(<span class="s">&quot;Monday\n&quot;</span>); <span class="k">break</span>;
+        <span class="k">case</span> <span class="n">2</span>: printf(<span class="s">&quot;Tuesday\n&quot;</span>); <span class="k">break</span>;
+        <span class="k">case</span> <span class="n">3</span>: printf(<span class="s">&quot;Wednesday\n&quot;</span>); <span class="k">break</span>;
+        <span class="k">default</span>: printf(<span class="s">&quot;Unknown day\n&quot;</span>);
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Wednesday</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="11"> I finished this lesson</label></article>
+<article id="l12"><div class="num" aria-hidden="true">12</div><h3>Constants</h3>
+<p class="hi" lang="hi">जो value कभी नहीं बदलनी, उसे const बनाइए।</p>
+<p><code>const</code> makes a variable that cannot be changed. If you try, the compiler stops you. This protects you from mistakes.</p>
+<p><code>#define</code> gives a name to a value before compiling. It has no <code>=</code> and no <code>;</code>. Many people write these names in capital letters.</p>
+<h4>Two ways to name a fixed value</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">#define</span> MAX_MARKS <span class="n">100</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">const</span> <span class="k">double</span> PI = <span class="n">3.14159</span>;
+    <span class="k">double</span> radius = <span class="n">2</span>;
+
+    printf(<span class="s">&quot;Area: %.2f\n&quot;</span>, PI * radius * radius);
+    printf(<span class="s">&quot;Out of %d\n&quot;</span>, MAX_MARKS);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Area: 12.57
+Out of 100</pre></div></div>
+<h4>Try to change a constant</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">const</span> <span class="k">int</span> days = <span class="n">7</span>;
+    days = <span class="n">8</span>;
+    <span class="k">return</span> days;
+}</code></pre></div><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">gcc</span> fixed.c -o fixed</code></pre><div class="out"><span>Output</span><pre tabindex="0">fixed.c: In function ‘main’:
+fixed.c:3:10: error: assignment of read-only variable ‘days’
+    3 |     days = 8;
+      |          ^</pre></div></div>
+<p>The program is not made. The compiler found the mistake before you could run it.</p>
+<div class="try"><p><b>Try it:</b> Make a constant for 18 percent tax and print the tax on Rs 500.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">const</span> <span class="k">double</span> TAX = <span class="n">0.18</span>;
+    printf(<span class="s">&quot;Tax: Rs %.2f\n&quot;</span>, <span class="n">500</span> * TAX);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Tax: Rs 90.00</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="12"> I finished this lesson</label></article>
+<h2 class="part" id="part3"><small>Part 3</small>Loops</h2>
+<article id="l13"><div class="num" aria-hidden="true">13</div><h3>while and do while</h3>
+<p class="hi" lang="hi">while तब तक चलता है जब तक शर्त सही है। do while कम से कम एक बार ज़रूर चलता है।</p>
+<p><code>while</code> checks first and then runs. <code>do while</code> runs once and then checks. Notice the <code>;</code> after the last line of <code>do while</code>.</p>
+<p>Change something inside the loop, or it will never stop. Press Ctrl + C to stop a program that is stuck.</p>
+<h4>Count with while</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> n = <span class="n">1</span>;
+    <span class="k">while</span> (n &lt;= <span class="n">3</span>) {
+        printf(<span class="s">&quot;Round %d\n&quot;</span>, n);
+        n++;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Round 1
+Round 2
+Round 3</pre></div></div>
+<h4>Ask again until the answer is right</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> n = <span class="n">0</span>;
+    <span class="k">do</span> {
+        printf(<span class="s">&quot;Pick 1 to 10: &quot;</span>);
+        <span class="k">if</span> (scanf(<span class="s">&quot;%d&quot;</span>, &amp;n) != <span class="n">1</span>) {
+            printf(<span class="s">&quot;Not a number\n&quot;</span>);
+            <span class="k">return</span> <span class="n">1</span>;
+        }
+    } <span class="k">while</span> (n &lt; <span class="n">1</span> || n &gt; <span class="n">10</span>);
+
+    printf(<span class="s">&quot;You picked %d\n&quot;</span>, n);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Pick 1 to 10: 15
+Pick 1 to 10: 0
+Pick 1 to 10: 7
+You picked 7</pre></div></div>
+<div class="try"><p><b>Try it:</b> Add the digits of 472 with a loop.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> n = <span class="n">472</span>, sum = <span class="n">0</span>;
+    <span class="k">while</span> (n &gt; <span class="n">0</span>) {
+        sum += n % <span class="n">10</span>;   <span class="c">// take the last digit</span>
+        n /= <span class="n">10</span>;         <span class="c">// remove the last digit</span>
+    }
+    printf(<span class="s">&quot;%d\n&quot;</span>, sum);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">13</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="13"> I finished this lesson</label></article>
+<article id="l14"><div class="num" aria-hidden="true">14</div><h3>for loop</h3>
+<p class="hi" lang="hi">जब पता हो कि कितनी बार चलाना है, तब for सबसे आसान है।</p>
+<p>A <code>for</code> loop has three parts in one line: the start, the condition and the step. It is good when you know how many turns you want.</p>
+<p>In C we often count from 0. <code>i &lt; 5</code> then gives five turns: 0, 1, 2, 3, 4.</p>
+<h4>Three small loops</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">5</span>; i++) {
+        printf(<span class="s">&quot;%d &quot;</span>, i);
+    }
+    printf(<span class="s">&quot;\n&quot;</span>);
+
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">10</span>; i &gt; <span class="n">0</span>; i -= <span class="n">3</span>) {   <span class="c">// go down by 3</span>
+        printf(<span class="s">&quot;%d &quot;</span>, i);
+    }
+    printf(<span class="s">&quot;\n&quot;</span>);
+
+    <span class="k">int</span> total = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">1</span>; i &lt;= <span class="n">100</span>; i++) {
+        total += i;
+    }
+    printf(<span class="s">&quot;Total: %d\n&quot;</span>, total);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">0 1 2 3 4 
+10 7 4 1 
+Total: 5050</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print the table of 7 up to 7 x 5.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">1</span>; i &lt;= <span class="n">5</span>; i++) {
+        printf(<span class="s">&quot;7 x %d = %d\n&quot;</span>, i, <span class="n">7</span> * i);
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="14"> I finished this lesson</label></article>
+<article id="l15"><div class="num" aria-hidden="true">15</div><h3>break and continue</h3>
+<p class="hi" lang="hi">break loop को रोक देता है। continue इस चक्कर को छोड़कर अगले पर जाता है।</p>
+<p><code>break</code> ends the loop at once. <code>continue</code> skips the rest of this turn and goes to the next one. In nested loops, both work only on the loop they are inside.</p>
+<h4>Skip and stop</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">1</span>; i &lt;= <span class="n">10</span>; i++) {
+        <span class="k">if</span> (i == <span class="n">3</span>) {
+            <span class="k">continue</span>;   <span class="c">// skip 3</span>
+        }
+        <span class="k">if</span> (i == <span class="n">6</span>) {
+            <span class="k">break</span>;      <span class="c">// stop at 6</span>
+        }
+        printf(<span class="s">&quot;%d\n&quot;</span>, i);
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">1
+2
+4
+5</pre></div></div>
+<div class="try"><p><b>Try it:</b> Check if 29 is a prime number. Stop as soon as you find a number that divides it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdbool.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> n = <span class="n">29</span>;
+    <span class="k">bool</span> prime = n &gt; <span class="n">1</span>;
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">2</span>; i * i &lt;= n; i++) {
+        <span class="k">if</span> (n % i == <span class="n">0</span>) {
+            prime = <span class="k">false</span>;
+            <span class="k">break</span>;
+        }
+    }
+    printf(<span class="s">&quot;%d is %s\n&quot;</span>, n, prime ? <span class="s">&quot;prime&quot;</span> : <span class="s">&quot;not prime&quot;</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">29 is prime</pre></div></div><p>If a number has a divisor, one of them is never bigger than its square root. So <code>i * i &lt;= n</code> is enough.</p></details></div>
+<label class="done"><input type="checkbox" data-n="15"> I finished this lesson</label></article>
+<article id="l16"><div class="num" aria-hidden="true">16</div><h3>Loops inside loops</h3>
+<p class="hi" lang="hi">एक loop के अंदर दूसरा loop: बाहर वाला rows के लिए, अंदर वाला columns के लिए।</p>
+<p>For each turn of the outer loop, the inner loop runs fully. This is how you make tables and patterns.</p>
+<h4>A triangle of stars</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">for</span> (<span class="k">int</span> row = <span class="n">1</span>; row &lt;= <span class="n">4</span>; row++) {
+        <span class="k">for</span> (<span class="k">int</span> star = <span class="n">1</span>; star &lt;= row; star++) {
+            printf(<span class="s">&quot;* &quot;</span>);
+        }
+        printf(<span class="s">&quot;\n&quot;</span>);
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">* 
+* * 
+* * * 
+* * * * </pre></div></div>
+<h4>A multiplication table</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">for</span> (<span class="k">int</span> a = <span class="n">1</span>; a &lt;= <span class="n">3</span>; a++) {
+        <span class="k">for</span> (<span class="k">int</span> b = <span class="n">1</span>; b &lt;= <span class="n">5</span>; b++) {
+            printf(<span class="s">&quot;%4d&quot;</span>, a * b);   <span class="c">// 4 spaces wide</span>
+        }
+        printf(<span class="s">&quot;\n&quot;</span>);
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">   1   2   3   4   5
+   2   4   6   8  10
+   3   6   9  12  15</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print the triangle upside down: 3 stars, then 2, then 1.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">for</span> (<span class="k">int</span> row = <span class="n">3</span>; row &gt;= <span class="n">1</span>; row--) {
+        <span class="k">for</span> (<span class="k">int</span> star = <span class="n">1</span>; star &lt;= row; star++) {
+            printf(<span class="s">&quot;*&quot;</span>);
+        }
+        printf(<span class="s">&quot;\n&quot;</span>);
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">***
+**
+*</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="16"> I finished this lesson</label></article>
+<h2 class="part" id="part4"><small>Part 4</small>Functions</h2>
+<article id="l17"><div class="num" aria-hidden="true">17</div><h3>Make a function</h3>
+<p class="hi" lang="hi">Function code का एक block है जिसे नाम देकर बार-बार चला सकते हैं।</p>
+<p>A function does one job. You write the type of the answer, then the name, then the inputs in <code>( )</code>. <code>return</code> sends the answer back.</p>
+<p>If a function gives no answer, its type is <code>void</code>. If it takes no inputs, write <code>void</code> inside the brackets.</p>
+<h4>Two functions</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> add(<span class="k">int</span> a, <span class="k">int</span> b) {
+    <span class="k">return</span> a + b;
+}
+
+<span class="k">void</span> line(<span class="k">void</span>) {
+    printf(<span class="s">&quot;----------\n&quot;</span>);
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    line();
+    printf(<span class="s">&quot;%d\n&quot;</span>, add(<span class="n">2</span>, <span class="n">3</span>));
+    printf(<span class="s">&quot;%d\n&quot;</span>, add(<span class="n">10</span>, <span class="n">20</span>));
+    line();
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">----------
+5
+30
+----------</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write a function that returns the area of a rectangle.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">double</span> area(<span class="k">double</span> width, <span class="k">double</span> height) {
+    <span class="k">return</span> width * height;
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    printf(<span class="s">&quot;%.1f\n&quot;</span>, area(<span class="n">4</span>, <span class="n">2.5</span>));
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">10.0</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="17"> I finished this lesson</label></article>
+<article id="l18"><div class="num" aria-hidden="true">18</div><h3>Prototypes and copies</h3>
+<p class="hi" lang="hi">C ऊपर से नीचे पढ़ता है, इसलिए function का नाम पहले बताना पड़ता है। Function को value की copy मिलती है।</p>
+<p>C reads the file from top to bottom. If you call a function before you write it, first tell C about it with one line that ends in <code>;</code>. This line is called a <b>prototype</b>.</p>
+<p>A function gets a copy of each value. Changing the copy does not change the original.</p>
+<h4>Prototype first, full function later</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> square(<span class="k">int</span> n);        <span class="c">// prototype</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    printf(<span class="s">&quot;%d\n&quot;</span>, square(<span class="n">6</span>));
+    <span class="k">return</span> <span class="n">0</span>;
+}
+
+<span class="k">int</span> square(<span class="k">int</span> n) {
+    <span class="k">return</span> n * n;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">36</pre></div></div>
+<h4>A function gets a copy</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">void</span> add_ten(<span class="k">int</span> n) {
+    n += <span class="n">10</span>;
+    printf(<span class="s">&quot;Inside: %d\n&quot;</span>, n);
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> score = <span class="n">5</span>;
+    add_ten(score);
+    printf(<span class="s">&quot;Outside: %d\n&quot;</span>, score);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Inside: 15
+Outside: 5</pre></div></div>
+<p>To keep the new value, return it. Lesson 27 shows another way, with pointers.</p>
+<div class="try"><p><b>Try it:</b> Change <code>add_ten</code> so that the score outside really becomes 15.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> add_ten(<span class="k">int</span> n) {
+    <span class="k">return</span> n + <span class="n">10</span>;
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> score = <span class="n">5</span>;
+    score = add_ten(score);
+    printf(<span class="s">&quot;%d\n&quot;</span>, score);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">15</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="18"> I finished this lesson</label></article>
+<article id="l19"><div class="num" aria-hidden="true">19</div><h3>Scope and static</h3>
+<p class="hi" lang="hi">{ } के अंदर बना variable सिर्फ़ उसी के अंदर रहता है।</p>
+<p>A variable made inside <code>{ }</code> is <b>local</b>. It is gone when the block ends. A variable made outside all functions is <b>global</b>, and every function below it can use it. Use few globals, because any function can change them.</p>
+<p>A <code>static</code> variable inside a function keeps its value between calls.</p>
+<h4>Local and static</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">void</span> visit(<span class="k">void</span>) {
+    <span class="k">int</span> local = <span class="n">0</span>;          <span class="c">// new each time</span>
+    <span class="k">static</span> <span class="k">int</span> total = <span class="n">0</span>;   <span class="c">// made only once</span>
+    local++;
+    total++;
+    printf(<span class="s">&quot;local %d, total %d\n&quot;</span>, local, total);
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    visit();
+    visit();
+    visit();
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">local 1, total 1
+local 1, total 2
+local 1, total 3</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write a function <code>next_id</code> that returns 101, then 102, then 103.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> next_id(<span class="k">void</span>) {
+    <span class="k">static</span> <span class="k">int</span> id = <span class="n">100</span>;
+    id++;
+    <span class="k">return</span> id;
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    printf(<span class="s">&quot;%d\n&quot;</span>, next_id());
+    printf(<span class="s">&quot;%d\n&quot;</span>, next_id());
+    printf(<span class="s">&quot;%d\n&quot;</span>, next_id());
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">101
+102
+103</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="19"> I finished this lesson</label></article>
+<article id="l20"><div class="num" aria-hidden="true">20</div><h3>Recursion</h3>
+<p class="hi" lang="hi">जब function खुद को ही बुलाता है। रुकने की शर्त ज़रूर लिखिए।</p>
+<p>A recursive function calls itself with a smaller problem. It must have a stopping condition. Without one it uses all the memory for calls, and the program crashes.</p>
+<h4>Factorial</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">long</span> <span class="k">long</span> factorial(<span class="k">int</span> n) {
+    <span class="k">if</span> (n &lt;= <span class="n">1</span>) {            <span class="c">// stop here</span>
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    <span class="k">return</span> n * factorial(n - <span class="n">1</span>);
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    printf(<span class="s">&quot;%lld\n&quot;</span>, factorial(<span class="n">5</span>));    <span class="c">// 5 x 4 x 3 x 2 x 1</span>
+    printf(<span class="s">&quot;%lld\n&quot;</span>, factorial(<span class="n">15</span>));
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">120
+1307674368000</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print a countdown from 3 to 1 with recursion.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">void</span> countdown(<span class="k">int</span> n) {
+    <span class="k">if</span> (n == <span class="n">0</span>) {
+        printf(<span class="s">&quot;Go!\n&quot;</span>);
+        <span class="k">return</span>;
+    }
+    printf(<span class="s">&quot;%d\n&quot;</span>, n);
+    countdown(n - <span class="n">1</span>);
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    countdown(<span class="n">3</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3
+2
+1
+Go!</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="20"> I finished this lesson</label></article>
+<h2 class="part" id="part5"><small>Part 5</small>Arrays and strings</h2>
+<article id="l21"><div class="num" aria-hidden="true">21</div><h3>Arrays</h3>
+<p class="hi" lang="hi">Array में एक ही type की कई values एक साथ रहती हैं। गिनती 0 से शुरू होती है।</p>
+<p>An array keeps many values of one type. <code>marks[0]</code> is the first item. An array of 5 items ends at <code>marks[4]</code>.</p>
+<p>C does <b>not</b> stop you if you use a wrong position such as <code>marks[5]</code>. The program may crash or show wrong data, so check your loop limits.</p>
+<p>To count the items, divide the size of the array by the size of one item.</p>
+<h4>Read, change and add up</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> marks[<span class="n">5</span>] = {<span class="n">70</span>, <span class="n">85</span>, <span class="n">60</span>, <span class="n">90</span>, <span class="n">75</span>};
+    <span class="k">int</span> count = <span class="k">sizeof</span>(marks) / <span class="k">sizeof</span>(marks[<span class="n">0</span>]);
+
+    marks[<span class="n">2</span>] = <span class="n">65</span>;       <span class="c">// change the third item</span>
+
+    <span class="k">int</span> total = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; count; i++) {
+        total += marks[i];
+    }
+    printf(<span class="s">&quot;Items: %d\n&quot;</span>, count);
+    printf(<span class="s">&quot;First: %d, last: %d\n&quot;</span>, marks[<span class="n">0</span>], marks[count - <span class="n">1</span>]);
+    printf(<span class="s">&quot;Average: %.1f\n&quot;</span>, (<span class="k">double</span>)total / count);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Items: 5
+First: 70, last: 75
+Average: 77.0</pre></div></div>
+<h4>Send an array to a function</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> biggest(<span class="k">const</span> <span class="k">int</span> nums[], <span class="k">int</span> count) {
+    <span class="k">int</span> best = nums[<span class="n">0</span>];
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">1</span>; i &lt; count; i++) {
+        <span class="k">if</span> (nums[i] &gt; best) {
+            best = nums[i];
+        }
+    }
+    <span class="k">return</span> best;
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> nums[] = {<span class="n">12</span>, <span class="n">45</span>, <span class="n">7</span>, <span class="n">31</span>};
+    printf(<span class="s">&quot;%d\n&quot;</span>, biggest(nums, <span class="n">4</span>));
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">45</pre></div></div>
+<p>A function does not know how long the array is, so send the count too.</p>
+<div class="try"><p><b>Try it:</b> Print the array {1, 2, 3, 4} from the last item to the first.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> nums[] = {<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>};
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">3</span>; i &gt;= <span class="n">0</span>; i--) {
+        printf(<span class="s">&quot;%d &quot;</span>, nums[i]);
+    }
+    printf(<span class="s">&quot;\n&quot;</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">4 3 2 1 </pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="21"> I finished this lesson</label></article>
+<article id="l22"><div class="num" aria-hidden="true">22</div><h3>Tables: 2D arrays</h3>
+<p class="hi" lang="hi">2D array एक table है: पहला number row का, दूसरा column का।</p>
+<p>A 2D array has rows and columns. <code>seats[1][2]</code> means row 1, column 2. Both counts start at 0. Use one loop inside another to visit every box.</p>
+<h4>Marks of two students</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> marks[<span class="n">2</span>][<span class="n">3</span>] = {
+        {<span class="n">70</span>, <span class="n">80</span>, <span class="n">90</span>},
+        {<span class="n">60</span>, <span class="n">75</span>, <span class="n">66</span>}
+    };
+
+    <span class="k">for</span> (<span class="k">int</span> s = <span class="n">0</span>; s &lt; <span class="n">2</span>; s++) {
+        <span class="k">int</span> total = <span class="n">0</span>;
+        <span class="k">for</span> (<span class="k">int</span> m = <span class="n">0</span>; m &lt; <span class="n">3</span>; m++) {
+            printf(<span class="s">&quot;%d &quot;</span>, marks[s][m]);
+            total += marks[s][m];
+        }
+        printf(<span class="s">&quot;= %d\n&quot;</span>, total);
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">70 80 90 = 240
+60 75 66 = 201</pre></div></div>
+<div class="try"><p><b>Try it:</b> Add only the diagonal numbers of a 3 x 3 table: first row first column, second row second column, and so on.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> t[<span class="n">3</span>][<span class="n">3</span>] = {
+        {<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>},
+        {<span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>},
+        {<span class="n">7</span>, <span class="n">8</span>, <span class="n">9</span>}
+    };
+    <span class="k">int</span> sum = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
+        sum += t[i][i];
+    }
+    printf(<span class="s">&quot;%d\n&quot;</span>, sum);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">15</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="22"> I finished this lesson</label></article>
+<article id="l23"><div class="num" aria-hidden="true">23</div><h3>Strings</h3>
+<p class="hi" lang="hi">C में string characters का array है। इसके अंत में एक छुपा हुआ '\0' होता है।</p>
+<p>C has no special string type. Text is an array of <code>char</code>. A hidden character <code>&#x27;\0&#x27;</code> marks the end, so the word <code>&quot;Ravi&quot;</code> needs 5 places, not 4.</p>
+<p>To read a full line with spaces, use <code>fgets</code>. It never reads more than the space you give it. Do not use the old function <code>gets</code>; it was removed from C because it is not safe.</p>
+<h4>Look inside a string</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">char</span> name[] = <span class="s">&quot;Ravi&quot;</span>;
+    printf(<span class="s">&quot;%s\n&quot;</span>, name);
+    printf(<span class="s">&quot;%zu places\n&quot;</span>, <span class="k">sizeof</span>(name));
+
+    name[<span class="n">0</span>] = <span class="s">&#x27;K&#x27;</span>;                       <span class="c">// change one letter</span>
+    printf(<span class="s">&quot;%s\n&quot;</span>, name);
+
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; name[i] != <span class="s">&#x27;\0&#x27;</span>; i++) {
+        printf(<span class="s">&quot;[%c]&quot;</span>, name[i]);
+    }
+    printf(<span class="s">&quot;\n&quot;</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Ravi
+5 places
+Kavi
+[K][a][v][i]</pre></div></div>
+<h4>Read a full name</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">char</span> name[<span class="n">50</span>];
+    printf(<span class="s">&quot;Full name: &quot;</span>);
+    <span class="k">if</span> (fgets(name, <span class="k">sizeof</span>(name), stdin) == <span class="k">NULL</span>) {
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    name[strcspn(name, <span class="s">&quot;\n&quot;</span>)] = <span class="s">&#x27;\0&#x27;</span>;    <span class="c">// remove the Enter</span>
+    printf(<span class="s">&quot;Hello, %s!\n&quot;</span>, name);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Full name: Asha Verma
+Hello, Asha Verma!</pre></div></div>
+<p><code>fgets</code> also keeps the Enter key as <code>\n</code>. The <code>strcspn</code> line finds it and cuts the text there.</p>
+<div class="try"><p><b>Try it:</b> Count the letter <code>a</code> in <code>&quot;banana&quot;</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">char</span> word[] = <span class="s">&quot;banana&quot;</span>;
+    <span class="k">int</span> count = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; word[i] != <span class="s">&#x27;\0&#x27;</span>; i++) {
+        <span class="k">if</span> (word[i] == <span class="s">&#x27;a&#x27;</span>) {
+            count++;
+        }
+    }
+    printf(<span class="s">&quot;%d\n&quot;</span>, count);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="23"> I finished this lesson</label></article>
+<article id="l24"><div class="num" aria-hidden="true">24</div><h3>String functions</h3>
+<p class="hi" lang="hi">string.h में length, compare और copy के बने-बनाए functions हैं।</p>
+<p><code>strlen</code> counts the characters without the hidden end. <code>strcmp</code> compares two strings and gives 0 when they are the same. Do not compare strings with <code>==</code>, because that does not look at the letters.</p>
+<p><code>snprintf</code> joins or copies text safely. You tell it the size, so it never writes past the end.</p>
+<p><code>ctype.h</code> has functions for single letters, such as <code>toupper</code>.</p>
+<h4>Measure, compare, join</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">char</span> first[] = <span class="s">&quot;Asha&quot;</span>;
+    <span class="k">char</span> last[] = <span class="s">&quot;Verma&quot;</span>;
+    <span class="k">char</span> full[<span class="n">30</span>];
+
+    snprintf(full, <span class="k">sizeof</span>(full), <span class="s">&quot;%s %s&quot;</span>, first, last);
+    printf(<span class="s">&quot;%s\n&quot;</span>, full);
+    printf(<span class="s">&quot;Length: %zu\n&quot;</span>, strlen(full));
+
+    <span class="k">if</span> (strcmp(first, <span class="s">&quot;Asha&quot;</span>) == <span class="n">0</span>) {
+        printf(<span class="s">&quot;Same name\n&quot;</span>);
+    }
+    <span class="k">if</span> (strstr(full, <span class="s">&quot;Ver&quot;</span>) != <span class="k">NULL</span>) {
+        printf(<span class="s">&quot;Found Ver\n&quot;</span>);
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Asha Verma
+Length: 10
+Same name
+Found Ver</pre></div></div>
+<h4>Change to capital letters</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;ctype.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">char</span> word[] = <span class="s">&quot;hello&quot;</span>;
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; word[i] != <span class="s">&#x27;\0&#x27;</span>; i++) {
+        word[i] = toupper((<span class="k">unsigned</span> <span class="k">char</span>)word[i]);
+    }
+    printf(<span class="s">&quot;%s\n&quot;</span>, word);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">HELLO</pre></div></div>
+<p><code>strlen</code> counts bytes. An English letter is one byte, but a Hindi letter in UTF-8 is three bytes, so the number will be bigger.</p>
+<div class="try"><p><b>Try it:</b> Check if <code>&quot;level&quot;</code> reads the same from both sides.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdbool.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">char</span> word[] = <span class="s">&quot;level&quot;</span>;
+    <span class="k">int</span> left = <span class="n">0</span>;
+    <span class="k">int</span> right = (<span class="k">int</span>)strlen(word) - <span class="n">1</span>;
+    <span class="k">bool</span> same = <span class="k">true</span>;
+    <span class="k">while</span> (left &lt; right) {
+        <span class="k">if</span> (word[left] != word[right]) {
+            same = <span class="k">false</span>;
+            <span class="k">break</span>;
+        }
+        left++;
+        right--;
+    }
+    printf(<span class="s">&quot;%s\n&quot;</span>, same ? <span class="s">&quot;Yes&quot;</span> : <span class="s">&quot;No&quot;</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Yes</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="24"> I finished this lesson</label></article>
+<article id="l25"><div class="num" aria-hidden="true">25</div><h3>Search and sort</h3>
+<p class="hi" lang="hi">Search यानी ढूँढना, sort यानी क्रम में लगाना।</p>
+<p>A simple search looks at each item one by one. If the items are already sorted, a <b>binary search</b> is much faster. It looks at the middle and throws away half each time.</p>
+<p>Bubble sort compares neighbours and swaps them when the order is wrong. It is slow for big lists, but it is a good first sort to learn.</p>
+<h4>Bubble sort</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> a[] = {<span class="n">5</span>, <span class="n">2</span>, <span class="n">9</span>, <span class="n">1</span>};
+    <span class="k">int</span> count = <span class="n">4</span>;
+
+    <span class="k">for</span> (<span class="k">int</span> round = <span class="n">0</span>; round &lt; count - <span class="n">1</span>; round++) {
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; count - <span class="n">1</span> - round; i++) {
+            <span class="k">if</span> (a[i] &gt; a[i + <span class="n">1</span>]) {
+                <span class="k">int</span> temp = a[i];       <span class="c">// swap</span>
+                a[i] = a[i + <span class="n">1</span>];
+                a[i + <span class="n">1</span>] = temp;
+            }
+        }
+    }
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; count; i++) {
+        printf(<span class="s">&quot;%d &quot;</span>, a[i]);
+    }
+    printf(<span class="s">&quot;\n&quot;</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">1 2 5 9 </pre></div></div>
+<h4>Binary search in a sorted array</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> find(<span class="k">const</span> <span class="k">int</span> a[], <span class="k">int</span> count, <span class="k">int</span> wanted) {
+    <span class="k">int</span> low = <span class="n">0</span>, high = count - <span class="n">1</span>;
+    <span class="k">while</span> (low &lt;= high) {
+        <span class="k">int</span> mid = low + (high - low) / <span class="n">2</span>;
+        <span class="k">if</span> (a[mid] == wanted) {
+            <span class="k">return</span> mid;
+        }
+        <span class="k">if</span> (a[mid] &lt; wanted) {
+            low = mid + <span class="n">1</span>;       <span class="c">// look on the right</span>
+        } <span class="k">else</span> {
+            high = mid - <span class="n">1</span>;      <span class="c">// look on the left</span>
+        }
+    }
+    <span class="k">return</span> -<span class="n">1</span>;                   <span class="c">// not found</span>
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> a[] = {<span class="n">3</span>, <span class="n">8</span>, <span class="n">15</span>, <span class="n">22</span>, <span class="n">40</span>, <span class="n">57</span>};
+    printf(<span class="s">&quot;%d\n&quot;</span>, find(a, <span class="n">6</span>, <span class="n">22</span>));
+    printf(<span class="s">&quot;%d\n&quot;</span>, find(a, <span class="n">6</span>, <span class="n">10</span>));
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3
+-1</pre></div></div>
+<div class="try"><p><b>Try it:</b> Change bubble sort so that the biggest number comes first.</p><details><summary>Show answer</summary><p>Change <code>&gt;</code> to <code>&lt;</code> in the <code>if</code> line.</p><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> a[] = {<span class="n">5</span>, <span class="n">2</span>, <span class="n">9</span>, <span class="n">1</span>};
+    <span class="k">for</span> (<span class="k">int</span> round = <span class="n">0</span>; round &lt; <span class="n">3</span>; round++) {
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span> - round; i++) {
+            <span class="k">if</span> (a[i] &lt; a[i + <span class="n">1</span>]) {
+                <span class="k">int</span> temp = a[i];
+                a[i] = a[i + <span class="n">1</span>];
+                a[i + <span class="n">1</span>] = temp;
+            }
+        }
+    }
+    printf(<span class="s">&quot;%d %d %d %d\n&quot;</span>, a[<span class="n">0</span>], a[<span class="n">1</span>], a[<span class="n">2</span>], a[<span class="n">3</span>]);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">9 5 2 1</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="25"> I finished this lesson</label></article>
+<h2 class="part" id="part6"><small>Part 6</small>Pointers and memory</h2>
+<article id="l26"><div class="num" aria-hidden="true">26</div><h3>Pointers</h3>
+<p class="hi" lang="hi">Pointer में value नहीं, value का पता (address) रहता है, जैसे घर की जगह घर का पता।</p>
+<p>Every variable lives at a place in memory. That place has an address. A <b>pointer</b> is a variable that keeps an address.</p>
+<p><code>&amp;age</code> gives the address of <code>age</code>. <code>int *p</code> makes a pointer to an int. <code>*p</code> goes to that address and uses the value there.</p>
+<p><code>NULL</code> means the pointer points to nothing. Never use <code>*p</code> when <code>p</code> is <code>NULL</code>; the program will usually crash.</p>
+<h4>Reach a value by its address</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> age = <span class="n">19</span>;
+    <span class="k">int</span> *p = &amp;age;            <span class="c">// p keeps the address of age</span>
+
+    printf(<span class="s">&quot;%d\n&quot;</span>, age);
+    printf(<span class="s">&quot;%d\n&quot;</span>, *p);       <span class="c">// the value at that address</span>
+
+    *p = <span class="n">20</span>;                  <span class="c">// change age through p</span>
+    printf(<span class="s">&quot;%d\n&quot;</span>, age);
+
+    printf(<span class="s">&quot;%s\n&quot;</span>, p == &amp;age ? <span class="s">&quot;Same address&quot;</span> : <span class="s">&quot;Different&quot;</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">19
+19
+20
+Same address</pre></div></div>
+<p>To see an address, use <code>printf(&quot;%p\n&quot;, (void *)p);</code>. It prints something like <code>0x7ffd3c1a</code>, and it is different each time you run the program.</p>
+<div class="try"><p><b>Try it:</b> Make a pointer to a variable <code>price</code> and use it to add 50 to the price.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> price = <span class="n">100</span>;
+    <span class="k">int</span> *p = &amp;price;
+    *p += <span class="n">50</span>;
+    printf(<span class="s">&quot;%d\n&quot;</span>, price);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">150</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="26"> I finished this lesson</label></article>
+<article id="l27"><div class="num" aria-hidden="true">27</div><h3>Pointers and functions</h3>
+<p class="hi" lang="hi">Address भेजने पर function असली variable को बदल सकता है।</p>
+<p>A function gets copies. If you send an address, the function can go to the original value and change it. That is why <code>scanf</code> needs <code>&amp;</code>.</p>
+<p>This is also how a function can give back more than one answer.</p>
+<h4>Swap two numbers</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">void</span> swap(<span class="k">int</span> *a, <span class="k">int</span> *b) {
+    <span class="k">int</span> temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> x = <span class="n">1</span>, y = <span class="n">2</span>;
+    swap(&amp;x, &amp;y);
+    printf(<span class="s">&quot;%d %d\n&quot;</span>, x, y);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">2 1</pre></div></div>
+<h4>Give back two answers</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdbool.h&gt;</span>
+
+<span class="k">bool</span> divide(<span class="k">int</span> a, <span class="k">int</span> b, <span class="k">int</span> *whole, <span class="k">int</span> *rest) {
+    <span class="k">if</span> (b == <span class="n">0</span>) {
+        <span class="k">return</span> <span class="k">false</span>;
+    }
+    *whole = a / b;
+    *rest = a % b;
+    <span class="k">return</span> <span class="k">true</span>;
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> whole, rest;
+    <span class="k">if</span> (divide(<span class="n">17</span>, <span class="n">5</span>, &amp;whole, &amp;rest)) {
+        printf(<span class="s">&quot;%d remainder %d\n&quot;</span>, whole, rest);
+    }
+    <span class="k">if</span> (!divide(<span class="n">17</span>, <span class="n">0</span>, &amp;whole, &amp;rest)) {
+        printf(<span class="s">&quot;Cannot divide by zero\n&quot;</span>);
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3 remainder 2
+Cannot divide by zero</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write a function <code>reset</code> that makes any int 0.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">void</span> reset(<span class="k">int</span> *n) {
+    *n = <span class="n">0</span>;
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> score = <span class="n">88</span>;
+    reset(&amp;score);
+    printf(<span class="s">&quot;%d\n&quot;</span>, score);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">0</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="27"> I finished this lesson</label></article>
+<article id="l28"><div class="num" aria-hidden="true">28</div><h3>Pointers and arrays</h3>
+<p class="hi" lang="hi">Array का नाम ज़्यादातर जगह उसके पहले item का address बन जाता है।</p>
+<p>In most places, the name of an array turns into the address of its first item. <code>p + 1</code> moves to the next item, not the next byte. So <code>*(p + 2)</code> and <code>p[2]</code> mean the same thing.</p>
+<p>An array is still not a pointer. <code>sizeof</code> gives the full size for an array, but only the size of an address for a pointer.</p>
+<h4>Walk through an array</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> nums[] = {<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>};
+    <span class="k">int</span> *p = nums;             <span class="c">// address of nums[0]</span>
+
+    printf(<span class="s">&quot;%d\n&quot;</span>, *p);
+    printf(<span class="s">&quot;%d\n&quot;</span>, *(p + <span class="n">1</span>));
+    printf(<span class="s">&quot;%d\n&quot;</span>, p[<span class="n">2</span>]);
+
+    <span class="k">int</span> total = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">int</span> *q = nums; q &lt; nums + <span class="n">3</span>; q++) {
+        total += *q;
+    }
+    printf(<span class="s">&quot;Total: %d\n&quot;</span>, total);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">10
+20
+30
+Total: 60</pre></div></div>
+<h4>A list of words</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">const</span> <span class="k">char</span> *days[] = {<span class="s">&quot;Mon&quot;</span>, <span class="s">&quot;Tue&quot;</span>, <span class="s">&quot;Wed&quot;</span>};
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
+        printf(<span class="s">&quot;%d %s\n&quot;</span>, i + <span class="n">1</span>, days[i]);
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">1 Mon
+2 Tue
+3 Wed</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write your own string length function with a pointer.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> length(<span class="k">const</span> <span class="k">char</span> *text) {
+    <span class="k">const</span> <span class="k">char</span> *p = text;
+    <span class="k">while</span> (*p != <span class="s">&#x27;\0&#x27;</span>) {
+        p++;
+    }
+    <span class="k">return</span> (<span class="k">int</span>)(p - text);
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    printf(<span class="s">&quot;%d\n&quot;</span>, length(<span class="s">&quot;mango&quot;</span>));
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">5</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="28"> I finished this lesson</label></article>
+<article id="l29"><div class="num" aria-hidden="true">29</div><h3>Ask for memory: malloc and free</h3>
+<p class="hi" lang="hi">malloc program चलते समय memory देता है। काम खत्म होने पर free से लौटाइए।</p>
+<p>A normal array has a size you choose while writing. With <code>malloc</code> you can ask for memory while the program runs, when you know the real size.</p>
+<p><code>malloc</code> gives back an address, or <code>NULL</code> if there is no memory. Always check it. The memory holds garbage at first. <code>calloc</code> does the same job but fills it with zeros.</p>
+<p>Every <code>malloc</code> needs one <code>free</code>. If you forget, the program keeps using memory it does not need. This is called a <b>memory leak</b>.</p>
+<h4>An array with the size the user wants</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdlib.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> n = <span class="n">0</span>;
+    printf(<span class="s">&quot;How many numbers? &quot;</span>);
+    <span class="k">if</span> (scanf(<span class="s">&quot;%d&quot;</span>, &amp;n) != <span class="n">1</span> || n &lt; <span class="n">1</span> || n &gt; <span class="n">1000</span>) {
+        printf(<span class="s">&quot;Please type 1 to 1000\n&quot;</span>);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+
+    <span class="k">int</span> *nums = malloc(n * <span class="k">sizeof</span> *nums);
+    <span class="k">if</span> (nums == <span class="k">NULL</span>) {
+        printf(<span class="s">&quot;No memory\n&quot;</span>);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; n; i++) {
+        nums[i] = (i + <span class="n">1</span>) * <span class="n">10</span>;
+        printf(<span class="s">&quot;%d &quot;</span>, nums[i]);
+    }
+    printf(<span class="s">&quot;\n&quot;</span>);
+
+    free(nums);        <span class="c">// give the memory back</span>
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">How many numbers? 4
+10 20 30 40 </pre></div></div>
+<p><code>sizeof *nums</code> is the size of one item. It stays correct even if you change the type later.</p>
+<div class="try"><p><b>Try it:</b> Use <code>calloc</code> to make 3 ints and print them.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdlib.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> *a = calloc(<span class="n">3</span>, <span class="k">sizeof</span> *a);
+    <span class="k">if</span> (a == <span class="k">NULL</span>) {
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    printf(<span class="s">&quot;%d %d %d\n&quot;</span>, a[<span class="n">0</span>], a[<span class="n">1</span>], a[<span class="n">2</span>]);
+    free(a);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">0 0 0</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="29"> I finished this lesson</label></article>
+<article id="l30"><div class="num" aria-hidden="true">30</div><h3>Grow memory with realloc</h3>
+<p class="hi" lang="hi">realloc से memory को बाद में बड़ा कर सकते हैं।</p>
+<p><code>realloc</code> changes the size of memory you already have. Your old values stay. It may move them to a new place, so use the new address.</p>
+<p>Save the result in a second pointer first. If <code>realloc</code> fails, it gives <code>NULL</code>, and your old memory is still safe.</p>
+<p>A common plan is to double the space each time it is full.</p>
+<h4>A list that grows</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdlib.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> space = <span class="n">2</span>, count = <span class="n">0</span>;
+    <span class="k">int</span> *list = malloc(space * <span class="k">sizeof</span> *list);
+    <span class="k">if</span> (list == <span class="k">NULL</span>) {
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+
+    <span class="k">for</span> (<span class="k">int</span> value = <span class="n">1</span>; value &lt;= <span class="n">5</span>; value++) {
+        <span class="k">if</span> (count == space) {
+            <span class="k">int</span> *bigger = realloc(list, space * <span class="n">2</span> * <span class="k">sizeof</span> *list);
+            <span class="k">if</span> (bigger == <span class="k">NULL</span>) {
+                free(list);
+                <span class="k">return</span> <span class="n">1</span>;
+            }
+            list = bigger;
+            space *= <span class="n">2</span>;
+            printf(<span class="s">&quot;Space is now %d\n&quot;</span>, space);
+        }
+        list[count] = value * value;
+        count++;
+    }
+
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; count; i++) {
+        printf(<span class="s">&quot;%d &quot;</span>, list[i]);
+    }
+    printf(<span class="s">&quot;\n&quot;</span>);
+    free(list);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Space is now 4
+Space is now 8
+1 4 9 16 25 </pre></div></div>
+<div class="try"><p><b>Try it:</b> Why is <code>list = realloc(list, size);</code> a risky line?</p><details><summary>Show answer</summary><p>If <code>realloc</code> fails, it gives back <code>NULL</code>. Then <code>list</code> becomes <code>NULL</code> and you lose the address of your old memory. You can no longer use it or free it.</p></details></div>
+<label class="done"><input type="checkbox" data-n="30"> I finished this lesson</label></article>
+<article id="l31"><div class="num" aria-hidden="true">31</div><h3>Find memory bugs</h3>
+<p class="hi" lang="hi">गलत memory छूने पर C चुप रहता है। -Wall और sanitizer गलती पकड़ लेते हैं।</p>
+<p>These are the common mistakes: using an array past its end, using memory after <code>free</code>, calling <code>free</code> twice, and using a variable that has no value.</p>
+<p>Your first helper is the compiler. Add <code>-Wall -Wextra</code> and read each warning.</p>
+<p>Your second helper is the <b>sanitizer</b>. It checks memory while the program runs. Add <code>-g -fsanitize=address,undefined</code> when you compile. It works on Linux and Mac. The gcc in MSYS2 on Windows may not support it.</p>
+<h4>A program with a bug</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdlib.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> *p = malloc(<span class="k">sizeof</span> *p);
+    <span class="k">if</span> (p == <span class="k">NULL</span>) {
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    *p = <span class="n">42</span>;
+    free(p);
+    printf(<span class="s">&quot;%d\n&quot;</span>, *p);    <span class="c">// wrong: used after free</span>
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre></div>
+<h4>The warning</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">gcc</span> -Wall -Wextra bug.c -o bug</code></pre><div class="out"><span>Output</span><pre tabindex="0">bug.c: In function ‘main’:
+bug.c:11:5: warning: pointer ‘p’ used after ‘free’ [-Wuse-after-free]
+   11 |     printf(&quot;%d\n&quot;, *p);    // wrong: used after free
+      |     ^~~~~~~~~~~~~~~~~~
+bug.c:10:5: note: call to ‘free’ here
+   10 |     free(p);
+      |     ^~~~~~~</pre></div></div>
+<h4>The sanitizer</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">gcc</span> -g -fsanitize=address,undefined bug.c -o bug 2&gt; /dev/null
+<span class="k">./bug</span> 2&gt;&amp;1 | grep SUMMARY</code></pre><div class="out"><span>Output</span><pre tabindex="0">SUMMARY: AddressSanitizer: heap-use-after-free /home/asha/c-course/lesson31/bug.c:11 in main</pre></div></div>
+<p>The full report is long, so <code>grep</code> shows only the main line. It names the bug, the file and the line number. To fix it, print the value before <code>free(p)</code>.</p>
+<div class="try"><p><b>Try it:</b> This loop has a bug: <code>int a[3]; for (int i = 0; i &lt;= 3; i++) a[i] = i;</code>. Find it.</p><details><summary>Show answer</summary><p>The array has positions 0, 1 and 2. With <code>i &lt;= 3</code> the loop also writes to <code>a[3]</code>, which is past the end. Write <code>i &lt; 3</code>.</p><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> a[<span class="n">3</span>];
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
+        a[i] = i;
+    }
+    printf(<span class="s">&quot;%d %d %d\n&quot;</span>, a[<span class="n">0</span>], a[<span class="n">1</span>], a[<span class="n">2</span>]);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">0 1 2</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="31"> I finished this lesson</label></article>
+<h2 class="part" id="part7"><small>Part 7</small>Structs and files</h2>
+<article id="l32"><div class="num" aria-hidden="true">32</div><h3>struct: keep related data together</h3>
+<p class="hi" lang="hi">struct कई अलग type की values को एक साथ रखता है, जैसे एक student का नाम और marks।</p>
+<p>A <code>struct</code> groups values that belong together. Each value inside is called a member. Use a dot to reach it.</p>
+<p><code>typedef</code> gives the struct a short name, so you can write <code>Student</code> in place of <code>struct Student</code>.</p>
+<h4>Make and use a struct</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">typedef</span> <span class="k">struct</span> {
+    <span class="k">char</span> name[<span class="n">30</span>];
+    <span class="k">int</span> marks;
+} Student;
+
+<span class="k">void</span> show(Student s) {
+    printf(<span class="s">&quot;%s: %d\n&quot;</span>, s.name, s.marks);
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    Student a = {<span class="s">&quot;Ravi&quot;</span>, <span class="n">80</span>};
+    Student b = a;            <span class="c">// a full copy</span>
+    b.marks = <span class="n">95</span>;
+
+    show(a);
+    show(b);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Ravi: 80
+Ravi: 95</pre></div></div>
+<h4>An array of structs</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">typedef</span> <span class="k">struct</span> {
+    <span class="k">const</span> <span class="k">char</span> *name;
+    <span class="k">int</span> price;
+} Item;
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    Item cart[] = {{<span class="s">&quot;Pen&quot;</span>, <span class="n">10</span>}, {<span class="s">&quot;Book&quot;</span>, <span class="n">50</span>}, {<span class="s">&quot;Bag&quot;</span>, <span class="n">600</span>}};
+    <span class="k">int</span> total = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
+        printf(<span class="s">&quot;%-6s %4d\n&quot;</span>, cart[i].name, cart[i].price);
+        total += cart[i].price;
+    }
+    printf(<span class="s">&quot;%-6s %4d\n&quot;</span>, <span class="s">&quot;Total&quot;</span>, total);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Pen      10
+Book     50
+Bag     600
+Total   660</pre></div></div>
+<p><code>%-6s</code> prints text in 6 places from the left. <code>%4d</code> prints a number in 4 places from the right. This keeps columns straight.</p>
+<div class="try"><p><b>Try it:</b> Make a struct for a point with x and y, and print it as (3, 4).</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">typedef</span> <span class="k">struct</span> {
+    <span class="k">int</span> x;
+    <span class="k">int</span> y;
+} Point;
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    Point p = {<span class="n">3</span>, <span class="n">4</span>};
+    printf(<span class="s">&quot;(%d, %d)\n&quot;</span>, p.x, p.y);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">(3, 4)</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="32"> I finished this lesson</label></article>
+<article id="l33"><div class="num" aria-hidden="true">33</div><h3>Pointers to structs</h3>
+<p class="hi" lang="hi">Struct के pointer से member तक पहुँचने के लिए -&gt; लिखते हैं।</p>
+<p>Copying a big struct is slow, and a copy cannot change the original. So we often send its address. Then use <code>-&gt;</code> in place of the dot. <code>p-&gt;marks</code> is short for <code>(*p).marks</code>.</p>
+<p>Add <code>const</code> when the function only reads the struct.</p>
+<h4>Change a struct inside a function</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">typedef</span> <span class="k">struct</span> {
+    <span class="k">char</span> owner[<span class="n">30</span>];
+    <span class="k">int</span> balance;
+} Account;
+
+<span class="k">void</span> deposit(Account *acc, <span class="k">int</span> amount) {
+    acc-&gt;balance += amount;
+}
+
+<span class="k">void</span> show(<span class="k">const</span> Account *acc) {
+    printf(<span class="s">&quot;%s has Rs %d\n&quot;</span>, acc-&gt;owner, acc-&gt;balance);
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    Account a = {<span class="s">&quot;Meena&quot;</span>, <span class="n">100</span>};
+    deposit(&amp;a, <span class="n">50</span>);
+    show(&amp;a);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Meena has Rs 150</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write a function that doubles the width of a box struct.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">typedef</span> <span class="k">struct</span> {
+    <span class="k">int</span> width;
+    <span class="k">int</span> height;
+} Box;
+
+<span class="k">void</span> widen(Box *b) {
+    b-&gt;width *= <span class="n">2</span>;
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    Box b = {<span class="n">5</span>, <span class="n">3</span>};
+    widen(&amp;b);
+    printf(<span class="s">&quot;%d x %d\n&quot;</span>, b.width, b.height);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">10 x 3</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="33"> I finished this lesson</label></article>
+<article id="l34"><div class="num" aria-hidden="true">34</div><h3>enum and union</h3>
+<p class="hi" lang="hi">enum numbers को नाम देता है। union में एक समय पर एक ही value रहती है।</p>
+<p>An <code>enum</code> gives names to a set of whole numbers. The first name is 0, the next is 1, and so on. It makes a <code>switch</code> easy to read.</p>
+<p>A <code>union</code> looks like a struct, but all its members share the same memory. It holds only one of them at a time. Keep an enum beside it to remember which one is in use.</p>
+<h4>Names for states</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">typedef</span> <span class="k">enum</span> { RED, YELLOW, GREEN } Light;
+
+<span class="k">const</span> <span class="k">char</span> *action(Light light) {
+    <span class="k">switch</span> (light) {
+        <span class="k">case</span> RED: <span class="k">return</span> <span class="s">&quot;Stop&quot;</span>;
+        <span class="k">case</span> YELLOW: <span class="k">return</span> <span class="s">&quot;Get ready&quot;</span>;
+        <span class="k">case</span> GREEN: <span class="k">return</span> <span class="s">&quot;Go&quot;</span>;
+    }
+    <span class="k">return</span> <span class="s">&quot;Unknown&quot;</span>;
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    Light now = GREEN;
+    printf(<span class="s">&quot;%d %s\n&quot;</span>, now, action(now));
+    printf(<span class="s">&quot;%d %s\n&quot;</span>, RED, action(RED));
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">2 Go
+0 Stop</pre></div></div>
+<h4>A value that can be a number or text</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">typedef</span> <span class="k">enum</span> { NUMBER, TEXT } Kind;
+
+<span class="k">typedef</span> <span class="k">struct</span> {
+    Kind kind;
+    <span class="k">union</span> {
+        <span class="k">int</span> number;
+        <span class="k">const</span> <span class="k">char</span> *text;
+    } as;
+} Value;
+
+<span class="k">void</span> show(Value v) {
+    <span class="k">if</span> (v.kind == NUMBER) {
+        printf(<span class="s">&quot;number %d\n&quot;</span>, v.as.number);
+    } <span class="k">else</span> {
+        printf(<span class="s">&quot;text %s\n&quot;</span>, v.as.text);
+    }
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    Value a = {.kind = NUMBER, .as.number = <span class="n">7</span>};
+    Value b = {.kind = TEXT, .as.text = <span class="s">&quot;seven&quot;</span>};
+    show(a);
+    show(b);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">number 7
+text seven</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make an enum for small, medium and large where small starts at 1. Print large.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">typedef</span> <span class="k">enum</span> { SMALL = <span class="n">1</span>, MEDIUM, LARGE } Size;
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    Size s = LARGE;
+    printf(<span class="s">&quot;%d\n&quot;</span>, s);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="34"> I finished this lesson</label></article>
+<article id="l35"><div class="num" aria-hidden="true">35</div><h3>Linked list</h3>
+<p class="hi" lang="hi">Linked list में हर डिब्बा अगले डिब्बे का पता रखता है, जैसे train के डिब्बे जुड़े होते हैं।</p>
+<p>In an array, items sit side by side. In a <b>linked list</b>, each item is a separate box called a node. A node keeps a value and the address of the next node. The last node points to <code>NULL</code>.</p>
+<p>Adding at the front is very fast, because nothing has to move. Finding an item is slower, because you must walk from the start.</p>
+<h4>Add, walk and free</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdlib.h&gt;</span>
+
+<span class="k">typedef</span> <span class="k">struct</span> Node {
+    <span class="k">int</span> value;
+    <span class="k">struct</span> Node *next;
+} Node;
+
+Node *add_front(Node *head, <span class="k">int</span> value) {
+    Node *n = malloc(<span class="k">sizeof</span> *n);
+    <span class="k">if</span> (n == <span class="k">NULL</span>) {
+        printf(<span class="s">&quot;No memory\n&quot;</span>);
+        exit(<span class="n">1</span>);
+    }
+    n-&gt;value = value;
+    n-&gt;next = head;      <span class="c">// the old first node comes after it</span>
+    <span class="k">return</span> n;            <span class="c">// the new first node</span>
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    Node *head = <span class="k">NULL</span>;
+    head = add_front(head, <span class="n">30</span>);
+    head = add_front(head, <span class="n">20</span>);
+    head = add_front(head, <span class="n">10</span>);
+
+    <span class="k">for</span> (Node *n = head; n != <span class="k">NULL</span>; n = n-&gt;next) {
+        printf(<span class="s">&quot;%d -&gt; &quot;</span>, n-&gt;value);
+    }
+    printf(<span class="s">&quot;NULL\n&quot;</span>);
+
+    <span class="k">while</span> (head != <span class="k">NULL</span>) {
+        Node *next = head-&gt;next;   <span class="c">// save it before free</span>
+        free(head);
+        head = next;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">10 -&gt; 20 -&gt; 30 -&gt; NULL</pre></div></div>
+<div class="try"><p><b>Try it:</b> Why do we save <code>head-&gt;next</code> before <code>free(head)</code>?</p><details><summary>Show answer</summary><p>After <code>free(head)</code> that memory is no longer ours. Reading <code>head-&gt;next</code> then would be a use-after-free bug, like the one in lesson 31.</p></details></div>
+<label class="done"><input type="checkbox" data-n="35"> I finished this lesson</label></article>
+<article id="l36"><div class="num" aria-hidden="true">36</div><h3>Read and write files</h3>
+<p class="hi" lang="hi">fopen से file खोलिए, काम कीजिए, फिर fclose से बंद कीजिए।</p>
+<p><code>fopen</code> opens a file. The mode <code>&quot;r&quot;</code> is for reading, <code>&quot;w&quot;</code> for writing and <code>&quot;a&quot;</code> for adding at the end. Be careful: <code>&quot;w&quot;</code> deletes the old content.</p>
+<p><code>fopen</code> gives <code>NULL</code> if it cannot open the file, so check it. <code>fprintf</code> writes like <code>printf</code>, but into a file. <code>fgets</code> reads one line.</p>
+<h4>Write, add and read</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">FILE</span> *f = fopen(<span class="s">&quot;notes.txt&quot;</span>, <span class="s">&quot;w&quot;</span>);
+    <span class="k">if</span> (f == <span class="k">NULL</span>) {
+        printf(<span class="s">&quot;Cannot write the file\n&quot;</span>);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    fprintf(f, <span class="s">&quot;Milk %d\n&quot;</span>, <span class="n">2</span>);
+    fprintf(f, <span class="s">&quot;Bread %d\n&quot;</span>, <span class="n">1</span>);
+    fclose(f);
+
+    f = fopen(<span class="s">&quot;notes.txt&quot;</span>, <span class="s">&quot;a&quot;</span>);      <span class="c">// add at the end</span>
+    <span class="k">if</span> (f == <span class="k">NULL</span>) {
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    fprintf(f, <span class="s">&quot;Eggs %d\n&quot;</span>, <span class="n">12</span>);
+    fclose(f);
+
+    f = fopen(<span class="s">&quot;notes.txt&quot;</span>, <span class="s">&quot;r&quot;</span>);
+    <span class="k">if</span> (f == <span class="k">NULL</span>) {
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    <span class="k">char</span> line[<span class="n">100</span>];
+    <span class="k">while</span> (fgets(line, <span class="k">sizeof</span>(line), f) != <span class="k">NULL</span>) {
+        printf(<span class="s">&quot;%s&quot;</span>, line);           <span class="c">// line already has \n</span>
+    }
+    fclose(f);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Milk 2
+Bread 1
+Eggs 12</pre></div></div>
+<h4>Read values from each line</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">FILE</span> *f = fopen(<span class="s">&quot;notes.txt&quot;</span>, <span class="s">&quot;r&quot;</span>);
+    <span class="k">if</span> (f == <span class="k">NULL</span>) {
+        printf(<span class="s">&quot;Run the first example before this one\n&quot;</span>);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    <span class="k">char</span> item[<span class="n">20</span>];
+    <span class="k">int</span> count, total = <span class="n">0</span>;
+    <span class="k">while</span> (fscanf(f, <span class="s">&quot;%19s %d&quot;</span>, item, &amp;count) == <span class="n">2</span>) {
+        total += count;
+    }
+    fclose(f);
+    printf(<span class="s">&quot;Things to buy: %d\n&quot;</span>, total);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Things to buy: 15</pre></div></div>
+<p><code>%19s</code> reads at most 19 characters, so the 20 places in <code>item</code> are enough. Never write a plain <code>%s</code> when you read.</p>
+<div class="try"><p><b>Try it:</b> Save three names in a file, then count its lines.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">FILE</span> *f = fopen(<span class="s">&quot;names.txt&quot;</span>, <span class="s">&quot;w&quot;</span>);
+    <span class="k">if</span> (f == <span class="k">NULL</span>) {
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    fprintf(f, <span class="s">&quot;Ravi\nAsha\nMeena\n&quot;</span>);
+    fclose(f);
+
+    f = fopen(<span class="s">&quot;names.txt&quot;</span>, <span class="s">&quot;r&quot;</span>);
+    <span class="k">if</span> (f == <span class="k">NULL</span>) {
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    <span class="k">int</span> lines = <span class="n">0</span>, c;
+    <span class="k">while</span> ((c = fgetc(f)) != EOF) {
+        <span class="k">if</span> (c == <span class="s">&#x27;\n&#x27;</span>) {
+            lines++;
+        }
+    }
+    fclose(f);
+    printf(<span class="s">&quot;%d\n&quot;</span>, lines);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3</pre></div></div><p><code>fgetc</code> reads one character. Keep its result in an <code>int</code>, because <code>EOF</code>, the end-of-file sign, is not a normal character.</p></details></div>
+<label class="done"><input type="checkbox" data-n="36"> I finished this lesson</label></article>
+<h2 class="part" id="part8"><small>Part 8</small>Next level</h2>
+<article id="l37"><div class="num" aria-hidden="true">37</div><h3>Handle errors</h3>
+<p class="hi" lang="hi">C में try-except नहीं है। हर function का जवाब खुद check करना पड़ता है।</p>
+<p>C has no <code>try</code> and <code>except</code>. A function tells you about a problem through its return value, and you must check it.</p>
+<p>Many library functions also put an error number in <code>errno</code>. <code>strerror</code> turns that number into words.</p>
+<p>Print errors with <code>fprintf(stderr, ...)</code>. This keeps them apart from normal output. Return 1 from <code>main</code> when something went wrong.</p>
+<h4>A file that is not there</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;errno.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">FILE</span> *f = fopen(<span class="s">&quot;missing.txt&quot;</span>, <span class="s">&quot;r&quot;</span>);
+    <span class="k">if</span> (f == <span class="k">NULL</span>) {
+        fprintf(stderr, <span class="s">&quot;Problem: %s\n&quot;</span>, strerror(errno));
+        printf(<span class="s">&quot;Using empty data\n&quot;</span>);
+        <span class="k">return</span> <span class="n">0</span>;
+    }
+    fclose(f);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Problem: No such file or directory
+Using empty data</pre></div></div>
+<h4>Turn text into a number safely</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdlib.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdbool.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;errno.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;limits.h&gt;</span>
+
+<span class="k">bool</span> to_int(<span class="k">const</span> <span class="k">char</span> *text, <span class="k">int</span> *out) {
+    <span class="k">char</span> *end;
+    errno = <span class="n">0</span>;
+    <span class="k">long</span> n = strtol(text, &amp;end, <span class="n">10</span>);
+    <span class="k">if</span> (end == text || *end != <span class="s">&#x27;\0&#x27;</span>) {
+        <span class="k">return</span> <span class="k">false</span>;                  <span class="c">// not a clean number</span>
+    }
+    <span class="k">if</span> (errno == ERANGE || n &lt; INT_MIN || n &gt; INT_MAX) {
+        <span class="k">return</span> <span class="k">false</span>;                  <span class="c">// too big or too small</span>
+    }
+    *out = (<span class="k">int</span>)n;
+    <span class="k">return</span> <span class="k">true</span>;
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">const</span> <span class="k">char</span> *tests[] = {<span class="s">&quot;25&quot;</span>, <span class="s">&quot;12abc&quot;</span>, <span class="s">&quot;99999999999&quot;</span>};
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
+        <span class="k">int</span> n;
+        <span class="k">if</span> (to_int(tests[i], &amp;n)) {
+            printf(<span class="s">&quot;%s is ok\n&quot;</span>, tests[i]);
+        } <span class="k">else</span> {
+            printf(<span class="s">&quot;%s is not ok\n&quot;</span>, tests[i]);
+        }
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">25 is ok
+12abc is not ok
+99999999999 is not ok</pre></div></div>
+<p>There is also a function named <code>atoi</code>, but it cannot tell you that the text was wrong. <code>strtol</code> can.</p>
+<div class="try"><p><b>Try it:</b> Write a function that returns <code>false</code> if marks are not between 0 and 100.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdbool.h&gt;</span>
+
+<span class="k">bool</span> valid_marks(<span class="k">int</span> marks) {
+    <span class="k">return</span> marks &gt;= <span class="n">0</span> &amp;&amp; marks &lt;= <span class="n">100</span>;
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    printf(<span class="s">&quot;%s\n&quot;</span>, valid_marks(<span class="n">75</span>) ? <span class="s">&quot;ok&quot;</span> : <span class="s">&quot;wrong&quot;</span>);
+    printf(<span class="s">&quot;%s\n&quot;</span>, valid_marks(<span class="n">150</span>) ? <span class="s">&quot;ok&quot;</span> : <span class="s">&quot;wrong&quot;</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">ok
+wrong</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="37"> I finished this lesson</label></article>
+<article id="l38"><div class="num" aria-hidden="true">38</div><h3>The preprocessor and macros</h3>
+<p class="hi" lang="hi"># वाली lines compile होने से पहले काम करती हैं।</p>
+<p>Lines that start with <code>#</code> are handled before the real compiling. <code>#include</code> pastes in another file. <code>#define</code> replaces a name with text.</p>
+<p>A <b>macro</b> can also take a value. It only replaces text, so put brackets around everything. For most jobs a normal function is safer.</p>
+<p><code>#ifdef</code> keeps some code only when a name is defined. It is useful for messages that you want only while testing.</p>
+<h4>Why brackets matter</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">#define</span> BAD_DOUBLE(x) x + x
+<span class="k">#define</span> DOUBLE(x) ((x) + (x))
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    printf(<span class="s">&quot;%d\n&quot;</span>, <span class="n">10</span> * BAD_DOUBLE(<span class="n">3</span>));   <span class="c">// 10 * 3 + 3</span>
+    printf(<span class="s">&quot;%d\n&quot;</span>, <span class="n">10</span> * DOUBLE(<span class="n">3</span>));       <span class="c">// 10 * (3 + 3)</span>
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">33
+60</pre></div></div>
+<h4>Test messages you can switch on</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+<span class="k">#ifdef</span> DEBUG
+    printf(<span class="s">&quot;Debug: line %d\n&quot;</span>, __LINE__);
+<span class="k">#endif</span>
+    printf(<span class="s">&quot;App is running\n&quot;</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre></div><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">gcc</span> -Wall app.c -o app
+<span class="k">./app</span>
+<span class="k">gcc</span> -Wall -DDEBUG app.c -o app
+<span class="k">./app</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">App is running
+Debug: line 5
+App is running</pre></div></div>
+<p><code>-DDEBUG</code> defines the name <code>DEBUG</code> from outside. The code itself did not change.</p>
+<div class="try"><p><b>Try it:</b> Write a safe macro <code>SQUARE</code> and print the square of 2 + 1.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">#define</span> SQUARE(x) ((x) * (x))
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    printf(<span class="s">&quot;%d\n&quot;</span>, SQUARE(<span class="n">2</span> + <span class="n">1</span>));
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">9</pre></div></div><p>Without the inner brackets it would become <code>2 + 1 * 2 + 1</code>, which is 5.</p></details></div>
+<label class="done"><input type="checkbox" data-n="38"> I finished this lesson</label></article>
+<article id="l39"><div class="num" aria-hidden="true">39</div><h3>Many files, one program</h3>
+<p class="hi" lang="hi">बड़े project को कई files में बाँटते हैं। .h file बताती है कि क्या मिलेगा, .c file में असली code होता है।</p>
+<p>Put prototypes in a <b>header</b> file that ends in <code>.h</code>. Put the full functions in a <code>.c</code> file. Other files then include the header.</p>
+<p>The <code>#ifndef</code> lines in the header are a guard. They stop the same header from being pasted twice.</p>
+<p>Use <code>&lt; &gt;</code> for system headers and <code>&quot; &quot;</code> for your own.</p>
+<h4>File 1: tools.h</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#ifndef</span> TOOLS_H
+<span class="k">#define</span> TOOLS_H
+
+<span class="k">int</span> add(<span class="k">int</span> a, <span class="k">int</span> b);
+
+<span class="k">#endif</span></code></pre></div>
+<h4>File 2: tools.c</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&quot;tools.h&quot;</span>
+
+<span class="k">int</span> add(<span class="k">int</span> a, <span class="k">int</span> b) {
+    <span class="k">return</span> a + b;
+}</code></pre></div>
+<h4>File 3: main.c, with values from the command line</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdlib.h&gt;</span>
+<span class="k">#include</span> <span class="s">&quot;tools.h&quot;</span>
+
+<span class="k">int</span> main(<span class="k">int</span> argc, <span class="k">char</span> *argv[]) {
+    <span class="k">if</span> (argc != <span class="n">3</span>) {
+        printf(<span class="s">&quot;Use it like this: %s 2 3\n&quot;</span>, argv[<span class="n">0</span>]);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    <span class="k">int</span> a = (<span class="k">int</span>)strtol(argv[<span class="n">1</span>], <span class="k">NULL</span>, <span class="n">10</span>);
+    <span class="k">int</span> b = (<span class="k">int</span>)strtol(argv[<span class="n">2</span>], <span class="k">NULL</span>, <span class="n">10</span>);
+    printf(<span class="s">&quot;%d\n&quot;</span>, add(a, b));
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre></div>
+<h4>Build them together</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">gcc</span> -Wall main.c tools.c -o sum
+<span class="k">./sum</span>
+<span class="k">./sum</span> 20 22</code></pre><div class="out"><span>Output</span><pre tabindex="0">Use it like this: ./sum 2 3
+42</pre></div></div>
+<p><code>argc</code> is the number of words you typed, and <code>argv</code> holds the words. <code>argv[0]</code> is the name of the program itself.</p>
+<p>In bigger projects, a tool called <code>make</code> compiles only the files that changed.</p>
+<div class="try"><p><b>Try it:</b> You add a function <code>multiply</code> to <code>tools.c</code>. What else must you change before <code>main.c</code> can use it?</p><details><summary>Show answer</summary><p>Add its prototype to <code>tools.h</code>: <code>int multiply(int a, int b);</code>. Then compile both <code>.c</code> files again.</p></details></div>
+<label class="done"><input type="checkbox" data-n="39"> I finished this lesson</label></article>
+<article id="l40"><div class="num" aria-hidden="true">40</div><h3>Function pointers and qsort</h3>
+<p class="hi" lang="hi">Function का भी address होता है, इसलिए एक function दूसरे function को दिया जा सकता है।</p>
+<p>A function also has an address, so you can keep it in a variable or send it to another function. <code>int (*job)(int, int)</code> means: <code>job</code> points to a function that takes two ints and returns an int.</p>
+<p><code>qsort</code> from <code>stdlib.h</code> sorts any array. You give it a function that compares two items. Return a negative number if the first should come first, 0 if they are equal, and a positive number if it should come later.</p>
+<h4>Send a function to a function</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> add(<span class="k">int</span> a, <span class="k">int</span> b) { <span class="k">return</span> a + b; }
+<span class="k">int</span> multiply(<span class="k">int</span> a, <span class="k">int</span> b) { <span class="k">return</span> a * b; }
+
+<span class="k">int</span> run(<span class="k">int</span> (*job)(<span class="k">int</span>, <span class="k">int</span>), <span class="k">int</span> a, <span class="k">int</span> b) {
+    <span class="k">return</span> job(a, b);
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    printf(<span class="s">&quot;%d\n&quot;</span>, run(add, <span class="n">4</span>, <span class="n">5</span>));
+    printf(<span class="s">&quot;%d\n&quot;</span>, run(multiply, <span class="n">4</span>, <span class="n">5</span>));
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">9
+20</pre></div></div>
+<h4>Sort students by marks</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdlib.h&gt;</span>
+
+<span class="k">typedef</span> <span class="k">struct</span> {
+    <span class="k">const</span> <span class="k">char</span> *name;
+    <span class="k">int</span> marks;
+} Student;
+
+<span class="k">int</span> by_marks(<span class="k">const</span> <span class="k">void</span> *a, <span class="k">const</span> <span class="k">void</span> *b) {
+    <span class="k">const</span> Student *x = a;
+    <span class="k">const</span> Student *y = b;
+    <span class="k">return</span> (y-&gt;marks &gt; x-&gt;marks) - (y-&gt;marks &lt; x-&gt;marks);
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    Student list[] = {{<span class="s">&quot;Ravi&quot;</span>, <span class="n">72</span>}, {<span class="s">&quot;Asha&quot;</span>, <span class="n">91</span>}, {<span class="s">&quot;John&quot;</span>, <span class="n">85</span>}};
+    qsort(list, <span class="n">3</span>, <span class="k">sizeof</span>(list[<span class="n">0</span>]), by_marks);
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {
+        printf(<span class="s">&quot;%d. %s %d\n&quot;</span>, i + <span class="n">1</span>, list[i].name, list[i].marks);
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">1. Asha 91
+2. John 85
+3. Ravi 72</pre></div></div>
+<p><code>const void *</code> means an address of any type. Inside the function we say what type it really is. Here the highest marks come first.</p>
+<div class="try"><p><b>Try it:</b> Sort the numbers {40, 10, 30} from small to big with <code>qsort</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdlib.h&gt;</span>
+
+<span class="k">int</span> by_value(<span class="k">const</span> <span class="k">void</span> *a, <span class="k">const</span> <span class="k">void</span> *b) {
+    <span class="k">int</span> x = *(<span class="k">const</span> <span class="k">int</span> *)a;
+    <span class="k">int</span> y = *(<span class="k">const</span> <span class="k">int</span> *)b;
+    <span class="k">return</span> (x &gt; y) - (x &lt; y);
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> nums[] = {<span class="n">40</span>, <span class="n">10</span>, <span class="n">30</span>};
+    qsort(nums, <span class="n">3</span>, <span class="k">sizeof</span>(nums[<span class="n">0</span>]), by_value);
+    printf(<span class="s">&quot;%d %d %d\n&quot;</span>, nums[<span class="n">0</span>], nums[<span class="n">1</span>], nums[<span class="n">2</span>]);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">10 30 40</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="40"> I finished this lesson</label></article>
+<article id="l41"><div class="num" aria-hidden="true">41</div><h3>Work with bits</h3>
+<p class="hi" lang="hi">Computer हर number को 0 और 1 में रखता है। Bit operators इन्हें सीधे बदलते हैं।</p>
+<p>A computer stores each number as bits, which are 0 or 1. For example, 5 is <code>101</code> and 6 is <code>110</code>.</p>
+<p><code>&amp;</code> keeps bits that are 1 in both numbers. <code>|</code> keeps bits that are 1 in any of them. <code>^</code> keeps bits that are different. <code>&lt;&lt;</code> moves bits to the left, and each step doubles the number.</p>
+<p>Do not mix up <code>&amp;</code> with <code>&amp;&amp;</code>. One works on bits, and the other joins two conditions. Use unsigned types for bit work.</p>
+<h4>Basic bit operators</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">unsigned</span> <span class="k">int</span> a = <span class="n">5</span>, b = <span class="n">6</span>;      <span class="c">// 101 and 110</span>
+    printf(<span class="s">&quot;%u\n&quot;</span>, a &amp; b);          <span class="c">// 100</span>
+    printf(<span class="s">&quot;%u\n&quot;</span>, a | b);          <span class="c">// 111</span>
+    printf(<span class="s">&quot;%u\n&quot;</span>, a ^ b);          <span class="c">// 011</span>
+    printf(<span class="s">&quot;%u\n&quot;</span>, a &lt;&lt; <span class="n">1</span>);         <span class="c">// 1010</span>
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">4
+7
+3
+10</pre></div></div>
+<h4>Many yes/no values in one number</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">#define</span> CAN_READ  (<span class="n">1u</span> &lt;&lt; <span class="n">0</span>)
+<span class="k">#define</span> CAN_WRITE (<span class="n">1u</span> &lt;&lt; <span class="n">1</span>)
+<span class="k">#define</span> CAN_SHARE (<span class="n">1u</span> &lt;&lt; <span class="n">2</span>)
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">unsigned</span> <span class="k">int</span> user = <span class="n">0</span>;
+    user |= CAN_READ | CAN_SHARE;    <span class="c">// switch on</span>
+    user &amp;= ~CAN_SHARE;              <span class="c">// switch off</span>
+
+    printf(<span class="s">&quot;Read: %s\n&quot;</span>, (user &amp; CAN_READ) ? <span class="s">&quot;yes&quot;</span> : <span class="s">&quot;no&quot;</span>);
+    printf(<span class="s">&quot;Write: %s\n&quot;</span>, (user &amp; CAN_WRITE) ? <span class="s">&quot;yes&quot;</span> : <span class="s">&quot;no&quot;</span>);
+    printf(<span class="s">&quot;Share: %s\n&quot;</span>, (user &amp; CAN_SHARE) ? <span class="s">&quot;yes&quot;</span> : <span class="s">&quot;no&quot;</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Read: yes
+Write: no
+Share: no</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print 13 in binary with 4 digits.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">unsigned</span> <span class="k">int</span> n = <span class="n">13</span>;
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">3</span>; i &gt;= <span class="n">0</span>; i--) {
+        printf(<span class="s">&quot;%u&quot;</span>, (n &gt;&gt; i) &amp; <span class="n">1u</span>);
+    }
+    printf(<span class="s">&quot;\n&quot;</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">1101</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="41"> I finished this lesson</label></article>
+<h2 class="part" id="part9"><small>Part 9</small>Build projects</h2>
+<article id="l42"><div class="num" aria-hidden="true">42</div><h3>Project: ATM menu</h3>
+<p class="hi" lang="hi">Loop, switch, function और pointer को जोड़कर एक छोटा ATM।</p>
+<p>This project is a small bank machine. It uses a loop for the menu, <code>switch</code> for the choice, a function to read numbers safely and a pointer to change the balance.</p>
+<p><code>read_int</code> reads a full line and checks it, so typing a word does not break the program. This function is useful in your own projects too. It returns <code>false</code> when the input is not a number.</p>
+<h4>The full program</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdlib.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdbool.h&gt;</span>
+
+<span class="k">#define</span> MAX_AMOUNT <span class="n">50000</span>
+
+<span class="k">bool</span> read_int(<span class="k">const</span> <span class="k">char</span> *question, <span class="k">int</span> *out) {
+    <span class="k">char</span> line[<span class="n">50</span>];
+    <span class="k">char</span> *end;
+    printf(<span class="s">&quot;%s&quot;</span>, question);
+    <span class="k">if</span> (fgets(line, <span class="k">sizeof</span>(line), stdin) == <span class="k">NULL</span>) {
+        printf(<span class="s">&quot;\nInput closed. Bye!\n&quot;</span>);
+        exit(<span class="n">0</span>);
+    }
+    <span class="k">long</span> n = strtol(line, &amp;end, <span class="n">10</span>);
+    <span class="k">if</span> (end == line || *end != <span class="s">&#x27;\n&#x27;</span> || n &lt; <span class="n">0</span> || n &gt; MAX_AMOUNT) {
+        <span class="k">return</span> <span class="k">false</span>;
+    }
+    *out = (<span class="k">int</span>)n;
+    <span class="k">return</span> <span class="k">true</span>;
+}
+
+<span class="k">void</span> deposit(<span class="k">int</span> *balance) {
+    <span class="k">int</span> amount;
+    <span class="k">if</span> (!read_int(<span class="s">&quot;Amount: &quot;</span>, &amp;amount) || amount == <span class="n">0</span>) {
+        printf(<span class="s">&quot;Wrong amount\n&quot;</span>);
+        <span class="k">return</span>;
+    }
+    *balance += amount;
+    printf(<span class="s">&quot;Added Rs %d\n&quot;</span>, amount);
+}
+
+<span class="k">void</span> withdraw(<span class="k">int</span> *balance) {
+    <span class="k">int</span> amount;
+    <span class="k">if</span> (!read_int(<span class="s">&quot;Amount: &quot;</span>, &amp;amount) || amount == <span class="n">0</span>) {
+        printf(<span class="s">&quot;Wrong amount\n&quot;</span>);
+    } <span class="k">else</span> <span class="k">if</span> (amount &gt; *balance) {
+        printf(<span class="s">&quot;Not enough money\n&quot;</span>);
+    } <span class="k">else</span> {
+        *balance -= amount;
+        printf(<span class="s">&quot;Take your Rs %d\n&quot;</span>, amount);
+    }
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> balance = <span class="n">1000</span>;
+    <span class="k">int</span> choice;
+
+    printf(<span class="s">&quot;1 Balance  2 Deposit  3 Withdraw  4 Exit\n&quot;</span>);
+    <span class="k">while</span> (<span class="k">true</span>) {
+        <span class="k">if</span> (!read_int(<span class="s">&quot;Choice: &quot;</span>, &amp;choice)) {
+            choice = <span class="n">0</span>;             <span class="c">// goes to default below</span>
+        }
+        <span class="k">switch</span> (choice) {
+            <span class="k">case</span> <span class="n">1</span>: printf(<span class="s">&quot;Balance: Rs %d\n&quot;</span>, balance); <span class="k">break</span>;
+            <span class="k">case</span> <span class="n">2</span>: deposit(&amp;balance); <span class="k">break</span>;
+            <span class="k">case</span> <span class="n">3</span>: withdraw(&amp;balance); <span class="k">break</span>;
+            <span class="k">case</span> <span class="n">4</span>: printf(<span class="s">&quot;Thank you!\n&quot;</span>); <span class="k">return</span> <span class="n">0</span>;
+            <span class="k">default</span>: printf(<span class="s">&quot;Please pick 1 to 4\n&quot;</span>);
+        }
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">1 Balance  2 Deposit  3 Withdraw  4 Exit
+Choice: 2
+Amount: 500
+Added Rs 500
+Choice: 3
+Amount: 2000
+Not enough money
+Choice: 3
+Amount: 300
+Take your Rs 300
+Choice: hello
+Please pick 1 to 4
+Choice: 1
+Balance: Rs 1200
+Choice: 4
+Thank you!</pre></div></div>
+<h4>Ideas to make it better</h4>
+<p>Ask for a PIN first and allow only 3 tries. Then keep the last 5 transactions in an array and add a menu item that shows them.</p>
+<div class="try"><p><b>Try it:</b> Write a function that checks a PIN and allows 3 tries. Test it with the wrong PINs 1111 and 2222, then the right one, 4321.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdbool.h&gt;</span>
+
+<span class="k">bool</span> check_pin(<span class="k">const</span> <span class="k">int</span> tries[], <span class="k">int</span> count, <span class="k">int</span> pin) {
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; count &amp;&amp; i &lt; <span class="n">3</span>; i++) {
+        <span class="k">if</span> (tries[i] == pin) {
+            <span class="k">return</span> <span class="k">true</span>;
+        }
+        printf(<span class="s">&quot;Wrong PIN\n&quot;</span>);
+    }
+    <span class="k">return</span> <span class="k">false</span>;
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">int</span> typed[] = {<span class="n">1111</span>, <span class="n">2222</span>, <span class="n">4321</span>};
+    <span class="k">if</span> (check_pin(typed, <span class="n">3</span>, <span class="n">4321</span>)) {
+        printf(<span class="s">&quot;Welcome\n&quot;</span>);
+    } <span class="k">else</span> {
+        printf(<span class="s">&quot;Card blocked\n&quot;</span>);
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Wrong PIN
+Wrong PIN
+Welcome</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="42"> I finished this lesson</label></article>
+<article id="l43"><div class="num" aria-hidden="true">43</div><h3>Project: student records</h3>
+<p class="hi" lang="hi">Struct, file, malloc और qsort को जोड़कर एक असली काम का program।</p>
+<p>This project keeps students in a file, so they are still there when you run it again. It uses almost everything from this course: structs, <code>realloc</code>, files, <code>qsort</code> and values from the command line.</p>
+<p>Each student is one line in <code>students.txt</code>: first the marks, then the name. The name comes last because it can have spaces.</p>
+<h4>Save this as students.c</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdlib.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string.h&gt;</span>
+
+<span class="k">#define</span> DATA_FILE <span class="s">&quot;students.txt&quot;</span>
+
+<span class="k">typedef</span> <span class="k">struct</span> {
+    <span class="k">int</span> marks;
+    <span class="k">char</span> name[<span class="n">40</span>];
+} Student;
+
+<span class="k">typedef</span> <span class="k">struct</span> {
+    Student *items;
+    <span class="k">int</span> count;
+    <span class="k">int</span> space;
+} List;
+
+<span class="k">void</span> push(List *list, Student s) {
+    <span class="k">if</span> (list-&gt;count == list-&gt;space) {
+        <span class="k">int</span> space = list-&gt;space == <span class="n">0</span> ? <span class="n">4</span> : list-&gt;space * <span class="n">2</span>;
+        Student *bigger = realloc(list-&gt;items, space * <span class="k">sizeof</span> *bigger);
+        <span class="k">if</span> (bigger == <span class="k">NULL</span>) {
+            fprintf(stderr, <span class="s">&quot;No memory\n&quot;</span>);
+            exit(<span class="n">1</span>);
+        }
+        list-&gt;items = bigger;
+        list-&gt;space = space;
+    }
+    list-&gt;items[list-&gt;count] = s;
+    list-&gt;count++;
+}
+
+List load(<span class="k">void</span>) {
+    List list = {<span class="k">NULL</span>, <span class="n">0</span>, <span class="n">0</span>};
+    <span class="k">FILE</span> *f = fopen(DATA_FILE, <span class="s">&quot;r&quot;</span>);
+    <span class="k">if</span> (f == <span class="k">NULL</span>) {
+        <span class="k">return</span> list;              <span class="c">// no file yet, so an empty list</span>
+    }
+    Student s;
+    <span class="k">while</span> (fscanf(f, <span class="s">&quot;%d %39[^\n]&quot;</span>, &amp;s.marks, s.name) == <span class="n">2</span>) {
+        push(&amp;list, s);
+    }
+    fclose(f);
+    <span class="k">return</span> list;
+}
+
+<span class="k">int</span> add(<span class="k">const</span> <span class="k">char</span> *name, <span class="k">const</span> <span class="k">char</span> *marks_text) {
+    <span class="k">char</span> *end;
+    <span class="k">long</span> marks = strtol(marks_text, &amp;end, <span class="n">10</span>);
+    <span class="k">if</span> (end == marks_text || *end != <span class="s">&#x27;\0&#x27;</span> || marks &lt; <span class="n">0</span> || marks &gt; <span class="n">100</span>) {
+        printf(<span class="s">&quot;Marks must be 0 to 100\n&quot;</span>);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    <span class="k">if</span> (name[<span class="n">0</span>] == <span class="s">&#x27;\0&#x27;</span> || strlen(name) &gt; <span class="n">39</span> || strchr(name, <span class="s">&#x27;\n&#x27;</span>)) {
+        printf(<span class="s">&quot;The name must have 1 to 39 letters\n&quot;</span>);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    <span class="k">FILE</span> *f = fopen(DATA_FILE, <span class="s">&quot;a&quot;</span>);
+    <span class="k">if</span> (f == <span class="k">NULL</span>) {
+        printf(<span class="s">&quot;Cannot open %s\n&quot;</span>, DATA_FILE);
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    fprintf(f, <span class="s">&quot;%ld %s\n&quot;</span>, marks, name);
+    fclose(f);
+    printf(<span class="s">&quot;Saved %s\n&quot;</span>, name);
+    <span class="k">return</span> <span class="n">0</span>;
+}
+
+<span class="k">int</span> by_marks(<span class="k">const</span> <span class="k">void</span> *a, <span class="k">const</span> <span class="k">void</span> *b) {
+    <span class="k">const</span> Student *x = a;
+    <span class="k">const</span> Student *y = b;
+    <span class="k">return</span> (y-&gt;marks &gt; x-&gt;marks) - (y-&gt;marks &lt; x-&gt;marks);
+}
+
+<span class="k">int</span> show(<span class="k">void</span>) {
+    List list = load();
+    <span class="k">if</span> (list.count == <span class="n">0</span>) {
+        printf(<span class="s">&quot;No students yet\n&quot;</span>);
+        <span class="k">return</span> <span class="n">0</span>;
+    }
+    qsort(list.items, list.count, <span class="k">sizeof</span>(Student), by_marks);
+    <span class="k">int</span> total = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; list.count; i++) {
+        printf(<span class="s">&quot;%d. %-15s %3d\n&quot;</span>, i + <span class="n">1</span>,
+               list.items[i].name, list.items[i].marks);
+        total += list.items[i].marks;
+    }
+    printf(<span class="s">&quot;Average: %.1f\n&quot;</span>, (<span class="k">double</span>)total / list.count);
+    free(list.items);
+    <span class="k">return</span> <span class="n">0</span>;
+}
+
+<span class="k">int</span> main(<span class="k">int</span> argc, <span class="k">char</span> *argv[]) {
+    <span class="k">if</span> (argc == <span class="n">4</span> &amp;&amp; strcmp(argv[<span class="n">1</span>], <span class="s">&quot;add&quot;</span>) == <span class="n">0</span>) {
+        <span class="k">return</span> add(argv[<span class="n">2</span>], argv[<span class="n">3</span>]);
+    }
+    <span class="k">if</span> (argc == <span class="n">2</span> &amp;&amp; strcmp(argv[<span class="n">1</span>], <span class="s">&quot;show&quot;</span>) == <span class="n">0</span>) {
+        <span class="k">return</span> show();
+    }
+    printf(<span class="s">&quot;Use: %s add \&quot;Name\&quot; marks\n&quot;</span>, argv[<span class="n">0</span>]);
+    printf(<span class="s">&quot;     %s show\n&quot;</span>, argv[<span class="n">0</span>]);
+    <span class="k">return</span> <span class="n">1</span>;
+}</code></pre></div>
+<h4>Compile it and add some students</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">gcc</span> -Wall -Wextra students.c -o students
+<span class="k">./students</span> show
+<span class="k">./students</span> add <span class="s">&quot;Ravi Kumar&quot;</span> 72
+<span class="k">./students</span> add <span class="s">&quot;Asha Verma&quot;</span> 91
+<span class="k">./students</span> add <span class="s">&quot;John&quot;</span> 85
+<span class="k">./students</span> add <span class="s">&quot;Meena&quot;</span> 150
+<span class="k">./students</span> show</code></pre><div class="out"><span>Output</span><pre tabindex="0">No students yet
+Saved Ravi Kumar
+Saved Asha Verma
+Saved John
+Marks must be 0 to 100
+1. Asha Verma       91
+2. John             85
+3. Ravi Kumar       72
+Average: 82.7</pre></div></div>
+<p><code>%39[^\n]</code> reads up to 39 characters until the end of the line, so a name with spaces works. Meena was not saved because 150 is more than 100.</p>
+<div class="try"><p><b>Try it:</b> Write a function that counts how many students passed. Passing marks are 33.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+
+<span class="k">typedef</span> <span class="k">struct</span> {
+    <span class="k">int</span> marks;
+    <span class="k">const</span> <span class="k">char</span> *name;
+} Student;
+
+<span class="k">int</span> passed(<span class="k">const</span> Student list[], <span class="k">int</span> count) {
+    <span class="k">int</span> total = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; count; i++) {
+        <span class="k">if</span> (list[i].marks &gt;= <span class="n">33</span>) {
+            total++;
+        }
+    }
+    <span class="k">return</span> total;
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    Student list[] = {{<span class="n">72</span>, <span class="s">&quot;Ravi&quot;</span>}, {<span class="n">20</span>, <span class="s">&quot;Amit&quot;</span>}, {<span class="n">91</span>, <span class="s">&quot;Asha&quot;</span>}};
+    printf(<span class="s">&quot;%d of %d passed\n&quot;</span>, passed(list, <span class="n">3</span>), <span class="n">3</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">2 of 3 passed</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="43"> I finished this lesson</label></article>
+<section class="next">
+<h2 class="part">What to learn next</h2>
+<p>You now know the core of C. Pick one direction and build something small:</p>
+<ul>
+<li><b>More C:</b> stacks, queues, trees and hash tables, all written by you</li>
+<li><b>Tools:</b> <code>gdb</code> to find bugs step by step, and <code>make</code> to build big projects</li>
+<li><b>Small devices:</b> Arduino or ESP32 boards, to control lights and sensors</li>
+<li><b>Linux:</b> processes, threads and network programs</li>
+<li><b>Next language:</b> C++, which adds classes and many ready tools to what you know</li>
+</ul>
+<p>A free reference for every C function is at <a href="https://en.cppreference.com/w/c">cppreference.com</a>.</p>
+</section>
+</main>
+</div>
+</div>
+<script>
+(function(){
+  var KEY='c-course-done',done={};
+  try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  var boxes=document.querySelectorAll('.done input');
+  function show(){
+    var c=0;boxes.forEach(function(b){if(b.checked)c++});
+    document.getElementById('prog').value=c;
+    document.getElementById('count').textContent=c+' / '+boxes.length;
+  }
+  boxes.forEach(function(b){
+    b.checked=!!done[b.dataset.n];
+    b.addEventListener('change',function(){
+      done[b.dataset.n]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+      show();
+    });
+  });
+  show();
+  var small=window.matchMedia('(max-width:959px)').matches,menu=document.getElementById('menu');
+  if(small){
+    menu.open=false;
+    menu.addEventListener('click',function(e){if(e.target.tagName==='A')setTimeout(function(){menu.open=false;var t=document.querySelector(e.target.getAttribute('href'));if(t)t.scrollIntoView()},0)});
+  }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var code=btn.parentNode.querySelector('code');
+      function say(t){btn.textContent=t;setTimeout(function(){btn.textContent='Copy'},1500)}
+      function pick(){var r=document.createRange();r.selectNodeContents(code);var s=getSelection();s.removeAllRanges();s.addRange(r);say('Selected')}
+      if(navigator.clipboard)navigator.clipboard.writeText(code.textContent).then(function(){say('Copied')},pick);else pick();
+    });
+  });
+})();
+</script>
+</body>
+</html>
