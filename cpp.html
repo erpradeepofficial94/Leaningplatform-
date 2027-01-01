@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C++ Full Course for Beginners</title>
+<meta name="description" content="Learn C++ from zero in simple English with Hindi notes. 42 lessons with examples, output and practice.">
+<style>
+:root{--bg:#f3f7f5;--card:#fff;--ink:#16302b;--soft:#4b635d;--line:#cfddd8;--acc:#0b6b57;--mark:#f2b632;--code:#12241f;--tint:#e3efea}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a17;--card:#152520;--ink:#e3eeea;--soft:#a3b8b1;--line:#2b4039;--acc:#6fd3b8;--mark:#f2b632;--code:#091210;--tint:#1c312a}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:15px}
+.bar a{font-weight:700;text-decoration:none;padding:8px 0;white-space:nowrap}
+.bar progress{flex:1;min-width:40px;height:8px;accent-color:var(--acc)}
+.bar span{white-space:nowrap}
+.wrap{max-width:1120px;margin:auto;padding:0 16px 64px}
+header{padding:40px 0 24px;max-width:680px}
+h1{font-size:clamp(2.1rem,8vw,3.4rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+header p{margin:0 0 10px;color:var(--soft)}
+nav{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 16px}
+nav summary{font-weight:700;padding:12px 0;cursor:pointer}
+nav h3{font-size:.95rem;margin:14px 0 2px}
+nav ol{margin:0 0 10px;padding-left:2em;color:var(--soft)}
+nav li a{display:block;padding:5px 0;text-decoration:none}
+nav li a:hover{text-decoration:underline}
+main{min-width:0;max-width:720px}
+.part{font-size:1.9rem;line-height:1.2;margin:56px 0 8px;padding-top:16px;border-top:4px solid var(--mark)}
+.part small{display:block;font-size:.95rem;font-weight:600;color:var(--soft)}
+article{position:relative;padding:28px 0 24px;border-bottom:1px solid var(--line)}
+article h3{font-size:1.45rem;line-height:1.25;margin:0 0 8px;padding-left:46px;min-height:34px;display:flex;align-items:center}
+.num{position:absolute;left:0;top:28px;width:34px;height:34px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:700;display:grid;place-items:center}
+.hi{background:var(--tint);border-radius:8px;padding:10px 14px;margin:12px 0}
+article p{margin:10px 0}
+h4{margin:20px 0 6px;font-size:1rem}
+p code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:.9em;white-space:pre-wrap;overflow-wrap:anywhere}
+pre,code{font-family:ui-monospace,Consolas,Menlo,"Roboto Mono",monospace}
+.ex{position:relative;border-radius:10px;overflow:hidden;background:var(--code);border:1px solid var(--line)}
+.ex pre{margin:0;overflow-x:auto;font-size:14px;line-height:1.6}
+.code{padding:44px 16px 16px;color:#e6f0ec}
+.k{color:#7fd6bd}.s{color:#f5cb6b}.c{color:#93aaa2}.n{color:#f4a58a}
+.copy{position:absolute;top:0;right:0;min-height:40px;min-width:64px;padding:0 14px;background:none;border:0;color:#cfe2db;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.copy:hover{color:#fff;text-decoration:underline}
+.out{background:var(--card);padding:10px 16px 14px}
+.out span{font-size:13px;font-weight:600;color:var(--soft)}
+.try{margin:22px 0 10px;padding:4px 16px 12px;border:1px dashed var(--acc);border-radius:10px}
+.try summary{cursor:pointer;color:var(--acc);font-weight:600;padding:8px 0}
+.done{display:inline-flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--acc)}
+.next{padding-top:8px}
+.next li{margin:6px 0}
+@media (min-width:960px){.cols{display:grid;grid-template-columns:290px 1fr;gap:56px;align-items:start}nav{position:sticky;top:72px;max-height:calc(100vh - 90px);overflow:auto}.part:first-child{margin-top:0}}
+@media print{.bar,nav,.copy,.done{display:none}}
+</style>
+</head>
+<body id="top">
+<div class="bar"><a href="index.html">Home</a><progress id="prog" max="42" value="0" aria-label="Lessons finished"></progress><span id="count">0 / 42</span></div>
+<div class="wrap">
+<header>
+<h1>Learn C++ from zero</h1>
+<p>42 short lessons in simple English. Each one has an example, its output and a practice question.</p>
+<p lang="hi">हर lesson की शुरुआत में हिंदी में एक आसान line है। रोज़ एक या दो lesson कीजिए और code खुद लिखकर चलाइए।</p>
+</header>
+<div class="cols">
+<nav aria-label="Lessons"><details id="menu" open><summary>All lessons</summary>
+<h3>Start here</h3><ol start="1">
+<li><a href="#l1">What is C++?</a></li>
+<li><a href="#l2">Install and run C++</a></li>
+<li><a href="#l3">Print and comments</a></li>
+<li><a href="#l4">Variables and data types</a></li>
+<li><a href="#l5">const, auto and number limits</a></li>
+<li><a href="#l6">Take input</a></li>
+<li><a href="#l7">Operators</a></li>
+</ol>
+<h3>Decisions and loops</h3><ol start="8">
+<li><a href="#l8">if, else if, else</a></li>
+<li><a href="#l9">switch and enum</a></li>
+<li><a href="#l10">for loop</a></li>
+<li><a href="#l11">while, break and continue</a></li>
+</ol>
+<h3>Functions</h3><ol start="12">
+<li><a href="#l12">Functions</a></li>
+<li><a href="#l13">Default values and overloading</a></li>
+<li><a href="#l14">References</a></li>
+<li><a href="#l15">Scope and static</a></li>
+<li><a href="#l16">Recursion</a></li>
+</ol>
+<h3>Text and collections</h3><ol start="17">
+<li><a href="#l17">Strings (text)</a></li>
+<li><a href="#l18">Vectors (lists)</a></li>
+<li><a href="#l19">Arrays and grids</a></li>
+<li><a href="#l20">Maps</a></li>
+<li><a href="#l21">Sets, pairs, stacks and queues</a></li>
+<li><a href="#l22">Structs</a></li>
+<li><a href="#l23">Lambda functions</a></li>
+<li><a href="#l24">Ready algorithms</a></li>
+</ol>
+<h3>Pointers and memory</h3><ol start="25">
+<li><a href="#l25">Pointers</a></li>
+<li><a href="#l26">new and delete</a></li>
+<li><a href="#l27">Smart pointers</a></li>
+</ol>
+<h3>Classes and objects</h3><ol start="28">
+<li><a href="#l28">Classes and objects</a></li>
+<li><a href="#l29">Constructors and destructors</a></li>
+<li><a href="#l30">Inheritance</a></li>
+<li><a href="#l31">Virtual functions</a></li>
+<li><a href="#l32">Operator overloading</a></li>
+<li><a href="#l33">Copy and move</a></li>
+</ol>
+<h3>Errors, files and big programs</h3><ol start="34">
+<li><a href="#l34">Handle errors</a></li>
+<li><a href="#l35">Read and write files</a></li>
+<li><a href="#l36">Header files and namespaces</a></li>
+</ol>
+<h3>Next level</h3><ol start="37">
+<li><a href="#l37">Templates</a></li>
+<li><a href="#l38">Iterators and views</a></li>
+<li><a href="#l39">Do many things at once</a></li>
+<li><a href="#l40">Test and find bugs</a></li>
+</ol>
+<h3>Build projects</h3><ol start="41">
+<li><a href="#l41">Project: quiz game</a></li>
+<li><a href="#l42">Project: expense tracker</a></li>
+</ol>
+</details></nav>
+<main>
+<h2 class="part" id="part1"><small>Part 1</small>Start here</h2>
+<article id="l1"><div class="num" aria-hidden="true">1</div><h3>What is C++?</h3>
+<p class="hi" lang="hi">C++ एक तेज़ और ताकतवर programming language है। Games, browsers और बड़े apps इससे बनते हैं।</p>
+<p>C++ is a programming language made by Bjarne Stroustrup. It grew out of the C language and added classes and many ready tools. Programs written in C++ run very fast.</p>
+<p>People use C++ for games, web browsers, databases, robots and banking systems. It is also a favourite language for coding contests.</p>
+<p>You do not need to know C first. This course starts from zero.</p>
+<h4>Your first program</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; <span class="s">&quot;Hello, world!\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Hello, world!</pre></div></div>
+<p>You will learn what each line means in lesson 3. For now, just see that the text inside the quotes appears on the screen.</p>
+<div class="try"><p><b>Try it:</b> Print your own name.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; <span class="s">&quot;Asha\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Asha</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="1"> I finished this lesson</label></article>
+<article id="l2"><div class="num" aria-hidden="true">2</div><h3>Install and run C++</h3>
+<p class="hi" lang="hi">C++ code को पहले compiler से program में बदलते हैं, फिर उस program को चलाते हैं।</p>
+<p>A computer cannot run C++ code directly. A tool called a <b>compiler</b> first turns your code into a program. We will use the free compiler <code>g++</code>.</p>
+<p>1. Install a compiler. On Windows, install MSYS2 from msys2.org and add its <code>g++</code> package. On Mac, run <code>xcode-select --install</code> in the terminal. On Ubuntu Linux, run <code>sudo apt install g++</code>.</p>
+<p>2. Install a code editor, such as VS Code.</p>
+<p>3. Make a file named <code>hello.cpp</code>, write your code and save it.</p>
+<p>4. Open a terminal in the same folder. Compile the file, then run the new program.</p>
+<p>On a phone, you can practise in an online C++ compiler in your browser. Choose C++20 if it asks for a version.</p>
+<h4>The file hello.cpp</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; <span class="s">&quot;I can run C++!\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre></div>
+<h4>Commands for the terminal</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">g++</span> -std=c++20 -Wall -Wextra hello.cpp -o hello
+<span class="k">./hello</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">I can run C++!</pre></div></div>
+<p><code>-std=c++20</code> chooses the C++ version used in this course. <code>-Wall -Wextra</code> asks the compiler to warn you about likely mistakes. <code>-o hello</code> gives the program a name. On Windows you can type <code>.\hello</code> to run it.</p>
+<p>If you see an error, read the first one. It shows the line number. A missing <code>;</code> is the most common mistake.</p>
+<div class="try"><p><b>Try it:</b> Write a program that prints two lines, then compile and run it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; <span class="s">&quot;I am learning C++.\n&quot;</span>;
+    std::cout &lt;&lt; <span class="s">&quot;This is line two.\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">I am learning C++.
+This is line two.</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="2"> I finished this lesson</label></article>
+<article id="l3"><div class="num" aria-hidden="true">3</div><h3>Print and comments</h3>
+<p class="hi" lang="hi">std::cout screen पर दिखाता है। // के बाद लिखी बात को compiler छोड़ देता है।</p>
+<p><code>#include &lt;iostream&gt;</code> brings in the tools for printing and reading. Every program starts at <code>main()</code>. The code between <code>{</code> and <code>}</code> belongs to it. Most statements end with <code>;</code>.</p>
+<p><code>std::cout</code> sends things to the screen. Use <code>&lt;&lt;</code> between the items. <code>\n</code> starts a new line.</p>
+<p><code>std::</code> means the name comes from the standard library, the set of tools that comes with C++. Some people write <code>using namespace std;</code> at the top to skip it. In big programs that can mix up names, so this course writes <code>std::</code>.</p>
+<h4>Print text and numbers</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="c">// This is a comment for one line</span>
+    std::cout &lt;&lt; <span class="s">&quot;Apples: &quot;</span> &lt;&lt; <span class="n">5</span> &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; <span class="s">&quot;2 + 3 = &quot;</span> &lt;&lt; <span class="n">2</span> + <span class="n">3</span> &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    <span class="c">/* This comment can</span>
+<span class="c">       use many lines */</span>
+    std::cout &lt;&lt; <span class="s">&quot;A\tB\tC\n&quot;</span>;            <span class="c">// \t is a tab</span>
+    std::cout &lt;&lt; <span class="s">&quot;She said \&quot;Hi\&quot;\n&quot;</span>;    <span class="c">// \&quot; is a quote</span>
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Apples: 5
+2 + 3 = 5
+A	B	C
+She said &quot;Hi&quot;</pre></div></div>
+<p><code>return 0;</code> tells the computer that the program ended well.</p>
+<div class="try"><p><b>Try it:</b> Print today's day, month and year with <code>/</code> between them.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; <span class="n">25</span> &lt;&lt; <span class="s">&quot;/&quot;</span> &lt;&lt; <span class="n">12</span> &lt;&lt; <span class="s">&quot;/&quot;</span> &lt;&lt; <span class="n">2026</span> &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">25/12/2026</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="3"> I finished this lesson</label></article>
+<article id="l4"><div class="num" aria-hidden="true">4</div><h3>Variables and data types</h3>
+<p class="hi" lang="hi">Variable एक डिब्बा है जिसमें value रहती है। C++ में पहले उसका type लिखते हैं।</p>
+<p>Write the type first, then the name, then the value.</p>
+<p>The main types are: <code>int</code> (whole number), <code>double</code> (decimal number), <code>char</code> (one character in single quotes), <code>bool</code> (<code>true</code> or <code>false</code>) and <code>std::string</code> (text in double quotes). For strings, add <code>#include &lt;string&gt;</code>.</p>
+<h4>Make, print and change variables</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> main() {
+    std::string name = <span class="s">&quot;Ravi&quot;</span>;
+    <span class="k">int</span> age = <span class="n">20</span>;
+    <span class="k">double</span> height = <span class="n">1.72</span>;
+    <span class="k">char</span> grade = <span class="s">&#x27;A&#x27;</span>;
+    <span class="k">bool</span> student = <span class="k">true</span>;
+
+    std::cout &lt;&lt; name &lt;&lt; <span class="s">&quot; is &quot;</span> &lt;&lt; age &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; height &lt;&lt; <span class="s">&quot; &quot;</span> &lt;&lt; grade &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; student &lt;&lt; <span class="s">&quot;\n&quot;</span>;       <span class="c">// true prints as 1</span>
+
+    age = age + <span class="n">1</span>;                      <span class="c">// change the value</span>
+    std::cout &lt;&lt; <span class="s">&quot;Next year: &quot;</span> &lt;&lt; age &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Ravi is 20
+1.72 A
+1
+Next year: 21</pre></div></div>
+<p>Always give a variable a first value. An <code>int</code> inside a function with no value holds random old data.</p>
+<p>Names can use letters, digits and <code>_</code>, but cannot start with a digit. <code>age</code> and <code>Age</code> are two different names.</p>
+<div class="try"><p><b>Try it:</b> Store a price and a quantity, then print the total.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">int</span> price = <span class="n">40</span>;
+    <span class="k">int</span> quantity = <span class="n">3</span>;
+    std::cout &lt;&lt; <span class="s">&quot;Total: &quot;</span> &lt;&lt; price * quantity &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Total: 120</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="4"> I finished this lesson</label></article>
+<article id="l5"><div class="num" aria-hidden="true">5</div><h3>const, auto and number limits</h3>
+<p class="hi" lang="hi">const वाली value बदल नहीं सकती। auto में compiler खुद type समझ लेता है।</p>
+<p><code>const</code> makes a value that cannot change. If you try to change it, the code does not compile. This protects you from mistakes.</p>
+<p><code>auto</code> tells the compiler to find the type from the value. It saves typing when type names are long.</p>
+<h4>const and auto</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">const</span> <span class="k">double</span> pi = <span class="n">3.14159</span>;
+    <span class="k">auto</span> radius = <span class="n">10</span>;            <span class="c">// int</span>
+    <span class="k">auto</span> area = pi * radius * radius;   <span class="c">// double</span>
+
+    std::cout &lt;&lt; <span class="s">&quot;Area: &quot;</span> &lt;&lt; area &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Area: 314.159</pre></div></div>
+<p>Each type has a limit. An <code>int</code> usually goes up to about 2 billion. Use <code>long long</code> for bigger whole numbers. The <code>'</code> mark inside a number only makes it easier to read.</p>
+<h4>Sizes and limits</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;limits&gt;</span>
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; <span class="s">&quot;int: &quot;</span> &lt;&lt; <span class="k">sizeof</span>(<span class="k">int</span>) &lt;&lt; <span class="s">&quot; bytes\n&quot;</span>;
+    std::cout &lt;&lt; <span class="s">&quot;double: &quot;</span> &lt;&lt; <span class="k">sizeof</span>(<span class="k">double</span>) &lt;&lt; <span class="s">&quot; bytes\n&quot;</span>;
+    std::cout &lt;&lt; <span class="s">&quot;Biggest int: &quot;</span>
+              &lt;&lt; std::numeric_limits&lt;<span class="k">int</span>&gt;::max() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    <span class="k">long</span> <span class="k">long</span> people = <span class="n">8&#x27;000&#x27;000&#x27;000</span>;
+    std::cout &lt;&lt; <span class="s">&quot;People: &quot;</span> &lt;&lt; people &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">int: 4 bytes
+double: 8 bytes
+Biggest int: 2147483647
+People: 8000000000</pre></div></div>
+<p>These sizes are from a normal 64-bit computer. Going past the limit of an <code>int</code> is a bug, and the result cannot be trusted.</p>
+<div class="try"><p><b>Try it:</b> Store the number of days in a week as a constant and print the days in 52 weeks.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">const</span> <span class="k">int</span> days_in_week = <span class="n">7</span>;
+    std::cout &lt;&lt; days_in_week * <span class="n">52</span> &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">364</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="5"> I finished this lesson</label></article>
+<article id="l6"><div class="num" aria-hidden="true">6</div><h3>Take input</h3>
+<p class="hi" lang="hi">std::cin user से value लेता है। पूरी line पढ़ने के लिए std::getline लीजिए।</p>
+<p><code>std::cin &gt;&gt;</code> waits for the user to type something and puts it in a variable. It reads one word or one number at a time.</p>
+<h4>Ask for a name and age</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> main() {
+    std::string name;
+    <span class="k">int</span> age = <span class="n">0</span>;
+
+    std::cout &lt;&lt; <span class="s">&quot;Your name: &quot;</span>;
+    std::cin &gt;&gt; name;
+    std::cout &lt;&lt; <span class="s">&quot;Your age: &quot;</span>;
+    std::cin &gt;&gt; age;
+
+    std::cout &lt;&lt; <span class="s">&quot;Hello &quot;</span> &lt;&lt; name &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; <span class="s">&quot;In 5 years you will be &quot;</span> &lt;&lt; age + <span class="n">5</span> &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Your name: Meena
+Your age: 18
+Hello Meena
+In 5 years you will be 23</pre></div></div>
+<p><code>std::cin</code> stops at a space. To read a full name, use <code>std::getline</code>. If you used <code>std::cin</code> just before it, one Enter key is still waiting. <code>std::ws</code> skips it.</p>
+<h4>Read a full line</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">int</span> seat = <span class="n">0</span>;
+    std::string full_name;
+
+    std::cout &lt;&lt; <span class="s">&quot;Seat number: &quot;</span>;
+    std::cin &gt;&gt; seat;
+    std::cout &lt;&lt; <span class="s">&quot;Full name: &quot;</span>;
+    std::getline(std::cin &gt;&gt; std::ws, full_name);
+
+    std::cout &lt;&lt; seat &lt;&lt; <span class="s">&quot;: &quot;</span> &lt;&lt; full_name &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Seat number: 3
+Full name: Asha Verma
+3: Asha Verma</pre></div></div>
+<h4>Check for wrong input</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">int</span> number = <span class="n">0</span>;
+    std::cout &lt;&lt; <span class="s">&quot;Number: &quot;</span>;
+    <span class="k">if</span> (std::cin &gt;&gt; number) {
+        std::cout &lt;&lt; <span class="s">&quot;Double: &quot;</span> &lt;&lt; number * <span class="n">2</span> &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    } <span class="k">else</span> {
+        std::cout &lt;&lt; <span class="s">&quot;That is not a number\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Number: abc
+That is not a number</pre></div></div>
+<p>You will learn <code>if</code> in lesson 8. Here it checks whether the reading worked.</p>
+<div class="try"><p><b>Try it:</b> Ask for two numbers and print their sum.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">int</span> a = <span class="n">0</span>, b = <span class="n">0</span>;
+    std::cout &lt;&lt; <span class="s">&quot;First: &quot;</span>;
+    std::cin &gt;&gt; a;
+    std::cout &lt;&lt; <span class="s">&quot;Second: &quot;</span>;
+    std::cin &gt;&gt; b;
+    std::cout &lt;&lt; <span class="s">&quot;Sum: &quot;</span> &lt;&lt; a + b &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">First: 4
+Second: 6
+Sum: 10</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="6"> I finished this lesson</label></article>
+<article id="l7"><div class="num" aria-hidden="true">7</div><h3>Operators</h3>
+<p class="hi" lang="hi">Operators से हिसाब, तुलना और शर्तें जोड़ने का काम होता है।</p>
+<p>Math: <code>+  -  *  /</code> and <code>%</code> (remainder). When both sides are whole numbers, <code>/</code> also gives a whole number and drops the decimal part.</p>
+<p>Compare: <code>==  !=  &gt;  &lt;  &gt;=  &lt;=</code>. Join conditions: <code>&amp;&amp;</code> (and), <code>||</code> (or), <code>!</code> (not).</p>
+<h4>Math</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; <span class="n">7</span> / <span class="n">2</span> &lt;&lt; <span class="s">&quot;\n&quot;</span>;        <span class="c">// whole number</span>
+    std::cout &lt;&lt; <span class="n">7</span> / <span class="n">2.0</span> &lt;&lt; <span class="s">&quot;\n&quot;</span>;      <span class="c">// decimal number</span>
+    std::cout &lt;&lt; <span class="n">7</span> % <span class="n">2</span> &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    <span class="k">int</span> total = <span class="n">15</span>, count = <span class="n">4</span>;
+    std::cout &lt;&lt; <span class="k">static_cast</span>&lt;<span class="k">double</span>&gt;(total) / count &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3
+3.5
+1
+3.75</pre></div></div>
+<p><code>static_cast&lt;double&gt;(total)</code> turns the whole number into a decimal number, so the answer keeps its decimal part.</p>
+<h4>Compare, join and short forms</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">int</span> age = <span class="n">20</span>;
+    std::cout &lt;&lt; std::boolalpha;       <span class="c">// print true and false</span>
+    std::cout &lt;&lt; (age == <span class="n">20</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; (age &gt; <span class="n">18</span> &amp;&amp; age &lt; <span class="n">60</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; !(age &gt; <span class="n">18</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    <span class="k">int</span> score = <span class="n">10</span>;
+    score += <span class="n">5</span>;       <span class="c">// same as score = score + 5</span>
+    score++;          <span class="c">// add 1</span>
+    std::cout &lt;&lt; score &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">true
+true
+false
+16</pre></div></div>
+<p>Be careful: <code>=</code> stores a value and <code>==</code> compares two values.</p>
+<div class="try"><p><b>Try it:</b> Change 135 minutes into hours and minutes.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">int</span> minutes = <span class="n">135</span>;
+    std::cout &lt;&lt; minutes / <span class="n">60</span> &lt;&lt; <span class="s">&quot; hours &quot;</span>
+              &lt;&lt; minutes % <span class="n">60</span> &lt;&lt; <span class="s">&quot; minutes\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">2 hours 15 minutes</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="7"> I finished this lesson</label></article>
+<h2 class="part" id="part2"><small>Part 2</small>Decisions and loops</h2>
+<article id="l8"><div class="num" aria-hidden="true">8</div><h3>if, else if, else</h3>
+<p class="hi" lang="hi">शर्त सही हो तो एक काम, नहीं तो दूसरा काम।</p>
+<p><code>if</code> runs a block only when its condition is true. <code>else if</code> checks another condition. <code>else</code> runs when nothing above was true.</p>
+<h4>Give a grade</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">int</span> marks = <span class="n">72</span>;
+
+    <span class="k">if</span> (marks &gt;= <span class="n">80</span>) {
+        std::cout &lt;&lt; <span class="s">&quot;Grade A\n&quot;</span>;
+    } <span class="k">else</span> <span class="k">if</span> (marks &gt;= <span class="n">60</span>) {
+        std::cout &lt;&lt; <span class="s">&quot;Grade B\n&quot;</span>;
+    } <span class="k">else</span> {
+        std::cout &lt;&lt; <span class="s">&quot;Keep practising\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Grade B</pre></div></div>
+<h4>Short form</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">int</span> age = <span class="n">16</span>;
+    std::string result = (age &gt;= <span class="n">18</span>) ? <span class="s">&quot;Adult&quot;</span> : <span class="s">&quot;Minor&quot;</span>;
+    std::cout &lt;&lt; result &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Minor</pre></div></div>
+<p>Read the short form like this: condition <code>?</code> value if true <code>:</code> value if false.</p>
+<div class="try"><p><b>Try it:</b> Check if a number is even or odd.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">int</span> n = <span class="n">14</span>;
+    <span class="k">if</span> (n % <span class="n">2</span> == <span class="n">0</span>) {
+        std::cout &lt;&lt; <span class="s">&quot;Even\n&quot;</span>;
+    } <span class="k">else</span> {
+        std::cout &lt;&lt; <span class="s">&quot;Odd\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Even</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="8"> I finished this lesson</label></article>
+<article id="l9"><div class="num" aria-hidden="true">9</div><h3>switch and enum</h3>
+<p class="hi" lang="hi">एक value को कई विकल्पों से मिलाने के लिए switch। विकल्पों को नाम देने के लिए enum class।</p>
+<p><code>switch</code> compares one whole number, character or enum with many cases. Write <code>break;</code> after each case, or the program continues into the next case. <code>default</code> means anything else.</p>
+<h4>A small menu</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">char</span> choice = <span class="s">&#x27;t&#x27;</span>;
+
+    <span class="k">switch</span> (choice) {
+        <span class="k">case</span> <span class="s">&#x27;t&#x27;</span>:
+            std::cout &lt;&lt; <span class="s">&quot;Tea: 10 rupees\n&quot;</span>;
+            <span class="k">break</span>;
+        <span class="k">case</span> <span class="s">&#x27;c&#x27;</span>:
+            std::cout &lt;&lt; <span class="s">&quot;Coffee: 20 rupees\n&quot;</span>;
+            <span class="k">break</span>;
+        <span class="k">default</span>:
+            std::cout &lt;&lt; <span class="s">&quot;Not on the menu\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Tea: 10 rupees</pre></div></div>
+<p><code>enum class</code> makes your own type with a fixed list of names. The code becomes easy to read, and a wrong name does not compile.</p>
+<h4>Traffic light with enum class</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">enum</span> <span class="k">class</span> Light { Red, Yellow, Green };
+
+<span class="k">int</span> main() {
+    Light now = Light::Green;
+
+    <span class="k">switch</span> (now) {
+        <span class="k">case</span> Light::Red:    std::cout &lt;&lt; <span class="s">&quot;Stop\n&quot;</span>; <span class="k">break</span>;
+        <span class="k">case</span> Light::Yellow: std::cout &lt;&lt; <span class="s">&quot;Wait\n&quot;</span>; <span class="k">break</span>;
+        <span class="k">case</span> Light::Green:  std::cout &lt;&lt; <span class="s">&quot;Go\n&quot;</span>;   <span class="k">break</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Go</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print <code>Weekend</code> for day 6 or 7, and <code>Working day</code> for other days. Two cases can share the same code.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">int</span> day = <span class="n">7</span>;
+    <span class="k">switch</span> (day) {
+        <span class="k">case</span> <span class="n">6</span>:
+        <span class="k">case</span> <span class="n">7</span>:
+            std::cout &lt;&lt; <span class="s">&quot;Weekend\n&quot;</span>;
+            <span class="k">break</span>;
+        <span class="k">default</span>:
+            std::cout &lt;&lt; <span class="s">&quot;Working day\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Weekend</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="9"> I finished this lesson</label></article>
+<article id="l10"><div class="num" aria-hidden="true">10</div><h3>for loop</h3>
+<p class="hi" lang="hi">एक ही काम को कई बार करने के लिए loop।</p>
+<p>A <code>for</code> loop has three parts: the start, the condition and the step. It repeats while the condition is true.</p>
+<h4>Count from 1 to 3</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">1</span>; i &lt;= <span class="n">3</span>; i++) {
+        std::cout &lt;&lt; <span class="s">&quot;Line &quot;</span> &lt;&lt; i &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Line 1
+Line 2
+Line 3</pre></div></div>
+<p>The shorter <b>range-based</b> loop takes each item from a list, one by one.</p>
+<h4>Loop over items</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">for</span> (<span class="k">int</span> n : {<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>}) {
+        std::cout &lt;&lt; n &lt;&lt; <span class="s">&quot; &quot;</span>;
+    }
+    std::cout &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">10 20 30 </pre></div></div>
+<h4>Loop inside a loop</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">for</span> (<span class="k">int</span> row = <span class="n">1</span>; row &lt;= <span class="n">3</span>; row++) {
+        <span class="k">for</span> (<span class="k">int</span> col = <span class="n">1</span>; col &lt;= row; col++) {
+            std::cout &lt;&lt; <span class="s">&quot;*&quot;</span>;
+        }
+        std::cout &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">*
+**
+***</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print the table of 7, from 7 x 1 to 7 x 5.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">1</span>; i &lt;= <span class="n">5</span>; i++) {
+        std::cout &lt;&lt; <span class="s">&quot;7 x &quot;</span> &lt;&lt; i &lt;&lt; <span class="s">&quot; = &quot;</span> &lt;&lt; <span class="n">7</span> * i &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="10"> I finished this lesson</label></article>
+<article id="l11"><div class="num" aria-hidden="true">11</div><h3>while, break and continue</h3>
+<p class="hi" lang="hi">जब तक शर्त सही है, while चलता रहता है। break loop रोकता है, continue अगले चक्कर पर जाता है।</p>
+<p>Use <code>while</code> when you do not know how many turns you need. Change something inside the loop, or it will never stop. If that happens, press Ctrl + C.</p>
+<h4>Count down</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">int</span> count = <span class="n">3</span>;
+    <span class="k">while</span> (count &gt; <span class="n">0</span>) {
+        std::cout &lt;&lt; count &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+        count--;
+    }
+    std::cout &lt;&lt; <span class="s">&quot;Go!\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3
+2
+1
+Go!</pre></div></div>
+<p><code>do ... while</code> runs the block once first, then checks the condition. It is useful for asking again until the answer is right.</p>
+<h4>Ask again</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">int</span> choice = <span class="n">0</span>;
+    <span class="k">do</span> {
+        std::cout &lt;&lt; <span class="s">&quot;Choose 1 to 5: &quot;</span>;
+        std::cin &gt;&gt; choice;
+    } <span class="k">while</span> (std::cin &amp;&amp; (choice &lt; <span class="n">1</span> || choice &gt; <span class="n">5</span>));
+    std::cout &lt;&lt; <span class="s">&quot;You chose &quot;</span> &lt;&lt; choice &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Choose 1 to 5: 9
+Choose 1 to 5: 0
+Choose 1 to 5: 3
+You chose 3</pre></div></div>
+<p>The <code>std::cin</code> part of the condition stops the loop if the user types letters. Without it, the loop would run forever.</p>
+<h4>Skip and stop</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">for</span> (<span class="k">int</span> n = <span class="n">1</span>; n &lt; <span class="n">10</span>; n++) {
+        <span class="k">if</span> (n == <span class="n">3</span>) <span class="k">continue</span>;    <span class="c">// skip 3</span>
+        <span class="k">if</span> (n == <span class="n">6</span>) <span class="k">break</span>;       <span class="c">// stop at 6</span>
+        std::cout &lt;&lt; n &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">1
+2
+4
+5</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find the first number after 50 that divides by 7.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">int</span> n = <span class="n">51</span>;
+    <span class="k">while</span> (n % <span class="n">7</span> != <span class="n">0</span>) {
+        n++;
+    }
+    std::cout &lt;&lt; n &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">56</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="11"> I finished this lesson</label></article>
+<h2 class="part" id="part3"><small>Part 3</small>Functions</h2>
+<article id="l12"><div class="num" aria-hidden="true">12</div><h3>Functions</h3>
+<p class="hi" lang="hi">Function यानी code का एक block, जिसे नाम देकर बार-बार चला सकते हैं।</p>
+<p>Write the type of the result first, then the name, then the inputs. <code>return</code> sends the result back. Use <code>void</code> when there is no result.</p>
+<h4>Make and call functions</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> add(<span class="k">int</span> a, <span class="k">int</span> b) {
+    <span class="k">return</span> a + b;
+}
+
+<span class="k">void</span> greet(<span class="k">const</span> std::string&amp; name) {
+    std::cout &lt;&lt; <span class="s">&quot;Hello, &quot;</span> &lt;&lt; name &lt;&lt; <span class="s">&quot;!\n&quot;</span>;
+}
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; add(<span class="n">2</span>, <span class="n">3</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; add(<span class="n">10</span>, <span class="n">20</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    greet(<span class="s">&quot;Ravi&quot;</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">5
+30
+Hello, Ravi!</pre></div></div>
+<p><code>const std::string&amp;</code> lets the function read the text without copying it. Lesson 14 explains the <code>&amp;</code> sign.</p>
+<p>The compiler reads from top to bottom, so a function must be known before you call it. You can write only its first line at the top, and the full function later. That first line is called a <b>declaration</b>.</p>
+<h4>Declare first, write later</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> square(<span class="k">int</span> n);           <span class="c">// declaration</span>
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; square(<span class="n">6</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}
+
+<span class="k">int</span> square(<span class="k">int</span> n) {          <span class="c">// full function</span>
+    <span class="k">return</span> n * n;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">36</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write a function that returns the area of a rectangle.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">double</span> area(<span class="k">double</span> width, <span class="k">double</span> height) {
+    <span class="k">return</span> width * height;
+}
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; area(<span class="n">4</span>, <span class="n">5.5</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">22</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="12"> I finished this lesson</label></article>
+<article id="l13"><div class="num" aria-hidden="true">13</div><h3>Default values and overloading</h3>
+<p class="hi" lang="hi">एक ही नाम के कई functions बन सकते हैं, अगर उनके inputs अलग हों।</p>
+<p>A <b>default value</b> is used when the caller gives nothing. Default values must come last in the list.</p>
+<h4>Default value</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">void</span> greet(<span class="k">const</span> std::string&amp; name,
+           <span class="k">const</span> std::string&amp; message = <span class="s">&quot;Hello&quot;</span>) {
+    std::cout &lt;&lt; message &lt;&lt; <span class="s">&quot;, &quot;</span> &lt;&lt; name &lt;&lt; <span class="s">&quot;!\n&quot;</span>;
+}
+
+<span class="k">int</span> main() {
+    greet(<span class="s">&quot;Ravi&quot;</span>);
+    greet(<span class="s">&quot;Asha&quot;</span>, <span class="s">&quot;Welcome&quot;</span>);
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Hello, Ravi!
+Welcome, Asha!</pre></div></div>
+<p><b>Overloading</b> means two or more functions with the same name but different inputs. The compiler picks the right one from the values you send.</p>
+<h4>Same name, different inputs</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> bigger(<span class="k">int</span> a, <span class="k">int</span> b) {
+    <span class="k">return</span> (a &gt; b) ? a : b;
+}
+
+std::string bigger(<span class="k">const</span> std::string&amp; a, <span class="k">const</span> std::string&amp; b) {
+    <span class="k">return</span> (a.size() &gt; b.size()) ? a : b;
+}
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; bigger(<span class="n">4</span>, <span class="n">9</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; bigger(<span class="s">&quot;mango&quot;</span>, <span class="s">&quot;fig&quot;</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">9
+mango</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write a <code>power</code> function that squares a number, unless the caller asks for another power.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> power(<span class="k">int</span> base, <span class="k">int</span> times = <span class="n">2</span>) {
+    <span class="k">int</span> result = <span class="n">1</span>;
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; times; i++) {
+        result *= base;
+    }
+    <span class="k">return</span> result;
+}
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; power(<span class="n">5</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; power(<span class="n">2</span>, <span class="n">10</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">25
+1024</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="13"> I finished this lesson</label></article>
+<article id="l14"><div class="num" aria-hidden="true">14</div><h3>References</h3>
+<p class="hi" lang="hi">Reference किसी variable का दूसरा नाम है। &amp; लगाने से function असली variable को बदल सकता है।</p>
+<p>Normally a function gets a <b>copy</b> of your value. Changing the copy does not change the original.</p>
+<p>A <b>reference</b>, written with <code>&amp;</code>, is another name for the same variable. With a reference, the function works on the original.</p>
+<h4>Copy and reference</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">void</span> add_copy(<span class="k">int</span> n) { n += <span class="n">10</span>; }
+<span class="k">void</span> add_real(<span class="k">int</span>&amp; n) { n += <span class="n">10</span>; }
+
+<span class="k">int</span> main() {
+    <span class="k">int</span> score = <span class="n">5</span>;
+
+    add_copy(score);
+    std::cout &lt;&lt; <span class="s">&quot;After copy: &quot;</span> &lt;&lt; score &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    add_real(score);
+    std::cout &lt;&lt; <span class="s">&quot;After reference: &quot;</span> &lt;&lt; score &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    <span class="k">int</span>&amp; other = score;      <span class="c">// a second name for score</span>
+    other = <span class="n">100</span>;
+    std::cout &lt;&lt; score &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">After copy: 5
+After reference: 15
+100</pre></div></div>
+<p>Here is an easy rule. Send small values such as <code>int</code> as a copy. Send big values such as strings as <code>const &amp;</code>, which is fast and read-only. Use a plain <code>&amp;</code> only when the function must change the original.</p>
+<h4>Read a long text without copying it</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> count_letter(<span class="k">const</span> std::string&amp; text, <span class="k">char</span> letter) {
+    <span class="k">int</span> count = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">char</span> c : text) {
+        <span class="k">if</span> (c == letter) count++;
+    }
+    <span class="k">return</span> count;
+}
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; count_letter(<span class="s">&quot;banana&quot;</span>, <span class="s">&#x27;a&#x27;</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write a function that swaps two numbers.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">void</span> swap_numbers(<span class="k">int</span>&amp; a, <span class="k">int</span>&amp; b) {
+    <span class="k">int</span> old = a;
+    a = b;
+    b = old;
+}
+
+<span class="k">int</span> main() {
+    <span class="k">int</span> x = <span class="n">1</span>, y = <span class="n">2</span>;
+    swap_numbers(x, y);
+    std::cout &lt;&lt; x &lt;&lt; <span class="s">&quot; &quot;</span> &lt;&lt; y &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">2 1</pre></div></div><p>The standard library already has <code>std::swap</code>, so you do not need to write this in real programs.</p></details></div>
+<label class="done"><input type="checkbox" data-n="14"> I finished this lesson</label></article>
+<article id="l15"><div class="num" aria-hidden="true">15</div><h3>Scope and static</h3>
+<p class="hi" lang="hi">{ } के अंदर बना variable बाहर नहीं दिखता। static variable अपनी value याद रखता है।</p>
+<p>A variable lives only inside the <code>{ }</code> block where you make it. This is called its <b>scope</b>.</p>
+<p>A <code>static</code> variable inside a function is made only once. It keeps its value between calls.</p>
+<h4>Local and static</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> x = <span class="n">1</span>;                   <span class="c">// global</span>
+
+<span class="k">void</span> change() {
+    <span class="k">int</span> x = <span class="n">99</span>;              <span class="c">// a new local x</span>
+    std::cout &lt;&lt; <span class="s">&quot;Inside: &quot;</span> &lt;&lt; x &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+}
+
+<span class="k">int</span> next_ticket() {
+    <span class="k">static</span> <span class="k">int</span> number = <span class="n">0</span>;   <span class="c">// made only once</span>
+    number++;
+    <span class="k">return</span> number;
+}
+
+<span class="k">int</span> main() {
+    change();
+    std::cout &lt;&lt; <span class="s">&quot;Outside: &quot;</span> &lt;&lt; x &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    next_ticket();
+    next_ticket();
+    std::cout &lt;&lt; <span class="s">&quot;Ticket: &quot;</span> &lt;&lt; next_ticket() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Inside: 99
+Outside: 1
+Ticket: 3</pre></div></div>
+<p>Keep global variables few. Any function can change them, so mistakes are hard to find. It is cleaner to send values in and return results.</p>
+<div class="try"><p><b>Try it:</b> Will this code print 5 or 6? Think first, then look.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">int</span> n = <span class="n">5</span>;
+    {
+        <span class="k">int</span> m = n + <span class="n">1</span>;       <span class="c">// m lives only in this block</span>
+        n = m;               <span class="c">// n is from outside</span>
+    }
+    std::cout &lt;&lt; n &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">6</pre></div></div><p>It prints 6. The inner block can see and change <code>n</code>. Only <code>m</code> is gone after the block ends.</p></details></div>
+<label class="done"><input type="checkbox" data-n="15"> I finished this lesson</label></article>
+<article id="l16"><div class="num" aria-hidden="true">16</div><h3>Recursion</h3>
+<p class="hi" lang="hi">जब function खुद को ही बुलाता है।</p>
+<p>A recursive function calls itself with a smaller problem. It must have a stopping condition, or the program will crash.</p>
+<h4>Factorial</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">long</span> <span class="k">long</span> factorial(<span class="k">int</span> n) {
+    <span class="k">if</span> (n &lt;= <span class="n">1</span>) <span class="k">return</span> <span class="n">1</span>;            <span class="c">// stop here</span>
+    <span class="k">return</span> n * factorial(n - <span class="n">1</span>);
+}
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; factorial(<span class="n">5</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;    <span class="c">// 5 x 4 x 3 x 2 x 1</span>
+    std::cout &lt;&lt; factorial(<span class="n">15</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">120
+1307674368000</pre></div></div>
+<p><code>factorial(5)</code> waits for <code>factorial(4)</code>, which waits for <code>factorial(3)</code>, and so on. When <code>factorial(1)</code> returns 1, the answers come back one by one.</p>
+<div class="try"><p><b>Try it:</b> Add the digits of 4821 with recursion.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> digit_sum(<span class="k">int</span> n) {
+    <span class="k">if</span> (n &lt; <span class="n">10</span>) <span class="k">return</span> n;
+    <span class="k">return</span> n % <span class="n">10</span> + digit_sum(n / <span class="n">10</span>);
+}
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; digit_sum(<span class="n">4821</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">15</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="16"> I finished this lesson</label></article>
+<h2 class="part" id="part4"><small>Part 4</small>Text and collections</h2>
+<article id="l17"><div class="num" aria-hidden="true">17</div><h3>Strings (text)</h3>
+<p class="hi" lang="hi">std::string में text रहता है। पहले अक्षर की position 0 होती है।</p>
+<p>A <code>std::string</code> can grow and change. Each character has a position called an index. The first index is <code>0</code>.</p>
+<h4>Join, measure and change</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> main() {
+    std::string word = <span class="s">&quot;Hello&quot;</span>;
+    word += <span class="s">&quot; World&quot;</span>;                       <span class="c">// join</span>
+    std::cout &lt;&lt; word &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; word.size() &lt;&lt; <span class="s">&quot;\n&quot;</span>;       <span class="c">// length</span>
+    std::cout &lt;&lt; word[<span class="n">0</span>] &lt;&lt; word.back() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    word[<span class="n">0</span>] = <span class="s">&#x27;J&#x27;</span>;                          <span class="c">// change one letter</span>
+    std::cout &lt;&lt; word &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; word.substr(<span class="n">6</span>, <span class="n">3</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>; <span class="c">// start, how many</span>
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Hello World
+11
+Hd
+Jello World
+Wor</pre></div></div>
+<p><code>find</code> gives the position of some text. If it is not there, you get the special value <code>std::string::npos</code>.</p>
+<h4>Search, and change text to numbers</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> main() {
+    std::string email = <span class="s">&quot;asha@example.com&quot;</span>;
+    <span class="k">auto</span> at = email.find(<span class="s">&#x27;@&#x27;</span>);
+    <span class="k">if</span> (at != std::string::npos) {
+        std::cout &lt;&lt; <span class="s">&quot;User: &quot;</span> &lt;&lt; email.substr(<span class="n">0</span>, at) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+
+    <span class="k">int</span> number = std::stoi(<span class="s">&quot;25&quot;</span>);           <span class="c">// text to int</span>
+    <span class="k">double</span> price = std::stod(<span class="s">&quot;9.5&quot;</span>);        <span class="c">// text to double</span>
+    std::cout &lt;&lt; number + <span class="n">5</span> &lt;&lt; <span class="s">&quot; &quot;</span> &lt;&lt; price * <span class="n">2</span> &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    std::string text = std::to_string(number) + <span class="s">&quot; rupees&quot;</span>;
+    std::cout &lt;&lt; text &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">User: asha
+30 19
+25 rupees</pre></div></div>
+<p><code>size()</code> counts bytes. An English letter uses one byte, but a Hindi letter uses more, so the size of Hindi text is bigger than you may expect.</p>
+<div class="try"><p><b>Try it:</b> Check if the word <code>level</code> reads the same backwards.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> main() {
+    std::string word = <span class="s">&quot;level&quot;</span>;
+    std::string back(word.rbegin(), word.rend());
+    std::cout &lt;&lt; back &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; (word == back ? <span class="s">&quot;Same&quot;</span> : <span class="s">&quot;Different&quot;</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">level
+Same</pre></div></div><p><code>rbegin()</code> and <code>rend()</code> walk through the text from the end to the start.</p></details></div>
+<label class="done"><input type="checkbox" data-n="17"> I finished this lesson</label></article>
+<article id="l18"><div class="num" aria-hidden="true">18</div><h3>Vectors (lists)</h3>
+<p class="hi" lang="hi">Vector एक list है, जो ज़रूरत के हिसाब से बड़ी या छोटी हो सकती है।</p>
+<p>A <code>std::vector</code> keeps many values of one type in order. Write the type inside <code>&lt; &gt;</code>. This is the list you will use most in C++.</p>
+<h4>Add, change and remove</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">int</span> main() {
+    std::vector&lt;std::string&gt; items = {<span class="s">&quot;milk&quot;</span>, <span class="s">&quot;bread&quot;</span>};
+    items.push_back(<span class="s">&quot;eggs&quot;</span>);          <span class="c">// add at the end</span>
+    items[<span class="n">1</span>] = <span class="s">&quot;curd&quot;</span>;                <span class="c">// change</span>
+    items.erase(items.begin());       <span class="c">// remove the first one</span>
+
+    <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; item : items) {
+        std::cout &lt;&lt; item &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    std::cout &lt;&lt; <span class="s">&quot;Count: &quot;</span> &lt;&lt; items.size() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">curd
+eggs
+Count: 2</pre></div></div>
+<p><code>const auto&amp;</code> in the loop means: give me each item, do not copy it, and do not let me change it.</p>
+<p>With <code>[ ]</code>, C++ does not check the index, and a wrong index is a serious bug. <code>at()</code> checks it and gives an error that you can handle.</p>
+<h4>Totals and a safe index</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdexcept&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">int</span> main() {
+    std::vector&lt;<span class="k">int</span>&gt; marks = {<span class="n">70</span>, <span class="n">85</span>, <span class="n">90</span>};
+    <span class="k">int</span> total = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">int</span> m : marks) {
+        total += m;
+    }
+    std::cout &lt;&lt; <span class="s">&quot;Total: &quot;</span> &lt;&lt; total &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    <span class="k">try</span> {
+        std::cout &lt;&lt; marks.at(<span class="n">10</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    } <span class="k">catch</span> (<span class="k">const</span> std::out_of_range&amp;) {
+        std::cout &lt;&lt; <span class="s">&quot;No item at that index\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Total: 245
+No item at that index</pre></div></div>
+<p>You will learn <code>try</code> and <code>catch</code> in lesson 34.</p>
+<div class="try"><p><b>Try it:</b> Find the average of 10, 20, 30 and 45.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">int</span> main() {
+    std::vector&lt;<span class="k">double</span>&gt; nums = {<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>, <span class="n">45</span>};
+    <span class="k">double</span> total = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">double</span> n : nums) {
+        total += n;
+    }
+    std::cout &lt;&lt; total / nums.size() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">26.25</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="18"> I finished this lesson</label></article>
+<article id="l19"><div class="num" aria-hidden="true">19</div><h3>Arrays and grids</h3>
+<p class="hi" lang="hi">std::array का size तय रहता है। Table जैसा data रखने के लिए vector के अंदर vector।</p>
+<p>Use <code>std::array</code> when the number of items never changes, such as 7 days or 12 months. The size is part of the type.</p>
+<h4>Fixed-size array</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;array&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    std::array&lt;<span class="k">int</span>, <span class="n">7</span>&gt; rain = {<span class="n">0</span>, <span class="n">2</span>, <span class="n">5</span>, <span class="n">0</span>, <span class="n">0</span>, <span class="n">12</span>, <span class="n">3</span>};
+
+    <span class="k">int</span> wet_days = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">int</span> mm : rain) {
+        <span class="k">if</span> (mm &gt; <span class="n">0</span>) wet_days++;
+    }
+    std::cout &lt;&lt; <span class="s">&quot;Days: &quot;</span> &lt;&lt; rain.size() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; <span class="s">&quot;Wet days: &quot;</span> &lt;&lt; wet_days &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Days: 7
+Wet days: 4</pre></div></div>
+<p>A grid is a vector of vectors. The first index is the row and the second is the column.</p>
+<h4>A grid</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">int</span> main() {
+    std::vector&lt;std::vector&lt;<span class="k">int</span>&gt;&gt; grid = {
+        {<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>},
+        {<span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>},
+    };
+    grid[<span class="n">1</span>][<span class="n">2</span>] = <span class="n">60</span>;            <span class="c">// row 1, column 2</span>
+
+    <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; row : grid) {
+        <span class="k">for</span> (<span class="k">int</span> value : row) {
+            std::cout &lt;&lt; value &lt;&lt; <span class="s">&quot; &quot;</span>;
+        }
+        std::cout &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">1 2 3 
+4 5 60 </pre></div></div>
+<p>You may also see old C arrays, such as <code>int a[3] = {1, 2, 3};</code>. They work, but they do not know their own size when you send them to a function. Prefer <code>std::array</code> or <code>std::vector</code>.</p>
+<div class="try"><p><b>Try it:</b> Make an empty 3 x 3 game board of <code>.</code> and put an <code>X</code> in the middle.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">int</span> main() {
+    std::vector&lt;std::string&gt; board(<span class="n">3</span>, <span class="s">&quot;...&quot;</span>);   <span class="c">// 3 copies</span>
+    board[<span class="n">1</span>][<span class="n">1</span>] = <span class="s">&#x27;X&#x27;</span>;
+    <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; row : board) {
+        std::cout &lt;&lt; row &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">...
+.X.
+...</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="19"> I finished this lesson</label></article>
+<article id="l20"><div class="num" aria-hidden="true">20</div><h3>Maps</h3>
+<p class="hi" lang="hi">Map में हर key के साथ एक value होती है, जैसे नाम और फ़ोन नंबर।</p>
+<p>A <code>std::map</code> stores pairs of key and value. You use the key to find the value. It keeps the keys in sorted order.</p>
+<h4>Add, read and loop</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;map&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> main() {
+    std::map&lt;std::string, <span class="k">int</span>&gt; prices = {{<span class="s">&quot;pen&quot;</span>, <span class="n">10</span>}, {<span class="s">&quot;book&quot;</span>, <span class="n">50</span>}};
+    prices[<span class="s">&quot;bag&quot;</span>] = <span class="n">400</span>;            <span class="c">// add</span>
+    prices[<span class="s">&quot;pen&quot;</span>] = <span class="n">12</span>;             <span class="c">// change</span>
+    prices.erase(<span class="s">&quot;book&quot;</span>);           <span class="c">// remove</span>
+
+    <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; [item, price] : prices) {
+        std::cout &lt;&lt; item &lt;&lt; <span class="s">&quot; &quot;</span> &lt;&lt; price &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">bag 400
+pen 12</pre></div></div>
+<p><code>auto&amp; [item, price]</code> splits each pair into two names. This is called a structured binding.</p>
+<p>Be careful: reading <code>prices["cup"]</code> adds a new <code>cup</code> with the value 0. Use <code>contains</code> to check first.</p>
+<h4>Check before reading</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;map&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> main() {
+    std::map&lt;std::string, std::string&gt; phone = {{<span class="s">&quot;Ravi&quot;</span>, <span class="s">&quot;98765&quot;</span>}};
+
+    <span class="k">for</span> (std::string name : {<span class="s">&quot;Ravi&quot;</span>, <span class="s">&quot;Asha&quot;</span>}) {
+        <span class="k">if</span> (phone.contains(name)) {
+            std::cout &lt;&lt; name &lt;&lt; <span class="s">&quot;: &quot;</span> &lt;&lt; phone.at(name) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+        } <span class="k">else</span> {
+            std::cout &lt;&lt; name &lt;&lt; <span class="s">&quot;: not saved\n&quot;</span>;
+        }
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Ravi: 98765
+Asha: not saved</pre></div></div>
+<p><code>std::unordered_map</code> works almost the same way. It is often faster, but it has no fixed order.</p>
+<div class="try"><p><b>Try it:</b> Count how many times each letter comes in <code>hello</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;map&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> main() {
+    std::map&lt;<span class="k">char</span>, <span class="k">int</span>&gt; count;
+    <span class="k">for</span> (<span class="k">char</span> c : std::string(<span class="s">&quot;hello&quot;</span>)) {
+        count[c]++;              <span class="c">// a new letter starts at 0</span>
+    }
+    <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; [letter, times] : count) {
+        std::cout &lt;&lt; letter &lt;&lt; <span class="s">&quot; &quot;</span> &lt;&lt; times &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">e 1
+h 1
+l 2
+o 1</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="20"> I finished this lesson</label></article>
+<article id="l21"><div class="num" aria-hidden="true">21</div><h3>Sets, pairs, stacks and queues</h3>
+<p class="hi" lang="hi">Set में हर चीज़ सिर्फ़ एक बार रहती है। Queue में जो पहले आया, वह पहले जाता है।</p>
+<p>A <code>std::set</code> keeps only unique items, in sorted order. A <code>std::pair</code> keeps two values together as <code>first</code> and <code>second</code>.</p>
+<h4>Set and pair</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;set&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;utility&gt;</span>
+
+<span class="k">int</span> main() {
+    std::set&lt;<span class="k">int</span>&gt; nums = {<span class="n">3</span>, <span class="n">1</span>, <span class="n">2</span>, <span class="n">2</span>, <span class="n">3</span>};
+    nums.insert(<span class="n">1</span>);                 <span class="c">// already there, no change</span>
+    <span class="k">for</span> (<span class="k">int</span> n : nums) {
+        std::cout &lt;&lt; n &lt;&lt; <span class="s">&quot; &quot;</span>;
+    }
+    std::cout &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    std::pair&lt;std::string, <span class="k">int</span>&gt; player = {<span class="s">&quot;Meena&quot;</span>, <span class="n">91</span>};
+    std::cout &lt;&lt; player.first &lt;&lt; <span class="s">&quot; &quot;</span> &lt;&lt; player.second &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">1 2 3 
+Meena 91</pre></div></div>
+<p>In a <b>stack</b>, the last item in comes out first, like a pile of plates. In a <b>queue</b>, the first item in comes out first, like people waiting in a line.</p>
+<h4>Stack and queue</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;queue&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stack&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> main() {
+    std::stack&lt;std::string&gt; plates;
+    plates.push(<span class="s">&quot;red&quot;</span>);
+    plates.push(<span class="s">&quot;blue&quot;</span>);
+    std::cout &lt;&lt; <span class="s">&quot;Top plate: &quot;</span> &lt;&lt; plates.top() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    plates.pop();
+    std::cout &lt;&lt; <span class="s">&quot;Now: &quot;</span> &lt;&lt; plates.top() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    std::queue&lt;std::string&gt; line;
+    line.push(<span class="s">&quot;Ravi&quot;</span>);
+    line.push(<span class="s">&quot;Asha&quot;</span>);
+    std::cout &lt;&lt; <span class="s">&quot;First in line: &quot;</span> &lt;&lt; line.front() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    line.pop();
+    std::cout &lt;&lt; <span class="s">&quot;Next: &quot;</span> &lt;&lt; line.front() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Top plate: blue
+Now: red
+First in line: Ravi
+Next: Asha</pre></div></div>
+<p>Check <code>empty()</code> before <code>top()</code>, <code>front()</code> or <code>pop()</code> when you are not sure an item is there.</p>
+<div class="try"><p><b>Try it:</b> Count the different letters in <code>banana</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;set&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> main() {
+    std::string word = <span class="s">&quot;banana&quot;</span>;
+    std::set&lt;<span class="k">char</span>&gt; letters(word.begin(), word.end());
+    std::cout &lt;&lt; letters.size() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="21"> I finished this lesson</label></article>
+<article id="l22"><div class="num" aria-hidden="true">22</div><h3>Structs</h3>
+<p class="hi" lang="hi">Struct से कई जुड़ी हुई values को एक चीज़ बना सकते हैं, जैसे एक student।</p>
+<p>A <code>struct</code> is your own type that keeps related values together. Use a dot to reach each value. Do not forget the <code>;</code> after the last <code>}</code>.</p>
+<h4>A list of students</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">struct</span> Student {
+    std::string name;
+    <span class="k">int</span> marks = <span class="n">0</span>;              <span class="c">// used if you give no value</span>
+};
+
+<span class="k">void</span> show(<span class="k">const</span> Student&amp; s) {
+    std::cout &lt;&lt; s.name &lt;&lt; <span class="s">&quot;: &quot;</span> &lt;&lt; s.marks &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+}
+
+<span class="k">int</span> main() {
+    Student first{<span class="s">&quot;Ravi&quot;</span>, <span class="n">80</span>};
+    first.marks += <span class="n">5</span>;
+    show(first);
+
+    std::vector&lt;Student&gt; group = {{<span class="s">&quot;Asha&quot;</span>, <span class="n">91</span>}, {<span class="s">&quot;John&quot;</span>}};
+    <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; s : group) {
+        show(s);
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Ravi: 85
+Asha: 91
+John: 0</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a struct for a point with x and y, and a function that returns a moved point.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">struct</span> Point {
+    <span class="k">int</span> x = <span class="n">0</span>;
+    <span class="k">int</span> y = <span class="n">0</span>;
+};
+
+Point move_by(Point p, <span class="k">int</span> dx, <span class="k">int</span> dy) {
+    p.x += dx;
+    p.y += dy;
+    <span class="k">return</span> p;
+}
+
+<span class="k">int</span> main() {
+    Point p = move_by({<span class="n">2</span>, <span class="n">3</span>}, <span class="n">10</span>, <span class="n">0</span>);
+    std::cout &lt;&lt; p.x &lt;&lt; <span class="s">&quot;, &quot;</span> &lt;&lt; p.y &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">12, 3</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="22"> I finished this lesson</label></article>
+<article id="l23"><div class="num" aria-hidden="true">23</div><h3>Lambda functions</h3>
+<p class="hi" lang="hi">Lambda एक छोटा function है, जिसे वहीं लिख देते हैं जहाँ उसकी ज़रूरत हो।</p>
+<p>A lambda has no name of its own. Write <code>[ ]</code>, then the inputs, then the code. You can store it in an <code>auto</code> variable.</p>
+<p>The <code>[ ]</code> part is called the capture. It lists the outside variables that the lambda may use. <code>[x]</code> takes a copy of <code>x</code>, and <code>[&amp;x]</code> uses the real <code>x</code>.</p>
+<h4>Make and use lambdas</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">auto</span> square = [](<span class="k">int</span> n) { <span class="k">return</span> n * n; };
+    std::cout &lt;&lt; square(<span class="n">7</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    <span class="k">int</span> discount = <span class="n">10</span>;
+    <span class="k">auto</span> final_price = [discount](<span class="k">int</span> price) {
+        <span class="k">return</span> price - price * discount / <span class="n">100</span>;
+    };
+    std::cout &lt;&lt; final_price(<span class="n">500</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    <span class="k">int</span> total = <span class="n">0</span>;
+    <span class="k">auto</span> add = [&amp;total](<span class="k">int</span> n) { total += n; };
+    add(<span class="n">5</span>);
+    add(<span class="n">8</span>);
+    std::cout &lt;&lt; total &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">49
+450
+13</pre></div></div>
+<p>You can also send a lambda to another function. <code>std::function</code> gives a type for that. Here <code>void(int)</code> means it takes an <code>int</code> and returns nothing.</p>
+<h4>Send a lambda to a function</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;functional&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">void</span> repeat(<span class="k">int</span> times, <span class="k">const</span> std::function&lt;<span class="k">void</span>(<span class="k">int</span>)&gt;&amp; job) {
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">1</span>; i &lt;= times; i++) {
+        job(i);
+    }
+}
+
+<span class="k">int</span> main() {
+    repeat(<span class="n">3</span>, [](<span class="k">int</span> i) { std::cout &lt;&lt; <span class="s">&quot;Turn &quot;</span> &lt;&lt; i &lt;&lt; <span class="s">&quot;\n&quot;</span>; });
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Turn 1
+Turn 2
+Turn 3</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write a lambda that says if a number is between 1 and 100.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">auto</span> valid = [](<span class="k">int</span> n) { <span class="k">return</span> n &gt;= <span class="n">1</span> &amp;&amp; n &lt;= <span class="n">100</span>; };
+    std::cout &lt;&lt; std::boolalpha;
+    std::cout &lt;&lt; valid(<span class="n">50</span>) &lt;&lt; <span class="s">&quot; &quot;</span> &lt;&lt; valid(<span class="n">500</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">true false</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="23"> I finished this lesson</label></article>
+<article id="l24"><div class="num" aria-hidden="true">24</div><h3>Ready algorithms</h3>
+<p class="hi" lang="hi">Sort करना, खोजना और गिनना, इनके functions C++ में पहले से बने हैं।</p>
+<p>The file <code>&lt;algorithm&gt;</code> has many ready functions. They are fast and well tested, so use them before writing your own loop.</p>
+<p>The versions in <code>std::ranges</code> take the whole list. Older code writes the same thing as <code>std::sort(v.begin(), v.end())</code>.</p>
+<h4>Sort, find and count</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;algorithm&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;numeric&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">int</span> main() {
+    std::vector&lt;<span class="k">int</span>&gt; v = {<span class="n">5</span>, <span class="n">2</span>, <span class="n">9</span>, <span class="n">1</span>};
+
+    std::ranges::sort(v);
+    <span class="k">for</span> (<span class="k">int</span> n : v) std::cout &lt;&lt; n &lt;&lt; <span class="s">&quot; &quot;</span>;
+    std::cout &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    std::cout &lt;&lt; <span class="s">&quot;Max: &quot;</span> &lt;&lt; std::ranges::max(v) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; <span class="s">&quot;Sum: &quot;</span>
+              &lt;&lt; std::accumulate(v.begin(), v.end(), <span class="n">0</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    <span class="k">auto</span> big = std::ranges::count_if(v, [](<span class="k">int</span> n) { <span class="k">return</span> n &gt; <span class="n">3</span>; });
+    std::cout &lt;&lt; <span class="s">&quot;Bigger than 3: &quot;</span> &lt;&lt; big &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    <span class="k">bool</span> found = std::ranges::find(v, <span class="n">9</span>) != v.end();
+    std::cout &lt;&lt; <span class="s">&quot;Has 9: &quot;</span> &lt;&lt; (found ? <span class="s">&quot;yes&quot;</span> : <span class="s">&quot;no&quot;</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">1 2 5 9 
+Max: 9
+Sum: 17
+Bigger than 3: 2
+Has 9: yes</pre></div></div>
+<p>To sort your own type, give a lambda that says which item comes first.</p>
+<h4>Sort students by marks</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;algorithm&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">struct</span> Student {
+    std::string name;
+    <span class="k">int</span> marks;
+};
+
+<span class="k">int</span> main() {
+    std::vector&lt;Student&gt; group = {
+        {<span class="s">&quot;Ravi&quot;</span>, <span class="n">72</span>}, {<span class="s">&quot;Asha&quot;</span>, <span class="n">91</span>}, {<span class="s">&quot;John&quot;</span>, <span class="n">85</span>}};
+
+    std::ranges::sort(group, [](<span class="k">const</span> Student&amp; a, <span class="k">const</span> Student&amp; b) {
+        <span class="k">return</span> a.marks &gt; b.marks;       <span class="c">// higher marks first</span>
+    });
+    <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; s : group) {
+        std::cout &lt;&lt; s.name &lt;&lt; <span class="s">&quot; &quot;</span> &lt;&lt; s.marks &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Asha 91
+John 85
+Ravi 72</pre></div></div>
+<div class="try"><p><b>Try it:</b> Remove all numbers below 10 from a list. Hint: <code>std::erase_if</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">int</span> main() {
+    std::vector&lt;<span class="k">int</span>&gt; v = {<span class="n">4</span>, <span class="n">25</span>, <span class="n">8</span>, <span class="n">90</span>, <span class="n">10</span>};
+    std::erase_if(v, [](<span class="k">int</span> n) { <span class="k">return</span> n &lt; <span class="n">10</span>; });
+    <span class="k">for</span> (<span class="k">int</span> n : v) std::cout &lt;&lt; n &lt;&lt; <span class="s">&quot; &quot;</span>;
+    std::cout &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">25 90 10 </pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="24"> I finished this lesson</label></article>
+<h2 class="part" id="part5"><small>Part 5</small>Pointers and memory</h2>
+<article id="l25"><div class="num" aria-hidden="true">25</div><h3>Pointers</h3>
+<p class="hi" lang="hi">Pointer में किसी variable का पता (address) रहता है, उसकी value नहीं।</p>
+<p>Every variable lives at an address in memory. A <b>pointer</b> stores that address. <code>&amp;score</code> gives the address of <code>score</code>. <code>*p</code> goes to the address and uses the value there.</p>
+<p><code>nullptr</code> means the pointer points to nothing. Never use <code>*p</code> when <code>p</code> is <code>nullptr</code>. The program will usually crash.</p>
+<h4>Use a pointer</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">int</span> score = <span class="n">50</span>;
+    <span class="k">int</span>* p = &amp;score;            <span class="c">// p holds the address of score</span>
+
+    std::cout &lt;&lt; *p &lt;&lt; <span class="s">&quot;\n&quot;</span>;    <span class="c">// read through the pointer</span>
+    *p = <span class="n">75</span>;                    <span class="c">// change through the pointer</span>
+    std::cout &lt;&lt; score &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    p = <span class="k">nullptr</span>;                <span class="c">// now it points to nothing</span>
+    <span class="k">if</span> (p == <span class="k">nullptr</span>) {
+        std::cout &lt;&lt; <span class="s">&quot;No value here\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">50
+75
+No value here</pre></div></div>
+<p>For a struct or an object, use the arrow <code>-&gt;</code>. Writing <code>s-&gt;name</code> is the same as <code>(*s).name</code>.</p>
+<h4>A function that may find nothing</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">struct</span> Student {
+    std::string name;
+    <span class="k">int</span> marks;
+};
+
+<span class="k">const</span> Student* find(<span class="k">const</span> std::vector&lt;Student&gt;&amp; list,
+                    <span class="k">const</span> std::string&amp; name) {
+    <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; s : list) {
+        <span class="k">if</span> (s.name == name) <span class="k">return</span> &amp;s;
+    }
+    <span class="k">return</span> <span class="k">nullptr</span>;
+}
+
+<span class="k">int</span> main() {
+    std::vector&lt;Student&gt; list = {{<span class="s">&quot;Ravi&quot;</span>, <span class="n">72</span>}, {<span class="s">&quot;Asha&quot;</span>, <span class="n">91</span>}};
+    <span class="k">if</span> (<span class="k">const</span> Student* s = find(list, <span class="s">&quot;Asha&quot;</span>)) {
+        std::cout &lt;&lt; s-&gt;name &lt;&lt; <span class="s">&quot; got &quot;</span> &lt;&lt; s-&gt;marks &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    <span class="k">if</span> (!find(list, <span class="s">&quot;John&quot;</span>)) {
+        std::cout &lt;&lt; <span class="s">&quot;John is not in the list\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Asha got 91
+John is not in the list</pre></div></div>
+<p><b>Reference or pointer?</b> Use a reference when there is always a value. Use a pointer when there may be nothing, or when you must point to another thing later.</p>
+<div class="try"><p><b>Try it:</b> Write a function that doubles a number through a pointer, and does nothing for <code>nullptr</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">void</span> make_double(<span class="k">int</span>* p) {
+    <span class="k">if</span> (p != <span class="k">nullptr</span>) {
+        *p *= <span class="n">2</span>;
+    }
+}
+
+<span class="k">int</span> main() {
+    <span class="k">int</span> n = <span class="n">21</span>;
+    make_double(&amp;n);
+    make_double(<span class="k">nullptr</span>);
+    std::cout &lt;&lt; n &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">42</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="25"> I finished this lesson</label></article>
+<article id="l26"><div class="num" aria-hidden="true">26</div><h3>new and delete</h3>
+<p class="hi" lang="hi">new से memory मिलती है, और delete से उसे वापस करना पड़ता है।</p>
+<p>Normal variables live on the <b>stack</b>. They are removed when their block ends. Sometimes you need an object that lives longer. <code>new</code> makes it on the <b>heap</b>, and it stays there until you call <code>delete</code>.</p>
+<h4>Make and remove an object</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">int</span>* p = <span class="k">new</span> <span class="k">int</span>(<span class="n">42</span>);       <span class="c">// ask for memory</span>
+    std::cout &lt;&lt; *p &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">delete</span> p;                   <span class="c">// give it back</span>
+    p = <span class="k">nullptr</span>;
+
+    <span class="k">int</span>* list = <span class="k">new</span> <span class="k">int</span>[<span class="n">3</span>]{<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>};
+    std::cout &lt;&lt; list[<span class="n">2</span>] &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">delete</span>[] list;              <span class="c">// use delete[] for arrays</span>
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">42
+3</pre></div></div>
+<p>Three mistakes are common. If you forget <code>delete</code>, memory is lost; this is a <b>memory leak</b>. If you use the pointer after <code>delete</code>, the program has a serious bug. If you call <code>delete</code> twice, the program can crash.</p>
+<p>This is why modern C++ rarely uses <code>new</code> and <code>delete</code> directly. You should understand them, because old code has them. In new code, use <code>std::vector</code>, <code>std::string</code> and the smart pointers in the next lesson.</p>
+<div class="try"><p><b>Try it:</b> This code has a memory problem: <code>int* p = new int(5); p = new int(6); delete p;</code> What is wrong, and what is the easy fix?</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="c">// The address of the first int is lost, so nobody</span>
+    <span class="c">// can delete it. That is a memory leak.</span>
+    <span class="k">int</span> n = <span class="n">5</span>;          <span class="c">// easy fix: no new at all</span>
+    n = <span class="n">6</span>;
+    std::cout &lt;&lt; n &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">6</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="26"> I finished this lesson</label></article>
+<article id="l27"><div class="num" aria-hidden="true">27</div><h3>Smart pointers</h3>
+<p class="hi" lang="hi">Smart pointer अपनी memory खुद साफ़ कर देता है। delete लिखने की ज़रूरत नहीं।</p>
+<p>A smart pointer owns an object and deletes it for you at the right time. Add <code>#include &lt;memory&gt;</code>.</p>
+<p><code>std::unique_ptr</code> has exactly one owner. Make it with <code>std::make_unique</code>. This is the one you need most of the time.</p>
+<h4>One owner</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;memory&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;utility&gt;</span>
+
+<span class="k">struct</span> Robot {
+    std::string name;
+    <span class="k">explicit</span> Robot(<span class="k">const</span> std::string&amp; n) : name(n) {
+        std::cout &lt;&lt; name &lt;&lt; <span class="s">&quot; is made\n&quot;</span>;
+    }
+    ~Robot() { std::cout &lt;&lt; name &lt;&lt; <span class="s">&quot; is removed\n&quot;</span>; }
+};
+
+<span class="k">int</span> main() {
+    {
+        <span class="k">auto</span> r = std::make_unique&lt;Robot&gt;(<span class="s">&quot;R1&quot;</span>);
+        <span class="k">auto</span> owner = std::move(r);      <span class="c">// give it to a new owner</span>
+        std::cout &lt;&lt; owner-&gt;name &lt;&lt; <span class="s">&quot; says hi\n&quot;</span>;
+    }                                   <span class="c">// deleted here</span>
+    std::cout &lt;&lt; <span class="s">&quot;End of program\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">R1 is made
+R1 says hi
+R1 is removed
+End of program</pre></div></div>
+<p>The function <code>~Robot()</code> runs when the object is removed. Lesson 29 explains it.</p>
+<p><code>std::shared_ptr</code> can have many owners. The object is deleted when the last owner is gone.</p>
+<h4>Many owners</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;memory&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">auto</span> a = std::make_shared&lt;std::string&gt;(<span class="s">&quot;shared note&quot;</span>);
+    {
+        <span class="k">auto</span> b = a;                     <span class="c">// second owner</span>
+        std::cout &lt;&lt; <span class="s">&quot;Owners: &quot;</span> &lt;&lt; a.use_count() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    std::cout &lt;&lt; <span class="s">&quot;Owners: &quot;</span> &lt;&lt; a.use_count() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; *a &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Owners: 2
+Owners: 1
+shared note</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a <code>unique_ptr</code> to the number 10, add 5 to it and print it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;memory&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">auto</span> n = std::make_unique&lt;<span class="k">int</span>&gt;(<span class="n">10</span>);
+    *n += <span class="n">5</span>;
+    std::cout &lt;&lt; *n &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">15</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="27"> I finished this lesson</label></article>
+<h2 class="part" id="part6"><small>Part 6</small>Classes and objects</h2>
+<article id="l28"><div class="num" aria-hidden="true">28</div><h3>Classes and objects</h3>
+<p class="hi" lang="hi">Class एक नक्शा है, और object उससे बनी असली चीज़।</p>
+<p>A <b>class</b> joins data and the functions that work on that data. An <b>object</b> is a real thing made from the class. Functions inside a class are called methods.</p>
+<p><code>private</code> parts can be used only inside the class. <code>public</code> parts can be used by everyone. Hiding the data this way is called <b>encapsulation</b>. It stops other code from storing wrong values.</p>
+<h4>A bank account</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">class</span> Account {
+<span class="k">public</span>:
+    <span class="k">void</span> deposit(<span class="k">int</span> amount) {
+        <span class="k">if</span> (amount &gt; <span class="n">0</span>) balance_ += amount;
+    }
+
+    <span class="k">bool</span> withdraw(<span class="k">int</span> amount) {
+        <span class="k">if</span> (amount &lt;= <span class="n">0</span> || amount &gt; balance_) <span class="k">return</span> <span class="k">false</span>;
+        balance_ -= amount;
+        <span class="k">return</span> <span class="k">true</span>;
+    }
+
+    <span class="k">int</span> balance() <span class="k">const</span> { <span class="k">return</span> balance_; }
+
+<span class="k">private</span>:
+    <span class="k">int</span> balance_ = <span class="n">0</span>;
+};
+
+<span class="k">int</span> main() {
+    Account acc;
+    acc.deposit(<span class="n">100</span>);
+    <span class="k">if</span> (!acc.withdraw(<span class="n">500</span>)) {
+        std::cout &lt;&lt; <span class="s">&quot;Not enough money\n&quot;</span>;
+    }
+    acc.withdraw(<span class="n">30</span>);
+    std::cout &lt;&lt; <span class="s">&quot;Balance: &quot;</span> &lt;&lt; acc.balance() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Not enough money
+Balance: 70</pre></div></div>
+<p><code>const</code> after a method name promises that the method does not change the object. The <code>_</code> at the end of <code>balance_</code> is only a habit that marks private data.</p>
+<p>A <code>struct</code> and a <code>class</code> are almost the same. In a struct everything is public unless you say otherwise. In a class everything is private unless you say otherwise.</p>
+<div class="try"><p><b>Try it:</b> Make a <code>Counter</code> class that can add one, go back to zero and show its value.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">class</span> Counter {
+<span class="k">public</span>:
+    <span class="k">void</span> add() { value_++; }
+    <span class="k">void</span> reset() { value_ = <span class="n">0</span>; }
+    <span class="k">int</span> value() <span class="k">const</span> { <span class="k">return</span> value_; }
+
+<span class="k">private</span>:
+    <span class="k">int</span> value_ = <span class="n">0</span>;
+};
+
+<span class="k">int</span> main() {
+    Counter c;
+    c.add();
+    c.add();
+    std::cout &lt;&lt; c.value() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    c.reset();
+    std::cout &lt;&lt; c.value() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">2
+0</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="28"> I finished this lesson</label></article>
+<article id="l29"><div class="num" aria-hidden="true">29</div><h3>Constructors and destructors</h3>
+<p class="hi" lang="hi">Constructor object बनते समय चलता है, और destructor object हटते समय।</p>
+<p>A <b>constructor</b> has the same name as the class and no result type. It sets the first values. The part after <code>:</code> is the initializer list, and it fills the data directly.</p>
+<h4>Set values when the object is made</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">class</span> Book {
+<span class="k">public</span>:
+    Book(<span class="k">const</span> std::string&amp; title, <span class="k">int</span> pages)
+        : title_(title), pages_(pages) {}
+
+    <span class="k">explicit</span> Book(<span class="k">const</span> std::string&amp; title)
+        : Book(title, <span class="n">100</span>) {}       <span class="c">// use the other constructor</span>
+
+    <span class="k">void</span> show() <span class="k">const</span> {
+        std::cout &lt;&lt; title_ &lt;&lt; <span class="s">&quot;, &quot;</span> &lt;&lt; pages_ &lt;&lt; <span class="s">&quot; pages\n&quot;</span>;
+    }
+
+<span class="k">private</span>:
+    std::string title_;
+    <span class="k">int</span> pages_;
+};
+
+<span class="k">int</span> main() {
+    Book a(<span class="s">&quot;C++ Basics&quot;</span>, <span class="n">250</span>);
+    Book b(<span class="s">&quot;Short Notes&quot;</span>);
+    a.show();
+    b.show();
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">C++ Basics, 250 pages
+Short Notes, 100 pages</pre></div></div>
+<p><code>explicit</code> is a good habit for constructors with one input. It stops the compiler from turning a string into a <code>Book</code> without asking you.</p>
+<p>A <b>destructor</b> starts with <code>~</code>. It runs by itself when the object is removed. Use it to clean up, for example to close something you opened. Objects are removed in the opposite order.</p>
+<h4>See when they run</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">class</span> Door {
+<span class="k">public</span>:
+    <span class="k">explicit</span> Door(<span class="k">const</span> std::string&amp; name) : name_(name) {
+        std::cout &lt;&lt; <span class="s">&quot;Open &quot;</span> &lt;&lt; name_ &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    ~Door() { std::cout &lt;&lt; <span class="s">&quot;Close &quot;</span> &lt;&lt; name_ &lt;&lt; <span class="s">&quot;\n&quot;</span>; }
+
+<span class="k">private</span>:
+    std::string name_;
+};
+
+<span class="k">int</span> main() {
+    Door first(<span class="s">&quot;front&quot;</span>);
+    Door second(<span class="s">&quot;kitchen&quot;</span>);
+    std::cout &lt;&lt; <span class="s">&quot;Inside the house\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Open front
+Open kitchen
+Inside the house
+Close kitchen
+Close front</pre></div></div>
+<p>This idea is called <b>RAII</b>: get something in the constructor and give it back in the destructor. Vectors, files and smart pointers all work this way, so you cannot forget to clean up.</p>
+<div class="try"><p><b>Try it:</b> Make a <code>Circle</code> class with a radius and an <code>area</code> method. Use 3.14 for pi.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">class</span> Circle {
+<span class="k">public</span>:
+    <span class="k">explicit</span> Circle(<span class="k">double</span> radius) : radius_(radius) {}
+    <span class="k">double</span> area() <span class="k">const</span> { <span class="k">return</span> <span class="n">3.14</span> * radius_ * radius_; }
+
+<span class="k">private</span>:
+    <span class="k">double</span> radius_;
+};
+
+<span class="k">int</span> main() {
+    Circle c(<span class="n">10</span>);
+    std::cout &lt;&lt; c.area() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">314</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="29"> I finished this lesson</label></article>
+<article id="l30"><div class="num" aria-hidden="true">30</div><h3>Inheritance</h3>
+<p class="hi" lang="hi">एक class दूसरी class के गुण ले सकती है।</p>
+<p>A child class gets the data and methods of its parent class, and can add its own. Write <code>: public Parent</code> after the name of the child.</p>
+<p><code>protected</code> parts can be used inside the class and its children, but not by other code. The child constructor calls the parent constructor in its initializer list.</p>
+<h4>Parent and child</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">class</span> Employee {
+<span class="k">public</span>:
+    Employee(<span class="k">const</span> std::string&amp; name, <span class="k">int</span> salary)
+        : name_(name), salary_(salary) {}
+
+    <span class="k">void</span> show() <span class="k">const</span> {
+        std::cout &lt;&lt; name_ &lt;&lt; <span class="s">&quot; earns &quot;</span> &lt;&lt; salary_ &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+
+<span class="k">protected</span>:
+    std::string name_;
+    <span class="k">int</span> salary_;
+};
+
+<span class="k">class</span> Manager : <span class="k">public</span> Employee {
+<span class="k">public</span>:
+    Manager(<span class="k">const</span> std::string&amp; name, <span class="k">int</span> salary, <span class="k">int</span> team)
+        : Employee(name, salary), team_(team) {}
+
+    <span class="k">void</span> show_team() <span class="k">const</span> {
+        std::cout &lt;&lt; name_ &lt;&lt; <span class="s">&quot; leads &quot;</span> &lt;&lt; team_ &lt;&lt; <span class="s">&quot; people\n&quot;</span>;
+    }
+
+<span class="k">private</span>:
+    <span class="k">int</span> team_;
+};
+
+<span class="k">int</span> main() {
+    Manager m(<span class="s">&quot;Meena&quot;</span>, <span class="n">60000</span>, <span class="n">8</span>);
+    m.show();           <span class="c">// from the parent</span>
+    m.show_team();      <span class="c">// from the child</span>
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Meena earns 60000
+Meena leads 8 people</pre></div></div>
+<p>Use inheritance only when the child really <b>is a</b> kind of parent. A manager is an employee. A car is not an engine; a car <b>has an</b> engine, so the engine should be a value inside the car.</p>
+<div class="try"><p><b>Try it:</b> Make a <code>Car</code> class that inherits from <code>Vehicle</code> and always has 4 wheels.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">class</span> Vehicle {
+<span class="k">public</span>:
+    <span class="k">explicit</span> Vehicle(<span class="k">int</span> wheels) : wheels_(wheels) {}
+    <span class="k">int</span> wheels() <span class="k">const</span> { <span class="k">return</span> wheels_; }
+
+<span class="k">private</span>:
+    <span class="k">int</span> wheels_;
+};
+
+<span class="k">class</span> Car : <span class="k">public</span> Vehicle {
+<span class="k">public</span>:
+    Car() : Vehicle(<span class="n">4</span>) {}
+};
+
+<span class="k">int</span> main() {
+    Car car;
+    std::cout &lt;&lt; car.wheels() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">4</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="30"> I finished this lesson</label></article>
+<article id="l31"><div class="num" aria-hidden="true">31</div><h3>Virtual functions</h3>
+<p class="hi" lang="hi">एक ही call पर हर object अपना अलग काम करता है। इसे polymorphism कहते हैं।</p>
+<p>A <code>virtual</code> method can be replaced by a child class. When you call it through a parent pointer or reference, the version of the real object runs.</p>
+<p><code>= 0</code> means the parent gives no code, and every child must write its own. A class like that is called an <b>abstract class</b>, and you cannot make an object of it directly.</p>
+<p>Write <code>override</code> in the child. The compiler then checks that you really replaced a parent method.</p>
+<h4>Different shapes in one list</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;memory&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">class</span> Shape {
+<span class="k">public</span>:
+    <span class="k">virtual</span> ~Shape() = <span class="k">default</span>;
+    <span class="k">virtual</span> <span class="k">double</span> area() <span class="k">const</span> = <span class="n">0</span>;
+    <span class="k">virtual</span> std::string name() <span class="k">const</span> = <span class="n">0</span>;
+};
+
+<span class="k">class</span> Square : <span class="k">public</span> Shape {
+<span class="k">public</span>:
+    <span class="k">explicit</span> Square(<span class="k">double</span> side) : side_(side) {}
+    <span class="k">double</span> area() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> side_ * side_; }
+    std::string name() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">&quot;Square&quot;</span>; }
+
+<span class="k">private</span>:
+    <span class="k">double</span> side_;
+};
+
+<span class="k">class</span> Rectangle : <span class="k">public</span> Shape {
+<span class="k">public</span>:
+    Rectangle(<span class="k">double</span> w, <span class="k">double</span> h) : w_(w), h_(h) {}
+    <span class="k">double</span> area() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> w_ * h_; }
+    std::string name() <span class="k">const</span> <span class="k">override</span> { <span class="k">return</span> <span class="s">&quot;Rectangle&quot;</span>; }
+
+<span class="k">private</span>:
+    <span class="k">double</span> w_, h_;
+};
+
+<span class="k">int</span> main() {
+    std::vector&lt;std::unique_ptr&lt;Shape&gt;&gt; shapes;
+    shapes.push_back(std::make_unique&lt;Square&gt;(<span class="n">4</span>));
+    shapes.push_back(std::make_unique&lt;Rectangle&gt;(<span class="n">2</span>, <span class="n">5.5</span>));
+
+    <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; s : shapes) {
+        std::cout &lt;&lt; s-&gt;name() &lt;&lt; <span class="s">&quot; &quot;</span> &lt;&lt; s-&gt;area() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Square 16
+Rectangle 11</pre></div></div>
+<p>Always give such a parent class a <code>virtual</code> destructor. Without it, deleting a child through a parent pointer is a bug.</p>
+<div class="try"><p><b>Try it:</b> Make an <code>Animal</code> class with a <code>speak</code> method, and two animals that speak differently.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">class</span> Animal {
+<span class="k">public</span>:
+    <span class="k">virtual</span> ~Animal() = <span class="k">default</span>;
+    <span class="k">virtual</span> <span class="k">void</span> speak() <span class="k">const</span> = <span class="n">0</span>;
+};
+
+<span class="k">class</span> Cat : <span class="k">public</span> Animal {
+<span class="k">public</span>:
+    <span class="k">void</span> speak() <span class="k">const</span> <span class="k">override</span> { std::cout &lt;&lt; <span class="s">&quot;Meow\n&quot;</span>; }
+};
+
+<span class="k">class</span> Cow : <span class="k">public</span> Animal {
+<span class="k">public</span>:
+    <span class="k">void</span> speak() <span class="k">const</span> <span class="k">override</span> { std::cout &lt;&lt; <span class="s">&quot;Moo\n&quot;</span>; }
+};
+
+<span class="k">void</span> listen(<span class="k">const</span> Animal&amp; a) { a.speak(); }
+
+<span class="k">int</span> main() {
+    listen(Cat());
+    listen(Cow());
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Meow
+Moo</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="31"> I finished this lesson</label></article>
+<article id="l32"><div class="num" aria-hidden="true">32</div><h3>Operator overloading</h3>
+<p class="hi" lang="hi">अपने type के लिए + या == जैसे निशान का मतलब आप खुद लिख सकते हैं।</p>
+<p>You can tell C++ what <code>+</code>, <code>==</code>, <code>&lt;</code> or <code>&lt;&lt;</code> should do with your own type. Write a function with the name <code>operator+</code> and so on.</p>
+<h4>Add and print money</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">struct</span> Money {
+    <span class="k">int</span> rupees = <span class="n">0</span>;
+    <span class="k">int</span> paise = <span class="n">0</span>;
+
+    <span class="k">bool</span> <span class="k">operator</span>==(<span class="k">const</span> Money&amp;) <span class="k">const</span> = <span class="k">default</span>;
+};
+
+Money <span class="k">operator</span>+(<span class="k">const</span> Money&amp; a, <span class="k">const</span> Money&amp; b) {
+    <span class="k">int</span> total = (a.rupees + b.rupees) * <span class="n">100</span> + a.paise + b.paise;
+    <span class="k">return</span> {total / <span class="n">100</span>, total % <span class="n">100</span>};
+}
+
+std::ostream&amp; <span class="k">operator</span>&lt;&lt;(std::ostream&amp; out, <span class="k">const</span> Money&amp; m) {
+    out &lt;&lt; <span class="s">&quot;Rs &quot;</span> &lt;&lt; m.rupees &lt;&lt; <span class="s">&quot;.&quot;</span> &lt;&lt; m.paise / <span class="n">10</span> &lt;&lt; m.paise % <span class="n">10</span>;
+    <span class="k">return</span> out;
+}
+
+<span class="k">int</span> main() {
+    Money tea{<span class="n">10</span>, <span class="n">50</span>}, snack{<span class="n">25</span>, <span class="n">75</span>};
+    Money sum = tea + snack;
+    std::cout &lt;&lt; sum &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; std::boolalpha &lt;&lt; (sum == Money{<span class="n">36</span>, <span class="n">25</span>}) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Rs 36.25
+true</pre></div></div>
+<p><code>= default</code> asks the compiler to write <code>==</code> for you. It compares every value inside the struct.</p>
+<p>The function for <code>&lt;&lt;</code> returns <code>out</code>, so you can join many items in one line. Give an operator only its natural meaning. A <code>+</code> that removes things would confuse everyone.</p>
+<div class="try"><p><b>Try it:</b> Write <code>operator*</code> that makes a <code>Point</code> bigger by a number.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">struct</span> Point {
+    <span class="k">int</span> x = <span class="n">0</span>;
+    <span class="k">int</span> y = <span class="n">0</span>;
+};
+
+Point <span class="k">operator</span>*(<span class="k">const</span> Point&amp; p, <span class="k">int</span> n) {
+    <span class="k">return</span> {p.x * n, p.y * n};
+}
+
+<span class="k">int</span> main() {
+    Point big = Point{<span class="n">2</span>, <span class="n">3</span>} * <span class="n">10</span>;
+    std::cout &lt;&lt; big.x &lt;&lt; <span class="s">&quot;, &quot;</span> &lt;&lt; big.y &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">20, 30</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="32"> I finished this lesson</label></article>
+<article id="l33"><div class="num" aria-hidden="true">33</div><h3>Copy and move</h3>
+<p class="hi" lang="hi">Copy में दूसरी चीज़ बनती है। Move में वही चीज़ नए मालिक को मिल जाती है।</p>
+<p><code>b = a</code> makes a full <b>copy</b>. For a list with a million items, that is slow. <code>std::move(a)</code> says: I do not need <code>a</code> any more, so <code>b</code> may take its data. That is fast.</p>
+<h4>Copy, then move</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;utility&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">int</span> main() {
+    std::vector&lt;std::string&gt; a = {<span class="s">&quot;one&quot;</span>, <span class="s">&quot;two&quot;</span>, <span class="s">&quot;three&quot;</span>};
+
+    std::vector&lt;std::string&gt; b = a;              <span class="c">// copy</span>
+    b.push_back(<span class="s">&quot;four&quot;</span>);
+    std::cout &lt;&lt; a.size() &lt;&lt; <span class="s">&quot; &quot;</span> &lt;&lt; b.size() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    std::vector&lt;std::string&gt; c = std::move(a);   <span class="c">// move</span>
+    std::cout &lt;&lt; c.size() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    a = {<span class="s">&quot;fresh&quot;</span>};              <span class="c">// give a new value before using it</span>
+    std::cout &lt;&lt; a[<span class="n">0</span>] &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3 4
+3
+fresh</pre></div></div>
+<p>After a move, do not read the old variable until you give it a new value.</p>
+<p>If your class holds only normal values, strings, vectors and smart pointers, copy and move already work. You do not write anything. This is called the <b>rule of zero</b>.</p>
+<p>If a class must never be copied, delete the copy functions.</p>
+<h4>A class that can move but not copy</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;utility&gt;</span>
+
+<span class="k">class</span> Ticket {
+<span class="k">public</span>:
+    <span class="k">explicit</span> Ticket(std::string seat) : seat_(std::move(seat)) {}
+
+    Ticket(<span class="k">const</span> Ticket&amp;) = <span class="k">delete</span>;              <span class="c">// no copy</span>
+    Ticket&amp; <span class="k">operator</span>=(<span class="k">const</span> Ticket&amp;) = <span class="k">delete</span>;
+    Ticket(Ticket&amp;&amp;) = <span class="k">default</span>;                  <span class="c">// move is fine</span>
+    Ticket&amp; <span class="k">operator</span>=(Ticket&amp;&amp;) = <span class="k">default</span>;
+
+    <span class="k">const</span> std::string&amp; seat() <span class="k">const</span> { <span class="k">return</span> seat_; }
+
+<span class="k">private</span>:
+    std::string seat_;
+};
+
+<span class="k">int</span> main() {
+    Ticket mine(<span class="s">&quot;A12&quot;</span>);
+    <span class="c">// Ticket copy = mine;       // this would not compile</span>
+    Ticket yours = std::move(mine);
+    std::cout &lt;&lt; yours.seat() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">A12</pre></div></div>
+<p><code>Ticket&amp;&amp;</code> is a reference to an object whose data may be taken. You will mostly meet it in move functions.</p>
+<div class="try"><p><b>Try it:</b> Put a long string into a vector without copying it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;utility&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">int</span> main() {
+    std::vector&lt;std::string&gt; notes;
+    std::string text = <span class="s">&quot;A very long note about C++ and memory&quot;</span>;
+    notes.push_back(std::move(text));
+    std::cout &lt;&lt; notes[<span class="n">0</span>] &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">A very long note about C++ and memory</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="33"> I finished this lesson</label></article>
+<h2 class="part" id="part7"><small>Part 7</small>Errors, files and big programs</h2>
+<article id="l34"><div class="num" aria-hidden="true">34</div><h3>Handle errors</h3>
+<p class="hi" lang="hi">Error आने पर program बंद न हो, इसलिए try और catch।</p>
+<p><code>throw</code> reports a problem and leaves the function at once. Put risky code in <code>try</code>. The matching <code>catch</code> block handles the problem. <code>what()</code> gives the message.</p>
+<h4>Throw and catch</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdexcept&gt;</span>
+
+<span class="k">double</span> divide(<span class="k">double</span> a, <span class="k">double</span> b) {
+    <span class="k">if</span> (b == <span class="n">0</span>) {
+        <span class="k">throw</span> std::invalid_argument(<span class="s">&quot;Cannot divide by zero&quot;</span>);
+    }
+    <span class="k">return</span> a / b;
+}
+
+<span class="k">int</span> main() {
+    <span class="k">try</span> {
+        std::cout &lt;&lt; divide(<span class="n">10</span>, <span class="n">4</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+        std::cout &lt;&lt; divide(<span class="n">10</span>, <span class="n">0</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+        std::cout &lt;&lt; <span class="s">&quot;This line never runs\n&quot;</span>;
+    } <span class="k">catch</span> (<span class="k">const</span> std::exception&amp; e) {
+        std::cout &lt;&lt; <span class="s">&quot;Error: &quot;</span> &lt;&lt; e.what() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    std::cout &lt;&lt; <span class="s">&quot;Program goes on\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">2.5
+Error: Cannot divide by zero
+Program goes on</pre></div></div>
+<p>Always catch by <code>const &amp;</code>. <code>std::exception</code> is the parent of all standard errors, so it catches every one of them. Objects made inside <code>try</code> are still cleaned up by their destructors.</p>
+<p>Sometimes having no result is normal and not an error, for example in a search. Then return <code>std::optional</code>, which holds a value or nothing.</p>
+<h4>Maybe there is a value</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;optional&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+std::optional&lt;<span class="k">int</span>&gt; first_even(<span class="k">const</span> std::vector&lt;<span class="k">int</span>&gt;&amp; v) {
+    <span class="k">for</span> (<span class="k">int</span> n : v) {
+        <span class="k">if</span> (n % <span class="n">2</span> == <span class="n">0</span>) <span class="k">return</span> n;
+    }
+    <span class="k">return</span> std::nullopt;              <span class="c">// nothing found</span>
+}
+
+<span class="k">int</span> main() {
+    <span class="k">if</span> (<span class="k">auto</span> n = first_even({<span class="n">3</span>, <span class="n">7</span>, <span class="n">8</span>, <span class="n">9</span>})) {
+        std::cout &lt;&lt; <span class="s">&quot;Found &quot;</span> &lt;&lt; *n &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    std::cout &lt;&lt; first_even({<span class="n">1</span>, <span class="n">3</span>}).value_or(-<span class="n">1</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Found 8
+-1</pre></div></div>
+<div class="try"><p><b>Try it:</b> Turn the text <code>abc</code> into a number without crashing. <code>std::stoi</code> throws <code>std::invalid_argument</code> for bad text.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdexcept&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="k">try</span> {
+        std::cout &lt;&lt; std::stoi(<span class="s">&quot;abc&quot;</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    } <span class="k">catch</span> (<span class="k">const</span> std::invalid_argument&amp;) {
+        std::cout &lt;&lt; <span class="s">&quot;That is not a number\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">That is not a number</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="34"> I finished this lesson</label></article>
+<article id="l35"><div class="num" aria-hidden="true">35</div><h3>Read and write files</h3>
+<p class="hi" lang="hi">ofstream से file में लिखते हैं और ifstream से पढ़ते हैं। File अपने-आप बंद हो जाती है।</p>
+<p>Add <code>#include &lt;fstream&gt;</code>. <code>std::ofstream</code> writes to a file, and <code>std::ifstream</code> reads from it. They work like <code>std::cout</code> and <code>std::cin</code>.</p>
+<p>Opening a file with <code>std::ofstream</code> deletes its old content. Add <code>std::ios::app</code> to write at the end instead. Always check that the file opened.</p>
+<h4>Write, add and read</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;fstream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> main() {
+    {
+        std::ofstream out(<span class="s">&quot;notes.txt&quot;</span>);
+        out &lt;&lt; <span class="s">&quot;Hello\n&quot;</span> &lt;&lt; <span class="s">&quot;नमस्ते\n&quot;</span>;
+    }                                     <span class="c">// file closes here</span>
+    {
+        std::ofstream out(<span class="s">&quot;notes.txt&quot;</span>, std::ios::app);
+        out &lt;&lt; <span class="s">&quot;Bye\n&quot;</span>;
+    }
+
+    std::ifstream in(<span class="s">&quot;notes.txt&quot;</span>);
+    <span class="k">if</span> (!in) {
+        std::cout &lt;&lt; <span class="s">&quot;Could not open the file\n&quot;</span>;
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    std::string line;
+    <span class="k">while</span> (std::getline(in, line)) {
+        std::cout &lt;&lt; line &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Hello
+नमस्ते
+Bye</pre></div></div>
+<p><code>std::istringstream</code> reads from text in the same way. It is useful for cutting a line into parts.</p>
+<h4>Read a simple CSV table</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;fstream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;sstream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> main() {
+    std::ofstream(<span class="s">&quot;marks.csv&quot;</span>) &lt;&lt; <span class="s">&quot;Ravi,80\nMeena,91\n&quot;</span>;
+
+    std::ifstream in(<span class="s">&quot;marks.csv&quot;</span>);
+    std::string line;
+    <span class="k">int</span> total = <span class="n">0</span>;
+    <span class="k">while</span> (std::getline(in, line)) {
+        std::istringstream row(line);
+        std::string name, marks;
+        std::getline(row, name, <span class="s">&#x27;,&#x27;</span>);     <span class="c">// read up to the comma</span>
+        std::getline(row, marks);
+        std::cout &lt;&lt; name &lt;&lt; <span class="s">&quot; got &quot;</span> &lt;&lt; marks &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+        total += std::stoi(marks);
+    }
+    std::cout &lt;&lt; <span class="s">&quot;Total: &quot;</span> &lt;&lt; total &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Ravi got 80
+Meena got 91
+Total: 171</pre></div></div>
+<div class="try"><p><b>Try it:</b> Save three names in a file, then print how many lines it has.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;fstream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">int</span> main() {
+    std::ofstream(<span class="s">&quot;names.txt&quot;</span>) &lt;&lt; <span class="s">&quot;Ravi\nAsha\nMeena\n&quot;</span>;
+
+    std::ifstream in(<span class="s">&quot;names.txt&quot;</span>);
+    std::string line;
+    <span class="k">int</span> count = <span class="n">0</span>;
+    <span class="k">while</span> (std::getline(in, line)) {
+        count++;
+    }
+    std::cout &lt;&lt; count &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="35"> I finished this lesson</label></article>
+<article id="l36"><div class="num" aria-hidden="true">36</div><h3>Header files and namespaces</h3>
+<p class="hi" lang="hi">बड़े program को कई files में बाँटते हैं। .h में नाम होते हैं और .cpp में पूरा code।</p>
+<p>A <b>header file</b> (<code>.h</code>) tells other files which functions and classes exist. The <code>.cpp</code> file has the full code. <code>#pragma once</code> stops the same header from being added twice.</p>
+<p>A <b>namespace</b> is a family name for your code. Two libraries can both have an <code>area</code> function without a clash, because you write <code>shapes::area</code>. <code>std</code> is a namespace too.</p>
+<h4>File 1: shapes.h</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#pragma</span> once
+
+<span class="k">namespace</span> shapes {
+
+<span class="k">double</span> area(<span class="k">double</span> width, <span class="k">double</span> height);
+
+<span class="k">struct</span> Box {
+    <span class="k">double</span> width = <span class="n">1</span>;
+    <span class="k">double</span> height = <span class="n">1</span>;
+    <span class="k">double</span> area() <span class="k">const</span>;
+};
+
+}  <span class="c">// namespace shapes</span></code></pre></div>
+<h4>File 2: shapes.cpp</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&quot;shapes.h&quot;</span>
+
+<span class="k">namespace</span> shapes {
+
+<span class="k">double</span> area(<span class="k">double</span> width, <span class="k">double</span> height) {
+    <span class="k">return</span> width * height;
+}
+
+<span class="k">double</span> Box::area() <span class="k">const</span> {
+    <span class="k">return</span> shapes::area(width, height);
+}
+
+}  <span class="c">// namespace shapes</span></code></pre></div>
+<h4>File 3: main.cpp</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&quot;shapes.h&quot;</span>
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; shapes::area(<span class="n">3</span>, <span class="n">4</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    shapes::Box box{<span class="n">2.5</span>, <span class="n">2</span>};
+    std::cout &lt;&lt; box.area() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre></div>
+<h4>Compile both .cpp files together</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">g++</span> -std=c++20 -Wall -Wextra main.cpp shapes.cpp -o app
+<span class="k">./app</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">12
+5</pre></div></div>
+<p>Use quotes for your own headers and <code>&lt; &gt;</code> for headers that come with C++. Never compile the <code>.h</code> file by itself.</p>
+<p>Big projects have hundreds of files. A tool called <b>CMake</b> is often used to compile them with one command.</p>
+<div class="try"><p><b>Try it:</b> Put two functions with the same name in two namespaces and call both.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">namespace</span> hindi {
+<span class="k">void</span> greet() { std::cout &lt;&lt; <span class="s">&quot;Namaste\n&quot;</span>; }
+}
+
+<span class="k">namespace</span> english {
+<span class="k">void</span> greet() { std::cout &lt;&lt; <span class="s">&quot;Hello\n&quot;</span>; }
+}
+
+<span class="k">int</span> main() {
+    hindi::greet();
+    english::greet();
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Namaste
+Hello</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="36"> I finished this lesson</label></article>
+<h2 class="part" id="part8"><small>Part 8</small>Next level</h2>
+<article id="l37"><div class="num" aria-hidden="true">37</div><h3>Templates</h3>
+<p class="hi" lang="hi">Template से एक ही code कई types के लिए काम करता है।</p>
+<p>You do not want to write the same function for <code>int</code>, <code>double</code> and <code>std::string</code>. In a <b>template</b>, <code>T</code> stands for a type. The compiler makes the real version when you use it.</p>
+<h4>Function template</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+<span class="k">template</span> &lt;<span class="k">typename</span> T&gt;
+T biggest(<span class="k">const</span> T&amp; a, <span class="k">const</span> T&amp; b) {
+    <span class="k">return</span> (a &gt; b) ? a : b;
+}
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; biggest(<span class="n">4</span>, <span class="n">9</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; biggest(<span class="n">2.5</span>, <span class="n">1.5</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; biggest&lt;std::string&gt;(<span class="s">&quot;fig&quot;</span>, <span class="s">&quot;mango&quot;</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">9
+2.5
+mango</pre></div></div>
+<p><code>std::vector&lt;int&gt;</code> is a class template. You can write your own too.</p>
+<h4>Class template</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">template</span> &lt;<span class="k">typename</span> T&gt;
+<span class="k">class</span> Box {
+<span class="k">public</span>:
+    <span class="k">void</span> add(<span class="k">const</span> T&amp; item) { items_.push_back(item); }
+    <span class="k">const</span> T&amp; last() <span class="k">const</span> { <span class="k">return</span> items_.back(); }
+    std::size_t size() <span class="k">const</span> { <span class="k">return</span> items_.size(); }
+
+<span class="k">private</span>:
+    std::vector&lt;T&gt; items_;
+};
+
+<span class="k">int</span> main() {
+    Box&lt;std::string&gt; fruits;
+    fruits.add(<span class="s">&quot;apple&quot;</span>);
+    fruits.add(<span class="s">&quot;mango&quot;</span>);
+    std::cout &lt;&lt; fruits.last() &lt;&lt; <span class="s">&quot; &quot;</span> &lt;&lt; fruits.size() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">mango 2</pre></div></div>
+<p>In C++20, a <b>concept</b> limits which types are allowed. The error message is then much easier to read.</p>
+<h4>Only whole numbers, please</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;concepts&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">template</span> &lt;std::integral T&gt;
+<span class="k">bool</span> is_even(T n) {
+    <span class="k">return</span> n % <span class="n">2</span> == <span class="n">0</span>;
+}
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; std::boolalpha &lt;&lt; is_even(<span class="n">10</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="c">// is_even(2.5) would not compile</span>
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">true</pre></div></div>
+<p>The full code of a template normally goes in the header file, because the compiler needs to see it wherever it is used.</p>
+<div class="try"><p><b>Try it:</b> Write a template that prints every item of a vector of any type.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">template</span> &lt;<span class="k">typename</span> T&gt;
+<span class="k">void</span> show_all(<span class="k">const</span> std::vector&lt;T&gt;&amp; items) {
+    <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; item : items) {
+        std::cout &lt;&lt; item &lt;&lt; <span class="s">&quot; &quot;</span>;
+    }
+    std::cout &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+}
+
+<span class="k">int</span> main() {
+    show_all(std::vector&lt;<span class="k">int</span>&gt;{<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>});
+    show_all(std::vector&lt;std::string&gt;{<span class="s">&quot;a&quot;</span>, <span class="s">&quot;b&quot;</span>});
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">1 2 3 
+a b </pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="37"> I finished this lesson</label></article>
+<article id="l38"><div class="num" aria-hidden="true">38</div><h3>Iterators and views</h3>
+<p class="hi" lang="hi">Iterator list में एक-एक करके आगे बढ़ता है। Views से data को बिना copy किए छाँट सकते हैं।</p>
+<p>An <b>iterator</b> points to one item in a list. <code>begin()</code> points to the first item. <code>end()</code> points just <b>after</b> the last one, so never read from it. <code>*it</code> gives the item, and <code>++it</code> moves ahead.</p>
+<h4>Walk with an iterator</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">int</span> main() {
+    std::vector&lt;<span class="k">int</span>&gt; v = {<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>};
+
+    <span class="k">for</span> (<span class="k">auto</span> it = v.begin(); it != v.end(); ++it) {
+        *it += <span class="n">1</span>;                       <span class="c">// change the item</span>
+        std::cout &lt;&lt; *it &lt;&lt; <span class="s">&quot; &quot;</span>;
+    }
+    std::cout &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    v.insert(v.begin() + <span class="n">1</span>, <span class="n">99</span>);        <span class="c">// put at index 1</span>
+    std::cout &lt;&lt; v[<span class="n">1</span>] &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">11 21 31 
+99</pre></div></div>
+<p>Be careful: after you add items to a vector, old iterators may not be valid. Get a new one.</p>
+<p>A <b>view</b> in C++20 filters or changes items while you read them. It does not make a new list. Join views with <code>|</code> and read from left to right.</p>
+<h4>Filter and change with views</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;ranges&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">int</span> main() {
+    std::vector&lt;<span class="k">int</span>&gt; v = {<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>, <span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>};
+
+    <span class="k">auto</span> even = [](<span class="k">int</span> n) { <span class="k">return</span> n % <span class="n">2</span> == <span class="n">0</span>; };
+    <span class="k">auto</span> square = [](<span class="k">int</span> n) { <span class="k">return</span> n * n; };
+
+    <span class="k">for</span> (<span class="k">int</span> n : v | std::views::filter(even)
+                   | std::views::transform(square)) {
+        std::cout &lt;&lt; n &lt;&lt; <span class="s">&quot; &quot;</span>;
+    }
+    std::cout &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+
+    <span class="k">for</span> (<span class="k">int</span> n : v | std::views::reverse | std::views::take(<span class="n">2</span>)) {
+        std::cout &lt;&lt; n &lt;&lt; <span class="s">&quot; &quot;</span>;
+    }
+    std::cout &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">4 16 36 
+6 5 </pre></div></div>
+<div class="try"><p><b>Try it:</b> Print the first three numbers of a list that are bigger than 10.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;ranges&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">int</span> main() {
+    std::vector&lt;<span class="k">int</span>&gt; v = {<span class="n">4</span>, <span class="n">15</span>, <span class="n">8</span>, <span class="n">22</span>, <span class="n">31</span>, <span class="n">40</span>};
+    <span class="k">auto</span> big = [](<span class="k">int</span> n) { <span class="k">return</span> n &gt; <span class="n">10</span>; };
+    <span class="k">for</span> (<span class="k">int</span> n : v | std::views::filter(big)
+                   | std::views::take(<span class="n">3</span>)) {
+        std::cout &lt;&lt; n &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">15
+22
+31</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="38"> I finished this lesson</label></article>
+<article id="l39"><div class="num" aria-hidden="true">39</div><h3>Do many things at once</h3>
+<p class="hi" lang="hi">Thread से program एक साथ कई काम कर सकता है। एक ही data बदलते समय mutex से ताला लगाएँ।</p>
+<p>A <b>thread</b> runs a function at the same time as the rest of your program. <code>join()</code> waits for it to finish. Every thread must be joined before it goes out of scope.</p>
+<p>If two threads change the same variable together, the result is wrong. This is called a <b>data race</b>. A <code>std::mutex</code> works like a lock: only one thread can hold it. <code>std::lock_guard</code> takes the lock and frees it by itself.</p>
+<h4>Two threads, one total</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;mutex&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;thread&gt;</span>
+
+<span class="k">int</span> total = <span class="n">0</span>;
+std::mutex lock;
+
+<span class="k">void</span> add_many() {
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">1000</span>; i++) {
+        std::lock_guard&lt;std::mutex&gt; guard(lock);
+        total++;
+    }
+}
+
+<span class="k">int</span> main() {
+    std::thread a(add_many);
+    std::thread b(add_many);
+    a.join();
+    b.join();
+    std::cout &lt;&lt; total &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">2000</pre></div></div>
+<p>On Linux, add <code>-pthread</code> when you compile: <code>g++ -std=c++20 -pthread threads.cpp -o threads</code></p>
+<p>When you want a result from the other thread, <code>std::async</code> is easier. <code>get()</code> waits for the answer and gives it to you.</p>
+<h4>Get a result with async</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;future&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">long</span> <span class="k">long</span> sum_to(<span class="k">int</span> n) {
+    <span class="k">long</span> <span class="k">long</span> sum = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="n">1</span>; i &lt;= n; i++) {
+        sum += i;
+    }
+    <span class="k">return</span> sum;
+}
+
+<span class="k">int</span> main() {
+    <span class="k">auto</span> first = std::async(std::launch::async, sum_to, <span class="n">1000</span>);
+    <span class="k">auto</span> second = std::async(std::launch::async, sum_to, <span class="n">100000</span>);
+    std::cout &lt;&lt; first.get() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; second.get() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">500500
+5000050000</pre></div></div>
+<div class="try"><p><b>Try it:</b> What could go wrong in the first example if you remove the <code>lock_guard</code> line?</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> main() {
+    <span class="c">// Both threads may read the same old total and both</span>
+    <span class="c">// write back the same new one. Some additions are lost.</span>
+    std::cout &lt;&lt; <span class="s">&quot;The total could be less than 2000\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">The total could be less than 2000</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="39"> I finished this lesson</label></article>
+<article id="l40"><div class="num" aria-hidden="true">40</div><h3>Test and find bugs</h3>
+<p class="hi" lang="hi">Test से पता चलता है कि code सही है। Sanitizer छुपी हुई memory की गलतियाँ पकड़ता है।</p>
+<p>A test runs your function and checks the answer. <code>assert</code> stops the program if something is not true. Bigger projects use tools such as GoogleTest or Catch2.</p>
+<h4>Simple tests</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;cassert&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">bool</span> is_leap(<span class="k">int</span> year) {
+    <span class="k">return</span> (year % <span class="n">4</span> == <span class="n">0</span> &amp;&amp; year % <span class="n">100</span> != <span class="n">0</span>) || year % <span class="n">400</span> == <span class="n">0</span>;
+}
+
+<span class="k">int</span> main() {
+    assert(is_leap(<span class="n">2024</span>));
+    assert(!is_leap(<span class="n">2026</span>));
+    assert(!is_leap(<span class="n">1900</span>));
+    assert(is_leap(<span class="n">2000</span>));
+    std::cout &lt;&lt; <span class="s">&quot;All tests passed\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">All tests passed</pre></div></div>
+<p>Some C++ bugs stay hidden, because a wrong program can still seem to work. A <b>sanitizer</b> watches your program while it runs and tells you about the bug.</p>
+<h4>A program with a hidden bug: bug.cpp</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">int</span> main() {
+    std::vector&lt;<span class="k">int</span>&gt; v = {<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>};
+    <span class="k">int</span> sum = <span class="n">0</span>;
+    <span class="k">for</span> (std::size_t i = <span class="n">0</span>; i &lt;= v.size(); i++) {  <span class="c">// should be &lt;</span>
+        sum += v[i];
+    }
+    std::cout &lt;&lt; sum &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre></div>
+<h4>Turn on the sanitizers</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">g++</span> -std=c++20 -g -fsanitize=address,undefined bug.cpp -o bug
+<span class="k">./bug</span></code></pre><div class="out"><span>Output</span><pre tabindex="0">ERROR: AddressSanitizer: heap-buffer-overflow</pre></div></div>
+<p>The report is long, and the numbers are different on your computer. The important part is <code>heap-buffer-overflow</code>: the loop read past the end of the vector. Below it, the report shows the file and line. Change <code>&lt;=</code> to <code>&lt;</code> to fix it. These options work with g++ on Linux and with the compiler on Mac.</p>
+<div class="try"><p><b>Try it:</b> Write two tests for a function that returns the smaller of two numbers.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;cassert&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+
+<span class="k">int</span> smaller(<span class="k">int</span> a, <span class="k">int</span> b) {
+    <span class="k">return</span> (a &lt; b) ? a : b;
+}
+
+<span class="k">int</span> main() {
+    assert(smaller(<span class="n">3</span>, <span class="n">8</span>) == <span class="n">3</span>);
+    assert(smaller(<span class="n">5</span>, -<span class="n">5</span>) == -<span class="n">5</span>);
+    std::cout &lt;&lt; <span class="s">&quot;OK\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">OK</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="40"> I finished this lesson</label></article>
+<h2 class="part" id="part9"><small>Part 9</small>Build projects</h2>
+<article id="l41"><div class="num" aria-hidden="true">41</div><h3>Project: quiz game</h3>
+<p class="hi" lang="hi">Struct, vector, loop और input को जोड़कर एक quiz game।</p>
+<p>This project keeps the questions in a vector. It asks each one, checks the answer and shows the score. To add a question, you only add one more item to the list.</p>
+<h4>The full game</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;limits&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">struct</span> Question {
+    std::string text;
+    std::vector&lt;std::string&gt; choices;
+    <span class="k">int</span> answer;                       <span class="c">// 1 means the first choice</span>
+};
+
+<span class="c">// Ask until the user types a number from 1 to max</span>
+<span class="k">int</span> read_choice(<span class="k">int</span> max) {
+    <span class="k">int</span> choice = <span class="n">0</span>;
+    <span class="k">while</span> (<span class="k">true</span>) {
+        std::cout &lt;&lt; <span class="s">&quot;Your answer: &quot;</span>;
+        <span class="k">if</span> (std::cin &gt;&gt; choice &amp;&amp; choice &gt;= <span class="n">1</span> &amp;&amp; choice &lt;= max) {
+            <span class="k">return</span> choice;
+        }
+        <span class="k">if</span> (std::cin.eof()) <span class="k">return</span> <span class="n">0</span>;     <span class="c">// no more input</span>
+        std::cin.clear();                 <span class="c">// forget the error</span>
+        std::cin.ignore(
+            std::numeric_limits&lt;std::streamsize&gt;::max(), <span class="s">&#x27;\n&#x27;</span>);
+        std::cout &lt;&lt; <span class="s">&quot;Type a number from 1 to &quot;</span> &lt;&lt; max &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+}
+
+<span class="k">bool</span> ask(<span class="k">const</span> Question&amp; q) {
+    std::cout &lt;&lt; <span class="s">&quot;\n&quot;</span> &lt;&lt; q.text &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">for</span> (std::size_t i = <span class="n">0</span>; i &lt; q.choices.size(); i++) {
+        std::cout &lt;&lt; <span class="s">&quot;  &quot;</span> &lt;&lt; i + <span class="n">1</span> &lt;&lt; <span class="s">&quot;. &quot;</span> &lt;&lt; q.choices[i] &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+    <span class="k">int</span> choice = read_choice(<span class="k">static_cast</span>&lt;<span class="k">int</span>&gt;(q.choices.size()));
+    <span class="k">bool</span> correct = (choice == q.answer);
+    std::cout &lt;&lt; (correct ? <span class="s">&quot;Correct!&quot;</span> : <span class="s">&quot;Wrong.&quot;</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> correct;
+}
+
+<span class="k">int</span> main() {
+    <span class="k">const</span> std::vector&lt;Question&gt; quiz = {
+        {<span class="s">&quot;Which sign ends a statement?&quot;</span>, {<span class="s">&quot;:&quot;</span>, <span class="s">&quot;;&quot;</span>, <span class="s">&quot;.&quot;</span>}, <span class="n">2</span>},
+        {<span class="s">&quot;What is 7 / 2 with int?&quot;</span>, {<span class="s">&quot;3&quot;</span>, <span class="s">&quot;3.5&quot;</span>, <span class="s">&quot;4&quot;</span>}, <span class="n">1</span>},
+        {<span class="s">&quot;Which one can grow?&quot;</span>,
+         {<span class="s">&quot;std::array&quot;</span>, <span class="s">&quot;const int&quot;</span>, <span class="s">&quot;std::vector&quot;</span>}, <span class="n">3</span>},
+    };
+
+    std::cout &lt;&lt; <span class="s">&quot;C++ Quiz\n&quot;</span>;
+    <span class="k">int</span> score = <span class="n">0</span>;
+    <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; q : quiz) {
+        <span class="k">if</span> (ask(q)) score++;
+    }
+    std::cout &lt;&lt; <span class="s">&quot;\nScore: &quot;</span> &lt;&lt; score &lt;&lt; <span class="s">&quot; / &quot;</span> &lt;&lt; quiz.size() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">C++ Quiz
+
+Which sign ends a statement?
+  1. :
+  2. ;
+  3. .
+Your answer: 2
+Correct!
+
+What is 7 / 2 with int?
+  1. 3
+  2. 3.5
+  3. 4
+Your answer: x
+Type a number from 1 to 3
+Your answer: 1
+Correct!
+
+Which one can grow?
+  1. std::array
+  2. const int
+  3. std::vector
+Your answer: 3
+Correct!
+
+Score: 3 / 3</pre></div></div>
+<p>When someone types a letter, <code>std::cin</code> goes into an error state. <code>clear()</code> removes the error, and <code>ignore()</code> throws away the rest of that line. Without these two, the loop would never stop.</p>
+<div class="try"><p><b>Try it:</b> Write a function that gives a message for the score: all correct, at least half, or less.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+
+std::string message(<span class="k">int</span> score, <span class="k">int</span> total) {
+    <span class="k">if</span> (score == total) <span class="k">return</span> <span class="s">&quot;Perfect!&quot;</span>;
+    <span class="k">if</span> (score * <span class="n">2</span> &gt;= total) <span class="k">return</span> <span class="s">&quot;Good work&quot;</span>;
+    <span class="k">return</span> <span class="s">&quot;Try again&quot;</span>;
+}
+
+<span class="k">int</span> main() {
+    std::cout &lt;&lt; message(<span class="n">3</span>, <span class="n">3</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; message(<span class="n">2</span>, <span class="n">3</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    std::cout &lt;&lt; message(<span class="n">1</span>, <span class="n">3</span>) &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Perfect!
+Good work
+Try again</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="41"> I finished this lesson</label></article>
+<article id="l42"><div class="num" aria-hidden="true">42</div><h3>Project: expense tracker</h3>
+<p class="hi" lang="hi">Class, map, file और error handling को जोड़कर खर्च लिखने का app।</p>
+<p>This project saves your expenses in a file, so they are still there when you run the program again. You give the command in the terminal, for example <code>add 120 food Lunch</code>.</p>
+<p><code>main(int argc, char* argv[])</code> receives the words typed after the program name. <code>argc</code> is how many there are, and <code>argv[0]</code> is the program itself.</p>
+<h4>The full program: expenses.cpp</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;fstream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;iomanip&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;map&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;sstream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;stdexcept&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">struct</span> Expense {
+    <span class="k">int</span> amount = <span class="n">0</span>;
+    std::string category;
+    std::string note;
+};
+
+<span class="k">class</span> Tracker {
+<span class="k">public</span>:
+    <span class="k">explicit</span> Tracker(<span class="k">const</span> std::string&amp; file) : file_(file) {
+        std::ifstream in(file_);
+        std::string line;
+        <span class="k">while</span> (std::getline(in, line)) {
+            std::istringstream row(line);
+            Expense e;
+            <span class="k">if</span> (row &gt;&gt; e.amount &gt;&gt; e.category) {
+                std::getline(row &gt;&gt; std::ws, e.note);
+                items_.push_back(e);
+            }
+        }
+    }
+
+    <span class="k">void</span> add(<span class="k">const</span> Expense&amp; e) {
+        <span class="k">if</span> (e.amount &lt;= <span class="n">0</span>) {
+            <span class="k">throw</span> std::invalid_argument(<span class="s">&quot;Amount must be more than 0&quot;</span>);
+        }
+        <span class="k">if</span> (e.category.empty() ||
+            e.category.find(<span class="s">&#x27; &#x27;</span>) != std::string::npos) {
+            <span class="k">throw</span> std::invalid_argument(<span class="s">&quot;Category must be one word&quot;</span>);
+        }
+        std::ofstream out(file_, std::ios::app);
+        out &lt;&lt; e.amount &lt;&lt; <span class="s">&quot; &quot;</span> &lt;&lt; e.category &lt;&lt; <span class="s">&quot; &quot;</span> &lt;&lt; e.note &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+        <span class="k">if</span> (!out) {
+            <span class="k">throw</span> std::runtime_error(<span class="s">&quot;Could not save the file&quot;</span>);
+        }
+        items_.push_back(e);
+    }
+
+    <span class="k">void</span> list() <span class="k">const</span> {
+        <span class="k">if</span> (items_.empty()) {
+            std::cout &lt;&lt; <span class="s">&quot;No expenses yet\n&quot;</span>;
+            <span class="k">return</span>;
+        }
+        <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; e : items_) {
+            std::cout &lt;&lt; std::right &lt;&lt; std::setw(<span class="n">6</span>) &lt;&lt; e.amount &lt;&lt; <span class="s">&quot;  &quot;</span>
+                      &lt;&lt; std::left &lt;&lt; std::setw(<span class="n">10</span>) &lt;&lt; e.category
+                      &lt;&lt; e.note &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+        }
+    }
+
+    <span class="k">void</span> report() <span class="k">const</span> {
+        std::map&lt;std::string, <span class="k">int</span>&gt; totals;
+        <span class="k">int</span> sum = <span class="n">0</span>;
+        <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; e : items_) {
+            totals[e.category] += e.amount;
+            sum += e.amount;
+        }
+        <span class="k">for</span> (<span class="k">const</span> <span class="k">auto</span>&amp; [category, total] : totals) {
+            std::cout &lt;&lt; category &lt;&lt; <span class="s">&quot;: &quot;</span> &lt;&lt; total &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+        }
+        std::cout &lt;&lt; <span class="s">&quot;Total: &quot;</span> &lt;&lt; sum &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    }
+
+<span class="k">private</span>:
+    std::string file_;
+    std::vector&lt;Expense&gt; items_;
+};
+
+<span class="k">int</span> main(<span class="k">int</span> argc, <span class="k">char</span>* argv[]) {
+    <span class="k">const</span> std::vector&lt;std::string&gt; args(argv + <span class="n">1</span>, argv + argc);
+    <span class="k">try</span> {
+        Tracker tracker(<span class="s">&quot;expenses.txt&quot;</span>);
+        <span class="k">if</span> (args.size() == <span class="n">4</span> &amp;&amp; args[<span class="n">0</span>] == <span class="s">&quot;add&quot;</span>) {
+            tracker.add({std::stoi(args[<span class="n">1</span>]), args[<span class="n">2</span>], args[<span class="n">3</span>]});
+            std::cout &lt;&lt; <span class="s">&quot;Saved\n&quot;</span>;
+        } <span class="k">else</span> <span class="k">if</span> (args.size() == <span class="n">1</span> &amp;&amp; args[<span class="n">0</span>] == <span class="s">&quot;list&quot;</span>) {
+            tracker.list();
+        } <span class="k">else</span> <span class="k">if</span> (args.size() == <span class="n">1</span> &amp;&amp; args[<span class="n">0</span>] == <span class="s">&quot;report&quot;</span>) {
+            tracker.report();
+        } <span class="k">else</span> {
+            std::cout &lt;&lt; <span class="s">&quot;Use: add AMOUNT CATEGORY NOTE\n&quot;</span>
+                      &lt;&lt; <span class="s">&quot;     list\n&quot;</span>
+                      &lt;&lt; <span class="s">&quot;     report\n&quot;</span>;
+            <span class="k">return</span> <span class="n">1</span>;
+        }
+    } <span class="k">catch</span> (<span class="k">const</span> std::exception&amp; e) {
+        std::cout &lt;&lt; <span class="s">&quot;Error: &quot;</span> &lt;&lt; e.what() &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+        <span class="k">return</span> <span class="n">1</span>;
+    }
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre></div>
+<h4>Compile it and add some expenses</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">g++</span> -std=c++20 -Wall -Wextra expenses.cpp -o expenses
+<span class="k">./expenses</span> list
+<span class="k">./expenses</span> add 120 food <span class="s">&quot;Lunch with John&quot;</span>
+<span class="k">./expenses</span> add 40 travel <span class="s">&quot;Bus ticket&quot;</span>
+<span class="k">./expenses</span> add 30 food Tea
+<span class="k">./expenses</span> add -5 food Mistake
+<span class="k">./expenses</span> list
+<span class="k">./expenses</span> report</code></pre><div class="out"><span>Output</span><pre tabindex="0">No expenses yet
+Saved
+Saved
+Saved
+Error: Amount must be more than 0
+   120  food      Lunch with John
+    40  travel    Bus ticket
+    30  food      Tea
+food: 150
+travel: 40
+Total: 190</pre></div></div>
+<p><code>std::setw(10)</code> gives the next item a width of 10, so the columns stay straight. The expense of -5 was not saved, because <code>add</code> checks the amount before it writes anything.</p>
+<div class="try"><p><b>Try it:</b> Write a function that finds the biggest expense in a list.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">#include</span> <span class="s">&lt;algorithm&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;iostream&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;string&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;vector&gt;</span>
+
+<span class="k">struct</span> Expense {
+    <span class="k">int</span> amount;
+    std::string note;
+};
+
+<span class="c">// The list must not be empty</span>
+Expense biggest(<span class="k">const</span> std::vector&lt;Expense&gt;&amp; items) {
+    <span class="k">return</span> *std::ranges::max_element(items, {}, &amp;Expense::amount);
+}
+
+<span class="k">int</span> main() {
+    std::vector&lt;Expense&gt; items = {
+        {<span class="n">120</span>, <span class="s">&quot;Lunch&quot;</span>}, {<span class="n">900</span>, <span class="s">&quot;Shoes&quot;</span>}, {<span class="n">40</span>, <span class="s">&quot;Bus&quot;</span>}};
+    Expense top = biggest(items);
+    std::cout &lt;&lt; top.note &lt;&lt; <span class="s">&quot;: &quot;</span> &lt;&lt; top.amount &lt;&lt; <span class="s">&quot;\n&quot;</span>;
+    <span class="k">return</span> <span class="n">0</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Shoes: 900</pre></div></div><p><code>&amp;Expense::amount</code> tells <code>max_element</code> to compare the amounts.</p></details></div>
+<label class="done"><input type="checkbox" data-n="42"> I finished this lesson</label></article>
+<section class="next">
+<h2 class="part">What to learn next</h2>
+<p>You now know the core of C++. Pick one direction and build something small:</p>
+<ul>
+<li><b>Coding contests and interviews:</b> data structures and algorithms with vectors, maps and sets</li>
+<li><b>Games:</b> SFML or raylib for small 2D games, then Unreal Engine</li>
+<li><b>Desktop apps:</b> Qt</li>
+<li><b>Small devices:</b> Arduino or ESP32 boards, to control lights and sensors</li>
+<li><b>Bigger projects:</b> CMake to build them, and GoogleTest or Catch2 to test them</li>
+</ul>
+<p>A free reference for the C++ language and library is at <a href="https://en.cppreference.com/w/cpp">cppreference.com</a>.</p>
+</section>
+</main>
+</div>
+</div>
+<script>
+(function(){
+  var KEY='cpp-course-done',done={};
+  try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  var boxes=document.querySelectorAll('.done input');
+  function show(){
+    var c=0;boxes.forEach(function(b){if(b.checked)c++});
+    document.getElementById('prog').value=c;
+    document.getElementById('count').textContent=c+' / '+boxes.length;
+  }
+  boxes.forEach(function(b){
+    b.checked=!!done[b.dataset.n];
+    b.addEventListener('change',function(){
+      done[b.dataset.n]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+      show();
+    });
+  });
+  show();
+  var small=window.matchMedia('(max-width:959px)').matches,menu=document.getElementById('menu');
+  if(small){
+    menu.open=false;
+    menu.addEventListener('click',function(e){if(e.target.tagName==='A')setTimeout(function(){menu.open=false;var t=document.querySelector(e.target.getAttribute('href'));if(t)t.scrollIntoView()},0)});
+  }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var code=btn.parentNode.querySelector('code');
+      function say(t){btn.textContent=t;setTimeout(function(){btn.textContent='Copy'},1500)}
+      function pick(){var r=document.createRange();r.selectNodeContents(code);var s=getSelection();s.removeAllRanges();s.addRange(r);say('Selected')}
+      if(navigator.clipboard)navigator.clipboard.writeText(code.textContent).then(function(){say('Copied')},pick);else pick();
+    });
+  });
+})();
+</script>
+</body>
+</html>
