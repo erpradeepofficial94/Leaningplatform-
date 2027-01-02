@@ -1,0 +1,2649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Full Course for Beginners</title>
+<meta name="description" content="Learn Java from zero in simple English with Hindi notes. 42 lessons with examples, output and practice.">
+<style>
+:root{--bg:#f3f7f5;--card:#fff;--ink:#16302b;--soft:#4b635d;--line:#cfddd8;--acc:#0b6b57;--mark:#f2b632;--code:#12241f;--tint:#e3efea}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a17;--card:#152520;--ink:#e3eeea;--soft:#a3b8b1;--line:#2b4039;--acc:#6fd3b8;--mark:#f2b632;--code:#091210;--tint:#1c312a}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:15px}
+.bar a{font-weight:700;text-decoration:none;padding:8px 0;white-space:nowrap}
+.bar progress{flex:1;min-width:40px;height:8px;accent-color:var(--acc)}
+.bar span{white-space:nowrap}
+.wrap{max-width:1120px;margin:auto;padding:0 16px 64px}
+header{padding:40px 0 24px;max-width:680px}
+h1{font-size:clamp(2.1rem,8vw,3.4rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+header p{margin:0 0 10px;color:var(--soft)}
+nav{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 16px}
+nav summary{font-weight:700;padding:12px 0;cursor:pointer}
+nav h3{font-size:.95rem;margin:14px 0 2px}
+nav ol{margin:0 0 10px;padding-left:2em;color:var(--soft)}
+nav li a{display:block;padding:5px 0;text-decoration:none}
+nav li a:hover{text-decoration:underline}
+main{min-width:0;max-width:720px}
+.part{font-size:1.9rem;line-height:1.2;margin:56px 0 8px;padding-top:16px;border-top:4px solid var(--mark)}
+.part small{display:block;font-size:.95rem;font-weight:600;color:var(--soft)}
+article{position:relative;padding:28px 0 24px;border-bottom:1px solid var(--line)}
+article h3{font-size:1.45rem;line-height:1.25;margin:0 0 8px;padding-left:46px;min-height:34px;display:flex;align-items:center}
+.num{position:absolute;left:0;top:28px;width:34px;height:34px;border-radius:8px;background:var(--acc);color:var(--bg);font-weight:700;display:grid;place-items:center}
+.hi{background:var(--tint);border-radius:8px;padding:10px 14px;margin:12px 0}
+article p{margin:10px 0}
+h4{margin:20px 0 6px;font-size:1rem}
+p code{background:var(--tint);padding:1px 5px;border-radius:4px;font-size:.9em;white-space:pre-wrap;overflow-wrap:anywhere}
+pre,code{font-family:ui-monospace,Consolas,Menlo,"Roboto Mono",monospace}
+.ex{position:relative;border-radius:10px;overflow:hidden;background:var(--code);border:1px solid var(--line)}
+.ex pre{margin:0;overflow-x:auto;font-size:14px;line-height:1.6}
+.code{padding:44px 16px 16px;color:#e6f0ec}
+.k{color:#7fd6bd}.s{color:#f5cb6b}.c{color:#93aaa2}.n{color:#f4a58a}
+.copy{position:absolute;top:0;right:0;min-height:40px;min-width:64px;padding:0 14px;background:none;border:0;color:#cfe2db;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}
+.copy:hover{color:#fff;text-decoration:underline}
+.out{background:var(--card);padding:10px 16px 14px}
+.out span{font-size:13px;font-weight:600;color:var(--soft)}
+.try{margin:22px 0 10px;padding:4px 16px 12px;border:1px dashed var(--acc);border-radius:10px}
+.try summary{cursor:pointer;color:var(--acc);font-weight:600;padding:8px 0}
+.done{display:inline-flex;align-items:center;gap:10px;padding:8px 0;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--acc)}
+.next{padding-top:8px}
+.next li{margin:6px 0}
+@media (min-width:960px){.cols{display:grid;grid-template-columns:290px 1fr;gap:56px;align-items:start}nav{position:sticky;top:72px;max-height:calc(100vh - 90px);overflow:auto}.part:first-child{margin-top:0}}
+@media print{.bar,nav,.copy,.done{display:none}}
+</style>
+</head>
+<body id="top">
+<div class="bar"><a href="index.html">Home</a><progress id="prog" max="42" value="0" aria-label="Lessons finished"></progress><span id="count">0 / 42</span></div>
+<div class="wrap">
+<header>
+<h1>Learn Java from zero</h1>
+<p>42 short lessons in simple English. Each one has an example, its output and a practice question.</p>
+<p lang="hi">हर lesson की शुरुआत में हिंदी में एक आसान line है। रोज़ एक या दो lesson कीजिए और code खुद लिखकर चलाइए।</p>
+</header>
+<div class="cols">
+<nav aria-label="Lessons"><details id="menu" open><summary>All lessons</summary>
+<h3>Start here</h3><ol start="1">
+<li><a href="#l1">What is Java?</a></li>
+<li><a href="#l2">Install and run Java</a></li>
+<li><a href="#l3">Print and comments</a></li>
+<li><a href="#l4">Variables and data types</a></li>
+<li><a href="#l5">Change types and number limits</a></li>
+<li><a href="#l6">Take input</a></li>
+<li><a href="#l7">Operators</a></li>
+</ol>
+<h3>Decisions and loops</h3><ol start="8">
+<li><a href="#l8">if, else if, else</a></li>
+<li><a href="#l9">switch</a></li>
+<li><a href="#l10">for loop</a></li>
+<li><a href="#l11">while, break and continue</a></li>
+</ol>
+<h3>Methods</h3><ol start="12">
+<li><a href="#l12">Methods</a></li>
+<li><a href="#l13">Overloading and scope</a></li>
+<li><a href="#l14">Recursion</a></li>
+</ol>
+<h3>Text and arrays</h3><ol start="15">
+<li><a href="#l15">Strings (text)</a></li>
+<li><a href="#l16">Compare, format and build text</a></li>
+<li><a href="#l17">Arrays and grids</a></li>
+</ol>
+<h3>Classes and objects</h3><ol start="18">
+<li><a href="#l18">Classes and objects</a></li>
+<li><a href="#l19">Constructors and this</a></li>
+<li><a href="#l20">Private data</a></li>
+<li><a href="#l21">static members</a></li>
+<li><a href="#l22">Inheritance</a></li>
+<li><a href="#l23">Abstract classes and interfaces</a></li>
+<li><a href="#l24">toString, equals and hashCode</a></li>
+<li><a href="#l25">Records and enums</a></li>
+</ol>
+<h3>Collections</h3><ol start="26">
+<li><a href="#l26">ArrayList</a></li>
+<li><a href="#l27">HashMap</a></li>
+<li><a href="#l28">Sets, queues and stacks</a></li>
+<li><a href="#l29">Sort objects</a></li>
+<li><a href="#l30">Generics</a></li>
+</ol>
+<h3>Errors, files and big programs</h3><ol start="31">
+<li><a href="#l31">Handle errors</a></li>
+<li><a href="#l32">null and Optional</a></li>
+<li><a href="#l33">Read and write files</a></li>
+<li><a href="#l34">Packages and many files</a></li>
+</ol>
+<h3>Next level</h3><ol start="35">
+<li><a href="#l35">Lambdas</a></li>
+<li><a href="#l36">Streams</a></li>
+<li><a href="#l37">Dates and time</a></li>
+<li><a href="#l38">Sealed types and patterns</a></li>
+<li><a href="#l39">Do many things at once</a></li>
+<li><a href="#l40">Test your code</a></li>
+</ol>
+<h3>Build projects</h3><ol start="41">
+<li><a href="#l41">Project: ATM machine</a></li>
+<li><a href="#l42">Project: contact book</a></li>
+</ol>
+</details></nav>
+<main>
+<h2 class="part" id="part1"><small>Part 1</small>Start here</h2>
+<article id="l1"><div class="num" aria-hidden="true">1</div><h3>What is Java?</h3>
+<p class="hi" lang="hi">Java एक लोकप्रिय programming language है। एक बार लिखा code Windows, Mac और Linux सब पर चलता है।</p>
+<p>A programming language lets you give instructions to a computer. Java is used for Android apps, bank systems, websites and large company software.</p>
+<p>Java code is first turned into <b>bytecode</b>. A program called the <b>JVM</b> (Java Virtual Machine) then runs that bytecode. Every system has its own JVM, so the same program runs everywhere.</p>
+<p>Java and JavaScript are two different languages. Only the names look alike.</p>
+<h4>Your first program</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(<span class="s">&quot;Hello, world!&quot;</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Hello, world!</pre></div></div>
+<p>For now, remember three things. Code lives inside a <b>class</b>. The program starts at <code>main</code>. Most lines end with a semicolon <code>;</code>.</p>
+<div class="try"><p><b>Try it:</b> Print your own name.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(<span class="s">&quot;Asha&quot;</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Asha</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="1"> I finished this lesson</label></article>
+<article id="l2"><div class="num" aria-hidden="true">2</div><h3>Install and run Java</h3>
+<p class="hi" lang="hi">JDK install करें, code को Main.java file में लिखें, फिर terminal से चलाएँ।</p>
+<p>1. Download a free JDK, version 21 or newer, from adoptium.net. JDK means Java Development Kit. It has everything you need to write and run Java.</p>
+<p>2. Install a code editor, such as VS Code with the Java extension pack, or IntelliJ IDEA.</p>
+<p>3. Make a file named <code>Main.java</code>, write your code and save it. The file name must match the name of the public class, including capital letters.</p>
+<p>4. Open a terminal in the same folder and type the commands below.</p>
+<p>On a phone, you can practise in an online Java compiler in your browser.</p>
+<h4>Commands for the terminal</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>java --version
+javac Main.java
+java Main</code></pre></div>
+<p><code>javac</code> turns your code into a file named <code>Main.class</code>. <code>java Main</code> runs it. Do not write <code>.class</code> in the last command.</p>
+<p>For a small program in one file, one command is enough. It compiles and runs together.</p>
+<h4>The short way</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>java Main.java</code></pre></div>
+<p>Java 25 and newer also allow a shorter way to write <code>main</code>. This course uses the classic way, because it works in every version and you will see it in most books and jobs.</p>
+<div class="try"><p><b>Try it:</b> Make a program that prints two lines.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(<span class="s">&quot;I am learning Java.&quot;</span>);
+        System.out.println(<span class="s">&quot;This is line two.&quot;</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">I am learning Java.
+This is line two.</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="2"> I finished this lesson</label></article>
+<article id="l3"><div class="num" aria-hidden="true">3</div><h3>Print and comments</h3>
+<p class="hi" lang="hi">println() screen पर दिखाता है और नई line पर जाता है। // वाली line को Java नहीं चलाता।</p>
+<p><code>System.out.println()</code> prints something and moves to a new line. <code>System.out.print()</code> stays on the same line. Use <code>+</code> to join text and values.</p>
+<p>A comment is a note for people. Java skips it. Use <code>//</code> for one line and <code>/* */</code> for many lines.</p>
+<h4>Print in different ways</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="c">// This is a comment</span>
+        System.out.println(<span class="s">&quot;Apples: &quot;</span> + <span class="n">5</span>);
+        System.out.print(<span class="s">&quot;Loading&quot;</span>);
+        System.out.print(<span class="s">&quot;...&quot;</span>);
+        System.out.println(<span class="s">&quot;done&quot;</span>);
+
+        <span class="c">/* This comment
+           has two lines */</span>
+        System.out.println(<span class="s">&quot;Line one\nLine two&quot;</span>);   <span class="c">// \n is a new line</span>
+        System.out.println(<span class="s">&quot;She said \&quot;Hi\&quot;&quot;</span>);      <span class="c">// \&quot; prints a quote</span>
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Apples: 5
+Loading...done
+Line one
+Line two
+She said &quot;Hi&quot;</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print today's day, month and year with <code>/</code> between them.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(<span class="n">25</span> + <span class="s">&quot;/&quot;</span> + <span class="n">12</span> + <span class="s">&quot;/&quot;</span> + <span class="n">2026</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">25/12/2026</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="3"> I finished this lesson</label></article>
+<article id="l4"><div class="num" aria-hidden="true">4</div><h3>Variables and data types</h3>
+<p class="hi" lang="hi">Variable एक डिब्बा है जिसमें value रहती है। Java में पहले उसका type बताना पड़ता है।</p>
+<p>A variable is a name for a value. In Java you write its type first. The type cannot change later, but the value can.</p>
+<p>The types you need most: <code>int</code> (whole number), <code>double</code> (decimal number), <code>boolean</code> (<code>true</code> or <code>false</code>), <code>char</code> (one character, in single quotes) and <code>String</code> (text, in double quotes).</p>
+<h4>Store and change values</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        String name = <span class="s">&quot;Ravi&quot;</span>;
+        <span class="k">int</span> age = <span class="n">20</span>;
+        <span class="k">double</span> height = <span class="n">5.8</span>;
+        <span class="k">boolean</span> student = <span class="k">true</span>;
+        <span class="k">char</span> grade = <span class="s">&#x27;A&#x27;</span>;
+
+        System.out.println(name + <span class="s">&quot; is &quot;</span> + age);
+        System.out.println(height);
+        System.out.println(student);
+        System.out.println(grade);
+
+        age = age + <span class="n">1</span>;      <span class="c">// change the value</span>
+        System.out.println(<span class="s">&quot;Next year: &quot;</span> + age);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Ravi is 20
+5.8
+true
+A
+Next year: 21</pre></div></div>
+<p>Names usually start with a small letter, and each new word starts with a capital letter, like <code>totalPrice</code>. This style is called camelCase. <code>age</code> and <code>Age</code> are two different names.</p>
+<p>Use <code>final</code> for a value that must never change. Use <code>var</code> when the type is already clear from the value.</p>
+<h4>final and var</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">final</span> <span class="k">int</span> DAYS = <span class="n">7</span>;
+        <span class="k">var</span> city = <span class="s">&quot;Pune&quot;</span>;      <span class="c">// Java sees that this is a String</span>
+        <span class="k">var</span> price = <span class="n">99.5</span>;       <span class="c">// and this is a double</span>
+
+        System.out.println(DAYS * <span class="n">2</span>);
+        System.out.println(city + <span class="s">&quot; &quot;</span> + price);
+        <span class="c">// DAYS = 8;            // error: cannot change a final variable</span>
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">14
+Pune 99.5</pre></div></div>
+<div class="try"><p><b>Try it:</b> Store a price and a quantity, then print the total.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">int</span> price = <span class="n">40</span>;
+        <span class="k">int</span> quantity = <span class="n">3</span>;
+        System.out.println(price * quantity);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">120</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="4"> I finished this lesson</label></article>
+<article id="l5"><div class="num" aria-hidden="true">5</div><h3>Change types and number limits</h3>
+<p class="hi" lang="hi">एक type को दूसरे में बदलना casting है। हर number type की एक सीमा भी होती है।</p>
+<p>Java changes a small type into a bigger one by itself, such as <code>int</code> to <code>double</code>. For the other direction, write the type in brackets. This is called a <b>cast</b>.</p>
+<h4>Cast numbers</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">int</span> marks = <span class="n">7</span>;
+        <span class="k">double</span> d = marks;          <span class="c">// happens by itself</span>
+        System.out.println(d);
+
+        <span class="k">double</span> price = <span class="n">9.8</span>;
+        <span class="k">int</span> whole = (<span class="k">int</span>) price;   <span class="c">// cuts the decimal part, does not round</span>
+        System.out.println(whole);
+        System.out.println(Math.round(price));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">7.0
+9
+10</pre></div></div>
+<p>Text is not a number. Use <code>Integer.parseInt()</code> or <code>Double.parseDouble()</code> to read a number from text.</p>
+<h4>Text and numbers</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        String text = <span class="s">&quot;25&quot;</span>;
+        System.out.println(text + <span class="n">5</span>);                     <span class="c">// joins text</span>
+        System.out.println(Integer.parseInt(text) + <span class="n">5</span>);   <span class="c">// adds numbers</span>
+        System.out.println(Double.parseDouble(<span class="s">&quot;2.5&quot;</span>) * <span class="n">2</span>);
+        System.out.println(String.valueOf(<span class="n">100</span>) + <span class="s">&quot; rupees&quot;</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">255
+30
+5.0
+100 rupees</pre></div></div>
+<p>An <code>int</code> can hold about 2.1 billion. If you go past the limit, the number silently becomes wrong. Use <code>long</code> for bigger numbers, and put <code>L</code> after the value.</p>
+<h4>When a number is too big</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">int</span> big = Integer.MAX_VALUE;
+        System.out.println(big);
+        System.out.println(big + <span class="n">1</span>);      <span class="c">// wrong! it goes around</span>
+
+        <span class="k">long</span> people = <span class="n">8_000_000_000L</span>;     <span class="c">// _ makes it easy to read</span>
+        System.out.println(people);
+
+        System.out.println(<span class="n">0.1</span> + <span class="n">0.2</span>);    <span class="c">// decimals are not exact</span>
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">2147483647
+-2147483648
+8000000000
+0.30000000000000004</pre></div></div>
+<p>For money, count in paise with <code>long</code>, or use the <code>BigDecimal</code> class. Do not use <code>double</code>.</p>
+<div class="try"><p><b>Try it:</b> Turn the text <code>"7.5"</code> into a number and double it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">double</span> n = Double.parseDouble(<span class="s">&quot;7.5&quot;</span>);
+        System.out.println(n * <span class="n">2</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">15.0</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="5"> I finished this lesson</label></article>
+<article id="l6"><div class="num" aria-hidden="true">6</div><h3>Take input</h3>
+<p class="hi" lang="hi">Scanner से user का जवाब पढ़ते हैं। nextLine() पूरी line देता है।</p>
+<p><code>Scanner</code> reads what the user types. Write <code>import java.util.Scanner;</code> at the top of the file. Make one scanner and use it for the whole program.</p>
+<p><code>nextLine()</code> reads a full line as text. Use <code>Integer.parseInt()</code> when you need a number.</p>
+<h4>Ask for a name and age</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.Scanner;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Scanner in = <span class="k">new</span> Scanner(System.in);
+
+        System.out.print(<span class="s">&quot;Your name: &quot;</span>);
+        String name = in.nextLine();
+
+        System.out.print(<span class="s">&quot;Your age: &quot;</span>);
+        <span class="k">int</span> age = Integer.parseInt(in.nextLine());
+
+        System.out.println(<span class="s">&quot;Hello &quot;</span> + name);
+        System.out.println(<span class="s">&quot;In 5 years you will be &quot;</span> + (age + <span class="n">5</span>));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Your name: Meena
+Your age: 18
+Hello Meena
+In 5 years you will be 23</pre></div></div>
+<p>The brackets in <code>(age + 5)</code> are important. Without them Java joins the text first, and you would see <code>185</code>.</p>
+<p>You will also see <code>in.nextInt()</code>. It reads the number but leaves the Enter key behind, so the next <code>nextLine()</code> comes back empty. Reading full lines avoids this problem.</p>
+<div class="try"><p><b>Try it:</b> Ask for two numbers and print their sum.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.Scanner;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Scanner in = <span class="k">new</span> Scanner(System.in);
+        System.out.print(<span class="s">&quot;First: &quot;</span>);
+        <span class="k">int</span> a = Integer.parseInt(in.nextLine());
+        System.out.print(<span class="s">&quot;Second: &quot;</span>);
+        <span class="k">int</span> b = Integer.parseInt(in.nextLine());
+        System.out.println(a + b);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">First: 4
+Second: 6
+10</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="6"> I finished this lesson</label></article>
+<article id="l7"><div class="num" aria-hidden="true">7</div><h3>Operators</h3>
+<p class="hi" lang="hi">Operators से हम हिसाब, तुलना और शर्तें जोड़ने का काम करते हैं।</p>
+<p>Math: <code>+  -  *  /</code> and <code>%</code> (remainder). When both numbers are <code>int</code>, the answer of <code>/</code> is also a whole number.</p>
+<p>Compare: <code>==  !=  &gt;  &lt;  &gt;=  &lt;=</code>. The answer is <code>true</code> or <code>false</code>.</p>
+<p>Join conditions: <code>&amp;&amp;</code> (and), <code>||</code> (or), <code>!</code> (not).</p>
+<h4>Math</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(<span class="n">7</span> / <span class="n">2</span>);       <span class="c">// whole number only</span>
+        System.out.println(<span class="n">7</span> / <span class="n">2.0</span>);     <span class="c">// one decimal is enough</span>
+        System.out.println(<span class="n">7</span> % <span class="n">2</span>);
+        System.out.println(Math.pow(<span class="n">2</span>, <span class="n">3</span>));
+        System.out.println(Math.max(<span class="n">4</span>, <span class="n">9</span>));
+        System.out.println(Math.sqrt(<span class="n">49</span>));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3
+3.5
+1
+8.0
+9
+7.0</pre></div></div>
+<h4>Compare and join</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">int</span> age = <span class="n">20</span>;
+        System.out.println(age == <span class="n">20</span>);
+        System.out.println(age &gt; <span class="n">18</span> &amp;&amp; age &lt; <span class="n">60</span>);
+        System.out.println(age &lt; <span class="n">10</span> || age == <span class="n">20</span>);
+        System.out.println(!<span class="k">true</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">true
+true
+true
+false</pre></div></div>
+<h4>Short ways to change a value</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">int</span> score = <span class="n">10</span>;
+        score += <span class="n">5</span>;       <span class="c">// same as score = score + 5</span>
+        score++;          <span class="c">// add 1</span>
+        System.out.println(score);
+        score--;          <span class="c">// take away 1</span>
+        score *= <span class="n">2</span>;
+        System.out.println(score);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">16
+30</pre></div></div>
+<div class="try"><p><b>Try it:</b> Find the remainder when 29 is divided by 5.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(<span class="n">29</span> % <span class="n">5</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">4</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="7"> I finished this lesson</label></article>
+<h2 class="part" id="part2"><small>Part 2</small>Decisions and loops</h2>
+<article id="l8"><div class="num" aria-hidden="true">8</div><h3>if, else if, else</h3>
+<p class="hi" lang="hi">शर्त सही हो तो एक काम, नहीं तो दूसरा काम।</p>
+<p><code>if</code> runs code only when a condition is true. <code>else if</code> checks another condition. <code>else</code> runs when nothing above was true.</p>
+<p>Put the condition in <code>( )</code> and the code in <code>{ }</code>.</p>
+<h4>Give a grade</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">int</span> marks = <span class="n">72</span>;
+
+        <span class="k">if</span> (marks &gt;= <span class="n">80</span>) {
+            System.out.println(<span class="s">&quot;Grade A&quot;</span>);
+        } <span class="k">else</span> <span class="k">if</span> (marks &gt;= <span class="n">60</span>) {
+            System.out.println(<span class="s">&quot;Grade B&quot;</span>);
+        } <span class="k">else</span> {
+            System.out.println(<span class="s">&quot;Keep practising&quot;</span>);
+        }
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Grade B</pre></div></div>
+<h4>Short form</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">int</span> age = <span class="n">16</span>;
+        String result = age &gt;= <span class="n">18</span> ? <span class="s">&quot;Adult&quot;</span> : <span class="s">&quot;Minor&quot;</span>;
+        System.out.println(result);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Minor</pre></div></div>
+<p>Read the short form like this: condition <code>?</code> answer if true <code>:</code> answer if false.</p>
+<div class="try"><p><b>Try it:</b> Check if a number is even or odd.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">int</span> n = <span class="n">14</span>;
+        <span class="k">if</span> (n % <span class="n">2</span> == <span class="n">0</span>) {
+            System.out.println(<span class="s">&quot;Even&quot;</span>);
+        } <span class="k">else</span> {
+            System.out.println(<span class="s">&quot;Odd&quot;</span>);
+        }
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Even</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="8"> I finished this lesson</label></article>
+<article id="l9"><div class="num" aria-hidden="true">9</div><h3>switch</h3>
+<p class="hi" lang="hi">एक value को कई विकल्पों से मिलाने का साफ़ तरीका।</p>
+<p><code>switch</code> compares one value with many choices. <code>default</code> runs when nothing matches. With the arrow <code>-&gt;</code>, only the matching line runs.</p>
+<h4>Choose by value</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        String day = <span class="s">&quot;Sun&quot;</span>;
+
+        <span class="k">switch</span> (day) {
+            <span class="k">case</span> <span class="s">&quot;Sat&quot;</span>, <span class="s">&quot;Sun&quot;</span> -&gt; System.out.println(<span class="s">&quot;Holiday&quot;</span>);
+            <span class="k">case</span> <span class="s">&quot;Fri&quot;</span> -&gt; System.out.println(<span class="s">&quot;Almost weekend&quot;</span>);
+            <span class="k">default</span> -&gt; System.out.println(<span class="s">&quot;Working day&quot;</span>);
+        }
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Holiday</pre></div></div>
+<p>A <code>switch</code> can also give back a value. Save it in a variable. Note the <code>;</code> after the last bracket.</p>
+<h4>Get a value from switch</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">int</span> month = <span class="n">2</span>;
+
+        <span class="k">int</span> days = <span class="k">switch</span> (month) {
+            <span class="k">case</span> <span class="n">2</span> -&gt; <span class="n">28</span>;
+            <span class="k">case</span> <span class="n">4</span>, <span class="n">6</span>, <span class="n">9</span>, <span class="n">11</span> -&gt; <span class="n">30</span>;
+            <span class="k">default</span> -&gt; <span class="n">31</span>;
+        };
+        System.out.println(days + <span class="s">&quot; days&quot;</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">28 days</pre></div></div>
+<p>Older code uses <code>case 2:</code> with a colon. There you must write <code>break;</code> after each case, or Java also runs the next case.</p>
+<h4>The old style</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">int</span> n = <span class="n">1</span>;
+        <span class="k">switch</span> (n) {
+            <span class="k">case</span> <span class="n">1</span>:
+                System.out.println(<span class="s">&quot;One&quot;</span>);
+                <span class="k">break</span>;
+            <span class="k">case</span> <span class="n">2</span>:
+                System.out.println(<span class="s">&quot;Two&quot;</span>);
+                <span class="k">break</span>;
+            <span class="k">default</span>:
+                System.out.println(<span class="s">&quot;Other&quot;</span>);
+        }
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">One</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print <code>Go</code>, <code>Wait</code> or <code>Stop</code> for a traffic light colour.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        String light = <span class="s">&quot;red&quot;</span>;
+        String action = <span class="k">switch</span> (light) {
+            <span class="k">case</span> <span class="s">&quot;green&quot;</span> -&gt; <span class="s">&quot;Go&quot;</span>;
+            <span class="k">case</span> <span class="s">&quot;yellow&quot;</span> -&gt; <span class="s">&quot;Wait&quot;</span>;
+            <span class="k">default</span> -&gt; <span class="s">&quot;Stop&quot;</span>;
+        };
+        System.out.println(action);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Stop</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="9"> I finished this lesson</label></article>
+<article id="l10"><div class="num" aria-hidden="true">10</div><h3>for loop</h3>
+<p class="hi" lang="hi">एक ही काम को कई बार करने के लिए loop।</p>
+<p>A <code>for</code> loop has three parts: start, condition and step. <code>for (int i = 1; i &lt;= 3; i++)</code> starts at 1, runs while <code>i</code> is 3 or less, and adds 1 each time.</p>
+<h4>Count up and down</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">1</span>; i &lt;= <span class="n">3</span>; i++) {
+            System.out.println(<span class="s">&quot;Line &quot;</span> + i);
+        }
+
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">10</span>; i &gt;= <span class="n">0</span>; i -= <span class="n">5</span>) {
+            System.out.println(i);
+        }
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Line 1
+Line 2
+Line 3
+10
+5
+0</pre></div></div>
+<p>To go through a group of items, use the short <b>for-each</b> loop. Read <code>:</code> as the word "in".</p>
+<h4>Loop over items</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        String[] fruits = {<span class="s">&quot;apple&quot;</span>, <span class="s">&quot;mango&quot;</span>, <span class="s">&quot;banana&quot;</span>};
+        <span class="k">for</span> (String fruit : fruits) {
+            System.out.println(fruit);
+        }
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">apple
+mango
+banana</pre></div></div>
+<h4>Loop inside a loop</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">for</span> (<span class="k">int</span> row = <span class="n">1</span>; row &lt;= <span class="n">3</span>; row++) {
+            <span class="k">for</span> (<span class="k">int</span> col = <span class="n">1</span>; col &lt;= row; col++) {
+                System.out.print(<span class="s">&quot;*&quot;</span>);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">*
+**
+***</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print the table of 7, from 7 x 1 to 7 x 5.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">1</span>; i &lt;= <span class="n">5</span>; i++) {
+            System.out.println(<span class="s">&quot;7 x &quot;</span> + i + <span class="s">&quot; = &quot;</span> + <span class="n">7</span> * i);
+        }
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="10"> I finished this lesson</label></article>
+<article id="l11"><div class="num" aria-hidden="true">11</div><h3>while, break and continue</h3>
+<p class="hi" lang="hi">जब तक शर्त सही है, while loop चलता है। break loop रोकता है, continue अगले चक्कर पर जाता है।</p>
+<p>A <code>while</code> loop runs as long as its condition is true. Change something inside the loop, or it will never stop. If that happens, press Ctrl + C.</p>
+<h4>Count down</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">int</span> count = <span class="n">3</span>;
+        <span class="k">while</span> (count &gt; <span class="n">0</span>) {
+            System.out.println(count);
+            count--;
+        }
+        System.out.println(<span class="s">&quot;Go!&quot;</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3
+2
+1
+Go!</pre></div></div>
+<p><code>break</code> ends the loop. <code>continue</code> skips to the next turn.</p>
+<h4>Skip and stop</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">for</span> (<span class="k">int</span> n = <span class="n">1</span>; n &lt; <span class="n">10</span>; n++) {
+            <span class="k">if</span> (n == <span class="n">3</span>) {
+                <span class="k">continue</span>;     <span class="c">// skip 3</span>
+            }
+            <span class="k">if</span> (n == <span class="n">6</span>) {
+                <span class="k">break</span>;        <span class="c">// stop at 6</span>
+            }
+            System.out.println(n);
+        }
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">1
+2
+4
+5</pre></div></div>
+<p>A <code>do while</code> loop checks the condition at the end, so it always runs at least once. It is good for asking again until the answer is right.</p>
+<h4>Ask until it is right</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.Scanner;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Scanner in = <span class="k">new</span> Scanner(System.in);
+        <span class="k">int</span> n;
+        <span class="k">do</span> {
+            System.out.print(<span class="s">&quot;Number from 1 to 10: &quot;</span>);
+            n = Integer.parseInt(in.nextLine());
+        } <span class="k">while</span> (n &lt; <span class="n">1</span> || n &gt; <span class="n">10</span>);
+        System.out.println(<span class="s">&quot;You chose &quot;</span> + n);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Number from 1 to 10: 12
+Number from 1 to 10: 5
+You chose 5</pre></div></div>
+<div class="try"><p><b>Try it:</b> Add the numbers 1 to 10 with a <code>while</code> loop.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">int</span> total = <span class="n">0</span>;
+        <span class="k">int</span> n = <span class="n">1</span>;
+        <span class="k">while</span> (n &lt;= <span class="n">10</span>) {
+            total += n;
+            n++;
+        }
+        System.out.println(total);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">55</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="11"> I finished this lesson</label></article>
+<h2 class="part" id="part3"><small>Part 3</small>Methods</h2>
+<article id="l12"><div class="num" aria-hidden="true">12</div><h3>Methods</h3>
+<p class="hi" lang="hi">Method यानी code का एक block, जिसे नाम देकर बार-बार चला सकते हैं।</p>
+<p>A method is a named block of code inside a class. Other languages call it a function.</p>
+<p>First write the type of the result, then the name, then the values it needs. <code>return</code> sends the result back. If there is no result, write <code>void</code>.</p>
+<h4>Make and call a method</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">int</span> add(<span class="k">int</span> a, <span class="k">int</span> b) {
+        <span class="k">return</span> a + b;
+    }
+
+    <span class="k">static</span> <span class="k">void</span> greet(String name) {
+        System.out.println(<span class="s">&quot;Hello, &quot;</span> + name + <span class="s">&quot;!&quot;</span>);
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(add(<span class="n">2</span>, <span class="n">3</span>));
+        System.out.println(add(<span class="n">10</span>, <span class="n">20</span>));
+        greet(<span class="s">&quot;Ravi&quot;</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">5
+30
+Hello, Ravi!</pre></div></div>
+<p><code>static</code> lets <code>main</code> call the method directly, without making an object. You will learn about objects in Part 5.</p>
+<p>A method can call other methods. Small methods with clear names make a program easy to read.</p>
+<h4>Return true or false</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">boolean</span> isEven(<span class="k">int</span> n) {
+        <span class="k">return</span> n % <span class="n">2</span> == <span class="n">0</span>;
+    }
+
+    <span class="k">static</span> String label(<span class="k">int</span> n) {
+        <span class="k">return</span> isEven(n) ? n + <span class="s">&quot; is even&quot;</span> : n + <span class="s">&quot; is odd&quot;</span>;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(label(<span class="n">4</span>));
+        System.out.println(label(<span class="n">7</span>));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">4 is even
+7 is odd</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write a method that returns the area of a rectangle.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">int</span> area(<span class="k">int</span> width, <span class="k">int</span> height) {
+        <span class="k">return</span> width * height;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(area(<span class="n">4</span>, <span class="n">5</span>));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">20</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="12"> I finished this lesson</label></article>
+<article id="l13"><div class="num" aria-hidden="true">13</div><h3>Overloading and scope</h3>
+<p class="hi" lang="hi">एक ही नाम के कई methods हो सकते हैं, अगर उनकी values अलग हों। अंदर बना variable बाहर नहीं दिखता।</p>
+<p>Two methods can have the same name if their inputs are different. This is called <b>overloading</b>. Java picks the right one by looking at the values you send.</p>
+<h4>Same name, different inputs</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">int</span> area(<span class="k">int</span> side) {
+        <span class="k">return</span> side * side;
+    }
+
+    <span class="k">static</span> <span class="k">int</span> area(<span class="k">int</span> width, <span class="k">int</span> height) {
+        <span class="k">return</span> width * height;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(area(<span class="n">5</span>));
+        System.out.println(area(<span class="n">5</span>, <span class="n">3</span>));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">25
+15</pre></div></div>
+<p>Java has no default values for inputs, so people use overloading for that job.</p>
+<p>Write <code>int...</code> to accept any number of values. Inside the method, they work like an array.</p>
+<h4>Any number of values</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">int</span> total(<span class="k">int</span>... nums) {
+        <span class="k">int</span> sum = <span class="n">0</span>;
+        <span class="k">for</span> (<span class="k">int</span> n : nums) {
+            sum += n;
+        }
+        <span class="k">return</span> sum;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(total(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>));
+        System.out.println(total(<span class="n">10</span>, <span class="n">20</span>));
+        System.out.println(total());
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">6
+30
+0</pre></div></div>
+<p><b>Scope</b> means where a variable can be used. A variable made inside <code>{ }</code> lives only there. A method gets a copy of a number, so changing it inside does not change the one outside.</p>
+<h4>A method gets a copy</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">void</span> change(<span class="k">int</span> x) {
+        x = <span class="n">99</span>;
+        System.out.println(<span class="s">&quot;Inside: &quot;</span> + x);
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">int</span> x = <span class="n">1</span>;
+        change(x);
+        System.out.println(<span class="s">&quot;Outside: &quot;</span> + x);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Inside: 99
+Outside: 1</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write two methods named <code>greet</code>: one takes a name, the other takes nothing and greets a guest.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">void</span> greet(String name) {
+        System.out.println(<span class="s">&quot;Namaste, &quot;</span> + name);
+    }
+
+    <span class="k">static</span> <span class="k">void</span> greet() {
+        greet(<span class="s">&quot;guest&quot;</span>);
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        greet(<span class="s">&quot;Meena&quot;</span>);
+        greet();
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Namaste, Meena
+Namaste, guest</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="13"> I finished this lesson</label></article>
+<article id="l14"><div class="num" aria-hidden="true">14</div><h3>Recursion</h3>
+<p class="hi" lang="hi">जब method खुद को ही बुलाता है।</p>
+<p>A recursive method calls itself with a smaller problem. It must have a stopping condition. Without one, the program stops with a <code>StackOverflowError</code>.</p>
+<h4>Factorial</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">int</span> factorial(<span class="k">int</span> n) {
+        <span class="k">if</span> (n &lt;= <span class="n">1</span>) {          <span class="c">// stop here</span>
+            <span class="k">return</span> <span class="n">1</span>;
+        }
+        <span class="k">return</span> n * factorial(n - <span class="n">1</span>);
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(factorial(<span class="n">5</span>));     <span class="c">// 5 x 4 x 3 x 2 x 1</span>
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">120</pre></div></div>
+<div class="try"><p><b>Try it:</b> Add the numbers from n down to 1 with recursion.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">int</span> addDown(<span class="k">int</span> n) {
+        <span class="k">if</span> (n == <span class="n">0</span>) {
+            <span class="k">return</span> <span class="n">0</span>;
+        }
+        <span class="k">return</span> n + addDown(n - <span class="n">1</span>);
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(addDown(<span class="n">4</span>));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">10</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="14"> I finished this lesson</label></article>
+<h2 class="part" id="part4"><small>Part 4</small>Text and arrays</h2>
+<article id="l15"><div class="num" aria-hidden="true">15</div><h3>Strings (text)</h3>
+<p class="hi" lang="hi">String यानी text। हर अक्षर की एक position होती है, जो 0 से शुरू होती है।</p>
+<p>Write text inside double quotes. Each character has a position called an index. The first index is <code>0</code>.</p>
+<p><code>substring(start, end)</code> takes a part of the text. The <code>end</code> position is not included.</p>
+<h4>Index and parts</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        String word = <span class="s">&quot;Computer&quot;</span>;
+        System.out.println(word.length());
+        System.out.println(word.charAt(<span class="n">0</span>));
+        System.out.println(word.charAt(word.length() - <span class="n">1</span>));   <span class="c">// last one</span>
+        System.out.println(word.substring(<span class="n">0</span>, <span class="n">4</span>));
+        System.out.println(word.substring(<span class="n">4</span>));
+        System.out.println(word.indexOf(<span class="s">&quot;put&quot;</span>));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">8
+C
+r
+Comp
+uter
+3</pre></div></div>
+<p>A String never changes. Each method gives you a <b>new</b> string, so save the result.</p>
+<h4>Useful string methods</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        String text = <span class="s">&quot;  hello world  &quot;</span>;
+        System.out.println(text.strip());
+        System.out.println(<span class="s">&quot;cat&quot;</span>.toUpperCase());
+        System.out.println(<span class="s">&quot;I like tea&quot;</span>.replace(<span class="s">&quot;tea&quot;</span>, <span class="s">&quot;milk&quot;</span>));
+        System.out.println(<span class="s">&quot;banana&quot;</span>.contains(<span class="s">&quot;nan&quot;</span>));
+        System.out.println(<span class="s">&quot;photo.jpg&quot;</span>.endsWith(<span class="s">&quot;.jpg&quot;</span>));
+        System.out.println(<span class="s">&quot;ha&quot;</span>.repeat(<span class="n">3</span>));
+        System.out.println(String.join(<span class="s">&quot;-&quot;</span>, <span class="s">&quot;x&quot;</span>, <span class="s">&quot;y&quot;</span>, <span class="s">&quot;z&quot;</span>));
+
+        String name = <span class="s">&quot;ravi&quot;</span>;
+        name.toUpperCase();              <span class="c">// result is lost</span>
+        System.out.println(name);
+        name = name.toUpperCase();       <span class="c">// result is saved</span>
+        System.out.println(name);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">hello world
+CAT
+I like milk
+true
+true
+hahaha
+x-y-z
+ravi
+RAVI</pre></div></div>
+<h4>Split and loop</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        String line = <span class="s">&quot;red,green,blue&quot;</span>;
+        <span class="k">for</span> (String colour : line.split(<span class="s">&quot;,&quot;</span>)) {
+            System.out.println(colour);
+        }
+
+        <span class="k">int</span> count = <span class="n">0</span>;
+        <span class="k">for</span> (<span class="k">char</span> c : <span class="s">&quot;banana&quot;</span>.toCharArray()) {
+            <span class="k">if</span> (c == <span class="s">&#x27;a&#x27;</span>) {
+                count++;
+            }
+        }
+        System.out.println(<span class="s">&quot;a comes &quot;</span> + count + <span class="s">&quot; times&quot;</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">red
+green
+blue
+a comes 3 times</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print the first letter of <code>"delhi"</code> in capital, followed by the rest.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        String city = <span class="s">&quot;delhi&quot;</span>;
+        System.out.println(city.substring(<span class="n">0</span>, <span class="n">1</span>).toUpperCase() + city.substring(<span class="n">1</span>));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Delhi</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="15"> I finished this lesson</label></article>
+<article id="l16"><div class="num" aria-hidden="true">16</div><h3>Compare, format and build text</h3>
+<p class="hi" lang="hi">दो text की तुलना हमेशा equals() से करें, == से नहीं।</p>
+<p>For text, <code>==</code> asks: is this the same object in memory? That is not what you want. Always use <code>equals()</code> to check if two texts are the same.</p>
+<h4>Compare text</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        String a = <span class="s">&quot;java&quot;</span>;
+        String b = <span class="k">new</span> String(<span class="s">&quot;java&quot;</span>);    <span class="c">// a separate object</span>
+        System.out.println(a == b);
+        System.out.println(a.equals(b));
+        System.out.println(<span class="s">&quot;Java&quot;</span>.equalsIgnoreCase(<span class="s">&quot;JAVA&quot;</span>));
+        System.out.println(<span class="s">&quot;apple&quot;</span>.compareTo(<span class="s">&quot;banana&quot;</span>) &lt; <span class="n">0</span>);   <span class="c">// apple comes first</span>
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">false
+true
+true
+true</pre></div></div>
+<p><code>printf</code> puts values into text. <code>%s</code> is text, <code>%d</code> is a whole number, <code>%.2f</code> is a decimal number with 2 digits, and <code>%n</code> is a new line. <code>String.format</code> works the same way but returns the text.</p>
+<h4>Format text</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        String item = <span class="s">&quot;Pen&quot;</span>;
+        <span class="k">int</span> quantity = <span class="n">3</span>;
+        <span class="k">double</span> price = <span class="n">12.5</span>;
+        System.out.printf(<span class="s">&quot;%s x %d = %.2f rupees%n&quot;</span>, item, quantity, price * quantity);
+
+        String code = String.format(<span class="s">&quot;ID-%04d&quot;</span>, <span class="n">27</span>);
+        System.out.println(code);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Pen x 3 = 37.50 rupees
+ID-0027</pre></div></div>
+<h4>A text block for many lines</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        String poster = <span class="s">&quot;&quot;&quot;
+                Free class
+                  Topic: Java
+                  Day: &quot;Sunday&quot;
+                &quot;&quot;&quot;</span>;
+        System.out.print(poster);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Free class
+  Topic: Java
+  Day: &quot;Sunday&quot;</pre></div></div>
+<p>Joining text with <code>+</code> inside a big loop is slow, because it makes a new string each time. <code>StringBuilder</code> is text that you can change.</p>
+<h4>StringBuilder</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        StringBuilder sb = <span class="k">new</span> StringBuilder();
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="n">1</span>; i &lt;= <span class="n">5</span>; i++) {
+            sb.append(i).append(<span class="s">&quot; &quot;</span>);
+        }
+        System.out.println(sb.toString().strip());
+        System.out.println(<span class="k">new</span> StringBuilder(<span class="s">&quot;hello&quot;</span>).reverse());
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">1 2 3 4 5
+olleh</pre></div></div>
+<div class="try"><p><b>Try it:</b> Take the word <code>"level"</code> and check if it reads the same backwards.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        String word = <span class="s">&quot;level&quot;</span>;
+        String back = <span class="k">new</span> StringBuilder(word).reverse().toString();
+        System.out.println(word.equals(back));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">true</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="16"> I finished this lesson</label></article>
+<article id="l17"><div class="num" aria-hidden="true">17</div><h3>Arrays and grids</h3>
+<p class="hi" lang="hi">Array में एक ही type की कई values रहती हैं। उसका size बाद में नहीं बदलता।</p>
+<p>An array keeps many values of the same type. Its size is fixed when you make it. The first index is <code>0</code>.</p>
+<h4>Make and use an array</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">int</span>[] marks = {<span class="n">70</span>, <span class="n">85</span>, <span class="n">60</span>};
+        marks[<span class="n">2</span>] = <span class="n">90</span>;                       <span class="c">// change</span>
+        System.out.println(marks[<span class="n">0</span>]);
+        System.out.println(marks.length);    <span class="c">// no brackets here</span>
+
+        <span class="k">int</span>[] empty = <span class="k">new</span> <span class="k">int</span>[<span class="n">3</span>];            <span class="c">// starts with zeros</span>
+        System.out.println(empty[<span class="n">1</span>]);
+
+        <span class="k">int</span> sum = <span class="n">0</span>;
+        <span class="k">for</span> (<span class="k">int</span> m : marks) {
+            sum += m;
+        }
+        System.out.println(<span class="s">&quot;Total: &quot;</span> + sum);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">70
+3
+0
+Total: 245</pre></div></div>
+<p>If you use an index that does not exist, the program stops with an error. Here the last index is 2.</p>
+<h4>A common mistake</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">int</span>[] marks = {<span class="n">70</span>, <span class="n">85</span>, <span class="n">90</span>};
+        System.out.println(marks[<span class="n">3</span>]);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Exception in thread &quot;main&quot; java.lang.ArrayIndexOutOfBoundsException: Index 3 out of bounds for length 3
+	at Main.main(Main.java:4)</pre></div></div>
+<p>The <code>Arrays</code> class has ready tools. Use <code>Arrays.toString()</code> to print an array.</p>
+<h4>Sort, copy and print</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.Arrays;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">int</span>[] nums = {<span class="n">5</span>, <span class="n">2</span>, <span class="n">9</span>, <span class="n">1</span>};
+        <span class="k">int</span>[] same = nums;                <span class="c">// same array, two names</span>
+        <span class="k">int</span>[] copy = nums.clone();        <span class="c">// a real copy</span>
+        Arrays.sort(nums);
+
+        System.out.println(Arrays.toString(nums));
+        System.out.println(Arrays.toString(same));
+        System.out.println(Arrays.toString(copy));
+        System.out.println(Arrays.equals(nums, copy));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">[1, 2, 5, 9]
+[1, 2, 5, 9]
+[5, 2, 9, 1]
+false</pre></div></div>
+<p>An array can hold other arrays. This makes a table with rows and columns.</p>
+<h4>A grid</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">int</span>[][] grid = {
+            {<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>},
+            {<span class="n">4</span>, <span class="n">5</span>, <span class="n">6</span>}
+        };
+        System.out.println(grid[<span class="n">1</span>][<span class="n">2</span>]);      <span class="c">// row 1, column 2</span>
+
+        <span class="k">for</span> (<span class="k">int</span>[] row : grid) {
+            <span class="k">for</span> (<span class="k">int</span> cell : row) {
+                System.out.print(cell + <span class="s">&quot; &quot;</span>);
+            }
+            System.out.println();
+        }
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">6
+1 2 3 
+4 5 6 </pre></div></div>
+<div class="try"><p><b>Try it:</b> Find the biggest number in <code>{4, 19, 7}</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">int</span>[] nums = {<span class="n">4</span>, <span class="n">19</span>, <span class="n">7</span>};
+        <span class="k">int</span> biggest = nums[<span class="n">0</span>];
+        <span class="k">for</span> (<span class="k">int</span> n : nums) {
+            <span class="k">if</span> (n &gt; biggest) {
+                biggest = n;
+            }
+        }
+        System.out.println(biggest);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">19</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="17"> I finished this lesson</label></article>
+<h2 class="part" id="part5"><small>Part 5</small>Classes and objects</h2>
+<article id="l18"><div class="num" aria-hidden="true">18</div><h3>Classes and objects</h3>
+<p class="hi" lang="hi">Class एक नक्शा है, और object उससे बनी असली चीज़।</p>
+<p>A class is a plan. An object is a real thing made from that plan with <code>new</code>. Variables inside a class are called <b>fields</b>. Methods inside a class can use those fields.</p>
+<h4>A bank account</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Account acc = <span class="k">new</span> Account();
+        acc.owner = <span class="s">&quot;Ravi&quot;</span>;
+        acc.balance = <span class="n">100</span>;
+
+        acc.deposit(<span class="n">50</span>);
+        acc.withdraw(<span class="n">500</span>);
+        System.out.println(acc.owner + <span class="s">&quot; &quot;</span> + acc.balance);
+    }
+}
+
+<span class="k">class</span> Account {
+    String owner;
+    <span class="k">int</span> balance;
+
+    <span class="k">void</span> deposit(<span class="k">int</span> amount) {
+        balance += amount;
+    }
+
+    <span class="k">void</span> withdraw(<span class="k">int</span> amount) {
+        <span class="k">if</span> (amount &gt; balance) {
+            System.out.println(<span class="s">&quot;Not enough money&quot;</span>);
+        } <span class="k">else</span> {
+            balance -= amount;
+        }
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Not enough money
+Ravi 150</pre></div></div>
+<p>These methods do not have <code>static</code>, because each one works on its own object. In this course, small classes are in the same file, below <code>Main</code>. In real projects, each class usually has its own file.</p>
+<h4>Two names, one object</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Box a = <span class="k">new</span> Box();
+        Box b = a;             <span class="c">// no new box is made</span>
+        b.size = <span class="n">10</span>;
+        System.out.println(a.size);
+
+        Box c = <span class="k">new</span> Box();     <span class="c">// this one is separate</span>
+        System.out.println(c.size);
+    }
+}
+
+<span class="k">class</span> Box {
+    <span class="k">int</span> size;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">10
+0</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a <code>Dog</code> class with a name and a <code>bark</code> method.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Dog dog = <span class="k">new</span> Dog();
+        dog.name = <span class="s">&quot;Tommy&quot;</span>;
+        dog.bark();
+    }
+}
+
+<span class="k">class</span> Dog {
+    String name;
+
+    <span class="k">void</span> bark() {
+        System.out.println(name + <span class="s">&quot; says woof&quot;</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Tommy says woof</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="18"> I finished this lesson</label></article>
+<article id="l19"><div class="num" aria-hidden="true">19</div><h3>Constructors and this</h3>
+<p class="hi" lang="hi">Constructor object बनते समय अपने-आप चलता है और उसमें पहली values भरता है।</p>
+<p>A constructor runs when you write <code>new</code>. It has the same name as the class and no return type. Use it to fill the fields.</p>
+<p><code>this</code> means this object. <code>this.name</code> is the field, and <code>name</code> is the value that came in.</p>
+<h4>Fill the fields</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Student s = <span class="k">new</span> Student(<span class="s">&quot;Asha&quot;</span>, <span class="n">91</span>);
+        System.out.println(s.name + <span class="s">&quot;: &quot;</span> + s.marks);
+
+        Student guest = <span class="k">new</span> Student(<span class="s">&quot;Guest&quot;</span>);
+        System.out.println(guest.name + <span class="s">&quot;: &quot;</span> + guest.marks);
+    }
+}
+
+<span class="k">class</span> Student {
+    String name;
+    <span class="k">int</span> marks;
+
+    Student(String name, <span class="k">int</span> marks) {
+        <span class="k">this</span>.name = name;
+        <span class="k">this</span>.marks = marks;
+    }
+
+    Student(String name) {
+        <span class="k">this</span>(name, <span class="n">0</span>);       <span class="c">// call the other constructor</span>
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Asha: 91
+Guest: 0</pre></div></div>
+<p>If you write no constructor, Java gives you an empty one. As soon as you write your own, the empty one is gone.</p>
+<div class="try"><p><b>Try it:</b> Make a <code>Book</code> class whose constructor takes a title and a price.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Book book = <span class="k">new</span> Book(<span class="s">&quot;Java Basics&quot;</span>, <span class="n">250</span>);
+        System.out.println(book.title + <span class="s">&quot; costs &quot;</span> + book.price);
+    }
+}
+
+<span class="k">class</span> Book {
+    String title;
+    <span class="k">int</span> price;
+
+    Book(String title, <span class="k">int</span> price) {
+        <span class="k">this</span>.title = title;
+        <span class="k">this</span>.price = price;
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Java Basics costs 250</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="19"> I finished this lesson</label></article>
+<article id="l20"><div class="num" aria-hidden="true">20</div><h3>Private data</h3>
+<p class="hi" lang="hi">private data को बाहर से कोई सीधे नहीं बदल सकता। Methods पहले जाँच करते हैं।</p>
+<p>Anyone can write a wrong value into an open field. Make the field <code>private</code>, so only its own class can touch it. Then give methods to read and change it. This is called <b>encapsulation</b>.</p>
+<p>A method that reads a field is often named <code>getMarks</code>. A method that changes it is named <code>setMarks</code>.</p>
+<h4>Check before saving</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Student s = <span class="k">new</span> Student();
+        s.setMarks(<span class="n">75</span>);
+        System.out.println(s.getMarks());
+
+        s.setMarks(<span class="n">150</span>);
+        System.out.println(s.getMarks());
+        <span class="c">// s.marks = 150;     // error: marks is private</span>
+    }
+}
+
+<span class="k">class</span> Student {
+    <span class="k">private</span> <span class="k">int</span> marks;
+
+    <span class="k">public</span> <span class="k">int</span> getMarks() {
+        <span class="k">return</span> marks;
+    }
+
+    <span class="k">public</span> <span class="k">void</span> setMarks(<span class="k">int</span> marks) {
+        <span class="k">if</span> (marks &lt; <span class="n">0</span> || marks &gt; <span class="n">100</span>) {
+            System.out.println(<span class="s">&quot;Marks must be 0 to 100&quot;</span>);
+            <span class="k">return</span>;
+        }
+        <span class="k">this</span>.marks = marks;
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">75
+Marks must be 0 to 100
+75</pre></div></div>
+<p>Java has four levels: <code>private</code> (only this class), no word at all (only this package), <code>protected</code> (this package and child classes) and <code>public</code> (everyone). Start with <code>private</code> and open only what others need.</p>
+<div class="try"><p><b>Try it:</b> Make a <code>Counter</code> class. Others can add 1 and read the count, but cannot set it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Counter c = <span class="k">new</span> Counter();
+        c.add();
+        c.add();
+        System.out.println(c.getCount());
+    }
+}
+
+<span class="k">class</span> Counter {
+    <span class="k">private</span> <span class="k">int</span> count;
+
+    <span class="k">public</span> <span class="k">void</span> add() {
+        count++;
+    }
+
+    <span class="k">public</span> <span class="k">int</span> getCount() {
+        <span class="k">return</span> count;
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">2</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="20"> I finished this lesson</label></article>
+<article id="l21"><div class="num" aria-hidden="true">21</div><h3>static members</h3>
+<p class="hi" lang="hi">static चीज़ पूरी class की होती है, किसी एक object की नहीं।</p>
+<p>A normal field belongs to one object. A <code>static</code> field belongs to the class, so all objects share it. Use the class name to reach it.</p>
+<h4>Count the objects</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">new</span> User(<span class="s">&quot;Ravi&quot;</span>);
+        <span class="k">new</span> User(<span class="s">&quot;Asha&quot;</span>);
+        System.out.println(User.count);
+        System.out.println(User.MAX);
+        System.out.println(User.isValid(<span class="s">&quot;Jo&quot;</span>));
+    }
+}
+
+<span class="k">class</span> User {
+    <span class="k">static</span> <span class="k">final</span> <span class="k">int</span> MAX = <span class="n">100</span>;     <span class="c">// a constant</span>
+    <span class="k">static</span> <span class="k">int</span> count = <span class="n">0</span>;           <span class="c">// shared by all users</span>
+
+    <span class="k">final</span> String name;
+
+    User(String name) {
+        <span class="k">this</span>.name = name;
+        count++;
+    }
+
+    <span class="k">static</span> <span class="k">boolean</span> isValid(String name) {
+        <span class="k">return</span> name.length() &gt;= <span class="n">3</span>;
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">2
+100
+false</pre></div></div>
+<p><code>Math.max()</code> and <code>Integer.parseInt()</code> are static methods too. That is why you never write <code>new Math()</code>. A static method cannot use normal fields, because it has no object.</p>
+<div class="try"><p><b>Try it:</b> Make a class <code>Convert</code> with a static method that turns kilometres into metres.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(Convert.toMetres(<span class="n">3</span>));
+    }
+}
+
+<span class="k">class</span> Convert {
+    <span class="k">static</span> <span class="k">int</span> toMetres(<span class="k">int</span> km) {
+        <span class="k">return</span> km * <span class="n">1000</span>;
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3000</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="21"> I finished this lesson</label></article>
+<article id="l22"><div class="num" aria-hidden="true">22</div><h3>Inheritance</h3>
+<p class="hi" lang="hi">एक class दूसरी class के गुण ले सकती है।</p>
+<p>A child class uses <code>extends</code> to get everything from its parent class. It can add new methods or change old ones. <code>super(...)</code> calls the parent's constructor.</p>
+<p>Write <code>@Override</code> above a method that replaces the parent's method. Java then shows an error if the name does not match.</p>
+<h4>Parent and child</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Animal[] animals = {<span class="k">new</span> Cat(<span class="s">&quot;Kitty&quot;</span>), <span class="k">new</span> Cow(<span class="s">&quot;Gauri&quot;</span>, <span class="n">10</span>)};
+        <span class="k">for</span> (Animal animal : animals) {
+            System.out.println(animal.name + <span class="s">&quot; &quot;</span> + animal.speak());
+        }
+    }
+}
+
+<span class="k">class</span> Animal {
+    String name;
+
+    Animal(String name) {
+        <span class="k">this</span>.name = name;
+    }
+
+    String speak() {
+        <span class="k">return</span> <span class="s">&quot;...&quot;</span>;
+    }
+}
+
+<span class="k">class</span> Cat <span class="k">extends</span> Animal {
+    Cat(String name) {
+        <span class="k">super</span>(name);
+    }
+
+    <span class="k">@Override</span>
+    String speak() {
+        <span class="k">return</span> <span class="s">&quot;Meow&quot;</span>;
+    }
+}
+
+<span class="k">class</span> Cow <span class="k">extends</span> Animal {
+    <span class="k">int</span> milk;
+
+    Cow(String name, <span class="k">int</span> milk) {
+        <span class="k">super</span>(name);
+        <span class="k">this</span>.milk = milk;
+    }
+
+    <span class="k">@Override</span>
+    String speak() {
+        <span class="k">return</span> <span class="s">&quot;Moo&quot;</span>;
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Kitty Meow
+Gauri Moo</pre></div></div>
+<p>The loop sees only animals, but each one speaks in its own way. This is called <b>polymorphism</b>.</p>
+<p>Use <code>instanceof</code> to ask what an object really is. It can also give you a variable of that type.</p>
+<h4>Check the real type</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Vehicle v = <span class="k">new</span> Truck();
+        <span class="k">if</span> (v <span class="k">instanceof</span> Truck t) {
+            System.out.println(<span class="s">&quot;Truck carries &quot;</span> + t.load + <span class="s">&quot; tonnes&quot;</span>);
+        }
+        System.out.println(v.wheels);
+    }
+}
+
+<span class="k">class</span> Vehicle {
+    <span class="k">int</span> wheels = <span class="n">4</span>;
+}
+
+<span class="k">class</span> Truck <span class="k">extends</span> Vehicle {
+    <span class="k">int</span> load = <span class="n">9</span>;
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Truck carries 9 tonnes
+4</pre></div></div>
+<p>A class can have only one parent. Mark a class as <code>final</code> if nobody should extend it.</p>
+<div class="try"><p><b>Try it:</b> Make a <code>Car</code> class that inherits from <code>Vehicle</code>, where <code>Vehicle</code> takes the number of wheels.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(<span class="k">new</span> Car().wheels);
+    }
+}
+
+<span class="k">class</span> Vehicle {
+    <span class="k">int</span> wheels;
+
+    Vehicle(<span class="k">int</span> wheels) {
+        <span class="k">this</span>.wheels = wheels;
+    }
+}
+
+<span class="k">class</span> Car <span class="k">extends</span> Vehicle {
+    Car() {
+        <span class="k">super</span>(<span class="n">4</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">4</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="22"> I finished this lesson</label></article>
+<article id="l23"><div class="num" aria-hidden="true">23</div><h3>Abstract classes and interfaces</h3>
+<p class="hi" lang="hi">Interface एक वादा है: जो class इसे माने, उसे ये methods लिखने ही होंगे।</p>
+<p>An <b>interface</b> is a list of methods that a class promises to have. A class says <code>implements</code> and then writes those methods. One class can implement many interfaces.</p>
+<h4>Two ways to pay</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">void</span> buy(Payment payment, <span class="k">int</span> amount) {
+        payment.pay(amount);
+        payment.receipt();
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        buy(<span class="k">new</span> Upi(), <span class="n">200</span>);
+        buy(<span class="k">new</span> Cash(), <span class="n">50</span>);
+    }
+}
+
+<span class="k">interface</span> Payment {
+    <span class="k">void</span> pay(<span class="k">int</span> amount);
+
+    <span class="k">default</span> <span class="k">void</span> receipt() {          <span class="c">// ready code for everyone</span>
+        System.out.println(<span class="s">&quot;Thank you&quot;</span>);
+    }
+}
+
+<span class="k">class</span> Upi <span class="k">implements</span> Payment {
+    <span class="k">@Override</span>
+    <span class="k">public</span> <span class="k">void</span> pay(<span class="k">int</span> amount) {
+        System.out.println(<span class="s">&quot;UPI paid &quot;</span> + amount);
+    }
+}
+
+<span class="k">class</span> Cash <span class="k">implements</span> Payment {
+    <span class="k">@Override</span>
+    <span class="k">public</span> <span class="k">void</span> pay(<span class="k">int</span> amount) {
+        System.out.println(<span class="s">&quot;Cash paid &quot;</span> + amount);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">UPI paid 200
+Thank you
+Cash paid 50
+Thank you</pre></div></div>
+<p>The <code>buy</code> method does not care which payment it gets. You can add a new one later without changing <code>buy</code>.</p>
+<p>An <b>abstract class</b> is a half-finished class. You cannot make an object of it. It can have fields and finished methods, and it leaves some methods for the child.</p>
+<h4>An abstract class</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Shape s = <span class="k">new</span> Circle(<span class="n">10</span>);
+        s.show();
+        <span class="c">// new Shape(&quot;x&quot;);     // error: Shape is abstract</span>
+    }
+}
+
+<span class="k">abstract</span> <span class="k">class</span> Shape {
+    <span class="k">private</span> <span class="k">final</span> String name;
+
+    Shape(String name) {
+        <span class="k">this</span>.name = name;
+    }
+
+    <span class="k">abstract</span> <span class="k">double</span> area();          <span class="c">// the child must write this</span>
+
+    <span class="k">void</span> show() {
+        System.out.printf(<span class="s">&quot;%s: %.1f%n&quot;</span>, name, area());
+    }
+}
+
+<span class="k">class</span> Circle <span class="k">extends</span> Shape {
+    <span class="k">private</span> <span class="k">final</span> <span class="k">double</span> radius;
+
+    Circle(<span class="k">double</span> radius) {
+        <span class="k">super</span>(<span class="s">&quot;Circle&quot;</span>);
+        <span class="k">this</span>.radius = radius;
+    }
+
+    <span class="k">@Override</span>
+    <span class="k">double</span> area() {
+        <span class="k">return</span> Math.PI * radius * radius;
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Circle: 314.2</pre></div></div>
+<p>Use an interface for what a thing can do. Use an abstract class when the children share fields or code.</p>
+<div class="try"><p><b>Try it:</b> Make an interface <code>Speaker</code> with a method <code>speak</code>, and a class <code>Robot</code> that implements it.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Speaker s = <span class="k">new</span> Robot();
+        s.speak();
+    }
+}
+
+<span class="k">interface</span> Speaker {
+    <span class="k">void</span> speak();
+}
+
+<span class="k">class</span> Robot <span class="k">implements</span> Speaker {
+    <span class="k">@Override</span>
+    <span class="k">public</span> <span class="k">void</span> speak() {
+        System.out.println(<span class="s">&quot;Beep beep&quot;</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Beep beep</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="23"> I finished this lesson</label></article>
+<article id="l24"><div class="num" aria-hidden="true">24</div><h3>toString, equals and hashCode</h3>
+<p class="hi" lang="hi">ये तीन methods तय करते हैं कि object print कैसे हो और कब दो objects बराबर माने जाएँ।</p>
+<p>Every Java class gets some methods from a parent called <code>Object</code>. You can replace them. <code>toString()</code> decides what you see when you print an object. <code>equals()</code> decides when two objects are equal.</p>
+<p>If you write <code>equals()</code>, also write <code>hashCode()</code>. Equal objects must give the same number, because <code>HashMap</code> and <code>HashSet</code> need it.</p>
+<h4>Write all three</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.Objects;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Point a = <span class="k">new</span> Point(<span class="n">2</span>, <span class="n">3</span>);
+        Point b = <span class="k">new</span> Point(<span class="n">2</span>, <span class="n">3</span>);
+        System.out.println(a);
+        System.out.println(a == b);          <span class="c">// two different objects</span>
+        System.out.println(a.equals(b));     <span class="c">// but equal values</span>
+        System.out.println(a.hashCode() == b.hashCode());
+    }
+}
+
+<span class="k">class</span> Point {
+    <span class="k">private</span> <span class="k">final</span> <span class="k">int</span> x;
+    <span class="k">private</span> <span class="k">final</span> <span class="k">int</span> y;
+
+    Point(<span class="k">int</span> x, <span class="k">int</span> y) {
+        <span class="k">this</span>.x = x;
+        <span class="k">this</span>.y = y;
+    }
+
+    <span class="k">@Override</span>
+    <span class="k">public</span> String toString() {
+        <span class="k">return</span> <span class="s">&quot;(&quot;</span> + x + <span class="s">&quot;, &quot;</span> + y + <span class="s">&quot;)&quot;</span>;
+    }
+
+    <span class="k">@Override</span>
+    <span class="k">public</span> <span class="k">boolean</span> equals(Object other) {
+        <span class="k">return</span> other <span class="k">instanceof</span> Point p &amp;&amp; x == p.x &amp;&amp; y == p.y;
+    }
+
+    <span class="k">@Override</span>
+    <span class="k">public</span> <span class="k">int</span> hashCode() {
+        <span class="k">return</span> Objects.hash(x, y);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">(2, 3)
+false
+true
+true</pre></div></div>
+<p>Without <code>toString()</code>, Java prints the class name and a strange code, such as <code>Point@1b6d3586</code>.</p>
+<div class="try"><p><b>Try it:</b> Make a <code>Money</code> class that prints like <code>Rs 75</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(<span class="k">new</span> Money(<span class="n">75</span>));
+    }
+}
+
+<span class="k">class</span> Money {
+    <span class="k">private</span> <span class="k">final</span> <span class="k">int</span> amount;
+
+    Money(<span class="k">int</span> amount) {
+        <span class="k">this</span>.amount = amount;
+    }
+
+    <span class="k">@Override</span>
+    <span class="k">public</span> String toString() {
+        <span class="k">return</span> <span class="s">&quot;Rs &quot;</span> + amount;
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Rs 75</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="24"> I finished this lesson</label></article>
+<article id="l25"><div class="num" aria-hidden="true">25</div><h3>Records and enums</h3>
+<p class="hi" lang="hi">Record एक line में data वाली class बनाता है। Enum तय विकल्पों की सूची है।</p>
+<p>A <b>record</b> is a short class for data. In one line you get the fields, the constructor, <code>toString</code>, <code>equals</code> and <code>hashCode</code>. Its values cannot change later. Read them with <code>book.title()</code>.</p>
+<h4>A record</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Book a = <span class="k">new</span> Book(<span class="s">&quot;Java Basics&quot;</span>, <span class="n">250</span>);
+        Book b = <span class="k">new</span> Book(<span class="s">&quot;Java Basics&quot;</span>, <span class="n">250</span>);
+        System.out.println(a);
+        System.out.println(a.title());
+        System.out.println(a.equals(b));
+        System.out.println(a.withTax());
+    }
+}
+
+<span class="k">record</span> Book(String title, <span class="k">int</span> price) {
+    Book {                            <span class="c">// check the values first</span>
+        <span class="k">if</span> (price &lt; <span class="n">0</span>) {
+            <span class="k">throw</span> <span class="k">new</span> IllegalArgumentException(<span class="s">&quot;Bad price&quot;</span>);
+        }
+    }
+
+    <span class="k">double</span> withTax() {
+        <span class="k">return</span> price * <span class="n">1.05</span>;
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Book[title=Java Basics, price=250]
+Java Basics
+true
+262.5</pre></div></div>
+<p>An <b>enum</b> is a type with a fixed list of choices. It is safer than text, because a spelling mistake becomes an error before the program runs.</p>
+<h4>An enum</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Size size = Size.MEDIUM;
+        System.out.println(size + <span class="s">&quot; costs &quot;</span> + size.price);
+
+        <span class="k">for</span> (Size s : Size.values()) {
+            System.out.println(s.ordinal() + <span class="s">&quot; &quot;</span> + s);
+        }
+
+        String note = <span class="k">switch</span> (size) {        <span class="c">// no default needed</span>
+            <span class="k">case</span> SMALL -&gt; <span class="s">&quot;For one&quot;</span>;
+            <span class="k">case</span> MEDIUM -&gt; <span class="s">&quot;For two&quot;</span>;
+            <span class="k">case</span> LARGE -&gt; <span class="s">&quot;For the family&quot;</span>;
+        };
+        System.out.println(note);
+    }
+}
+
+<span class="k">enum</span> Size {
+    SMALL(<span class="n">100</span>), MEDIUM(<span class="n">180</span>), LARGE(<span class="n">250</span>);
+
+    <span class="k">final</span> <span class="k">int</span> price;
+
+    Size(<span class="k">int</span> price) {
+        <span class="k">this</span>.price = price;
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">MEDIUM costs 180
+0 SMALL
+1 MEDIUM
+2 LARGE
+For two</pre></div></div>
+<div class="try"><p><b>Try it:</b> Make a record for a city with a name and a state.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(<span class="k">new</span> City(<span class="s">&quot;Pune&quot;</span>, <span class="s">&quot;Maharashtra&quot;</span>));
+    }
+}
+
+<span class="k">record</span> City(String name, String state) {}</code></pre><div class="out"><span>Output</span><pre tabindex="0">City[name=Pune, state=Maharashtra]</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="25"> I finished this lesson</label></article>
+<h2 class="part" id="part6"><small>Part 6</small>Collections</h2>
+<article id="l26"><div class="num" aria-hidden="true">26</div><h3>ArrayList</h3>
+<p class="hi" lang="hi">ArrayList ऐसी list है जो ज़रूरत के हिसाब से बड़ी या छोटी हो जाती है।</p>
+<p>An array has a fixed size. An <code>ArrayList</code> can grow and shrink. Write the type of its items in <code>&lt; &gt;</code>. The empty <code>&lt;&gt;</code> on the right means "same type".</p>
+<h4>Change a list</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.ArrayList;
+<span class="k">import</span> java.util.List;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        List&lt;String&gt; items = <span class="k">new</span> ArrayList&lt;&gt;();
+        items.add(<span class="s">&quot;milk&quot;</span>);
+        items.add(<span class="s">&quot;bread&quot;</span>);
+        items.add(<span class="n">0</span>, <span class="s">&quot;tea&quot;</span>);         <span class="c">// add at a position</span>
+        items.set(<span class="n">1</span>, <span class="s">&quot;curd&quot;</span>);        <span class="c">// change</span>
+        items.remove(<span class="s">&quot;bread&quot;</span>);       <span class="c">// remove by value</span>
+
+        System.out.println(items);
+        System.out.println(items.get(<span class="n">0</span>));
+        System.out.println(items.size());
+        System.out.println(items.contains(<span class="s">&quot;curd&quot;</span>));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">[tea, curd]
+tea
+2
+true</pre></div></div>
+<p>Inside <code>&lt; &gt;</code> you cannot write <code>int</code>. Use <code>Integer</code>, <code>Double</code>, <code>Boolean</code> or <code>Character</code>. Java changes between <code>int</code> and <code>Integer</code> by itself.</p>
+<h4>A list of numbers</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.ArrayList;
+<span class="k">import</span> java.util.Collections;
+<span class="k">import</span> java.util.List;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        List&lt;Integer&gt; nums = <span class="k">new</span> ArrayList&lt;&gt;(List.of(<span class="n">5</span>, <span class="n">2</span>, <span class="n">9</span>, <span class="n">1</span>));
+        Collections.sort(nums);
+        System.out.println(nums);
+        System.out.println(Collections.max(nums));
+
+        <span class="k">int</span> sum = <span class="n">0</span>;
+        <span class="k">for</span> (<span class="k">int</span> n : nums) {
+            sum += n;
+        }
+        System.out.println(<span class="s">&quot;Sum: &quot;</span> + sum);
+
+        nums.removeIf(n -&gt; n &lt; <span class="n">3</span>);      <span class="c">// remove while it is safe</span>
+        System.out.println(nums);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">[1, 2, 5, 9]
+9
+Sum: 17
+[5, 9]</pre></div></div>
+<p>Do not remove items inside a for-each loop. It causes an error. Use <code>removeIf</code>, as above. The small arrow <code>-&gt;</code> is explained in Part 8.</p>
+<p><code>List.of(...)</code> makes a list that nobody can change. Put it inside <code>new ArrayList&lt;&gt;(...)</code> when you want to change it.</p>
+<div class="try"><p><b>Try it:</b> Find the average of 10, 20, 30 and 40 with a list.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.List;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        List&lt;Integer&gt; nums = List.of(<span class="n">10</span>, <span class="n">20</span>, <span class="n">30</span>, <span class="n">40</span>);
+        <span class="k">int</span> sum = <span class="n">0</span>;
+        <span class="k">for</span> (<span class="k">int</span> n : nums) {
+            sum += n;
+        }
+        System.out.println((<span class="k">double</span>) sum / nums.size());
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">25.0</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="26"> I finished this lesson</label></article>
+<article id="l27"><div class="num" aria-hidden="true">27</div><h3>HashMap</h3>
+<p class="hi" lang="hi">HashMap में हर key के साथ एक value होती है, जैसे नाम और फ़ोन नंबर।</p>
+<p>A <code>HashMap</code> stores pairs of key and value. You use the key to find the value quickly. Each key can be there only once.</p>
+<h4>Read and change</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.HashMap;
+<span class="k">import</span> java.util.Map;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Map&lt;String, Integer&gt; prices = <span class="k">new</span> HashMap&lt;&gt;();
+        prices.put(<span class="s">&quot;pen&quot;</span>, <span class="n">10</span>);
+        prices.put(<span class="s">&quot;book&quot;</span>, <span class="n">50</span>);
+        prices.put(<span class="s">&quot;pen&quot;</span>, <span class="n">12</span>);          <span class="c">// same key: value changes</span>
+
+        System.out.println(prices.get(<span class="s">&quot;pen&quot;</span>));
+        System.out.println(prices.get(<span class="s">&quot;bag&quot;</span>));              <span class="c">// not there</span>
+        System.out.println(prices.getOrDefault(<span class="s">&quot;bag&quot;</span>, <span class="n">0</span>));
+        System.out.println(prices.containsKey(<span class="s">&quot;book&quot;</span>));
+        prices.remove(<span class="s">&quot;book&quot;</span>);
+        System.out.println(prices);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">12
+null
+0
+true
+{pen=12}</pre></div></div>
+<p>A <code>HashMap</code> does not promise any order. Use <code>LinkedHashMap</code> to keep the order in which you added things, or <code>TreeMap</code> to keep the keys sorted.</p>
+<h4>Loop over a map</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.Map;
+<span class="k">import</span> java.util.TreeMap;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Map&lt;String, Integer&gt; marks = <span class="k">new</span> TreeMap&lt;&gt;();
+        marks.put(<span class="s">&quot;Ravi&quot;</span>, <span class="n">80</span>);
+        marks.put(<span class="s">&quot;Asha&quot;</span>, <span class="n">91</span>);
+        marks.put(<span class="s">&quot;Meena&quot;</span>, <span class="n">77</span>);
+
+        <span class="k">for</span> (Map.Entry&lt;String, Integer&gt; e : marks.entrySet()) {
+            System.out.println(e.getKey() + <span class="s">&quot; got &quot;</span> + e.getValue());
+        }
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Asha got 91
+Meena got 77
+Ravi got 80</pre></div></div>
+<div class="try"><p><b>Try it:</b> Count how many times each letter comes in <code>"hello"</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.Map;
+<span class="k">import</span> java.util.TreeMap;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Map&lt;Character, Integer&gt; count = <span class="k">new</span> TreeMap&lt;&gt;();
+        <span class="k">for</span> (<span class="k">char</span> c : <span class="s">&quot;hello&quot;</span>.toCharArray()) {
+            count.put(c, count.getOrDefault(c, <span class="n">0</span>) + <span class="n">1</span>);
+        }
+        System.out.println(count);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">{e=1, h=1, l=2, o=1}</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="27"> I finished this lesson</label></article>
+<article id="l28"><div class="num" aria-hidden="true">28</div><h3>Sets, queues and stacks</h3>
+<p class="hi" lang="hi">Set में हर चीज़ एक बार रहती है। Queue में पहले आया पहले जाता है, stack में आखिरी वाला पहले।</p>
+<p>A <code>HashSet</code> keeps only unique items. <code>TreeSet</code> does the same and keeps them sorted.</p>
+<h4>Unique items and comparison</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.List;
+<span class="k">import</span> java.util.Set;
+<span class="k">import</span> java.util.TreeSet;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Set&lt;String&gt; cricket = <span class="k">new</span> TreeSet&lt;&gt;(List.of(<span class="s">&quot;Ravi&quot;</span>, <span class="s">&quot;Asha&quot;</span>, <span class="s">&quot;John&quot;</span>));
+        Set&lt;String&gt; chess = <span class="k">new</span> TreeSet&lt;&gt;(List.of(<span class="s">&quot;Asha&quot;</span>, <span class="s">&quot;Meena&quot;</span>));
+        System.out.println(cricket.add(<span class="s">&quot;Ravi&quot;</span>));    <span class="c">// already there</span>
+        System.out.println(cricket);
+
+        Set&lt;String&gt; both = <span class="k">new</span> TreeSet&lt;&gt;(cricket);
+        both.retainAll(chess);                      <span class="c">// keep only the common ones</span>
+        System.out.println(both);
+
+        Set&lt;String&gt; all = <span class="k">new</span> TreeSet&lt;&gt;(cricket);
+        all.addAll(chess);
+        System.out.println(all);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">false
+[Asha, John, Ravi]
+[Asha]
+[Asha, John, Meena, Ravi]</pre></div></div>
+<p>A <b>queue</b> is like a line at a shop: first in, first out. A <b>stack</b> is like a pile of plates: last in, first out. <code>ArrayDeque</code> can do both jobs.</p>
+<h4>Queue and stack</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.ArrayDeque;
+<span class="k">import</span> java.util.Deque;
+<span class="k">import</span> java.util.Queue;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Queue&lt;String&gt; line = <span class="k">new</span> ArrayDeque&lt;&gt;();
+        line.offer(<span class="s">&quot;Ravi&quot;</span>);
+        line.offer(<span class="s">&quot;Asha&quot;</span>);
+        System.out.println(<span class="s">&quot;Next: &quot;</span> + line.poll());
+        System.out.println(<span class="s">&quot;Waiting: &quot;</span> + line);
+
+        Deque&lt;String&gt; pages = <span class="k">new</span> ArrayDeque&lt;&gt;();
+        pages.push(<span class="s">&quot;home&quot;</span>);
+        pages.push(<span class="s">&quot;shop&quot;</span>);
+        pages.push(<span class="s">&quot;cart&quot;</span>);
+        System.out.println(<span class="s">&quot;Back from: &quot;</span> + pages.pop());
+        System.out.println(<span class="s">&quot;Now on: &quot;</span> + pages.peek());
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Next: Ravi
+Waiting: [Asha]
+Back from: cart
+Now on: shop</pre></div></div>
+<p><code>poll</code> and <code>pop</code> remove an item. <code>peek</code> only looks at it.</p>
+<div class="try"><p><b>Try it:</b> Count the different letters in <code>"banana"</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.HashSet;
+<span class="k">import</span> java.util.Set;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Set&lt;Character&gt; letters = <span class="k">new</span> HashSet&lt;&gt;();
+        <span class="k">for</span> (<span class="k">char</span> c : <span class="s">&quot;banana&quot;</span>.toCharArray()) {
+            letters.add(c);
+        }
+        System.out.println(letters.size());
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="28"> I finished this lesson</label></article>
+<article id="l29"><div class="num" aria-hidden="true">29</div><h3>Sort objects</h3>
+<p class="hi" lang="hi">Comparator बताता है कि objects को किस हिसाब से क्रम में लगाना है।</p>
+<p>Java can sort numbers and text by itself. For your own objects, tell it what to compare. <code>Comparator.comparing()</code> makes that rule.</p>
+<p><code>Student::name</code> is a short way to say: use the <code>name()</code> method of each student.</p>
+<h4>Sort in different ways</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.ArrayList;
+<span class="k">import</span> java.util.Comparator;
+<span class="k">import</span> java.util.List;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        List&lt;Student&gt; list = <span class="k">new</span> ArrayList&lt;&gt;(List.of(
+                <span class="k">new</span> Student(<span class="s">&quot;Ravi&quot;</span>, <span class="n">80</span>),
+                <span class="k">new</span> Student(<span class="s">&quot;Meena&quot;</span>, <span class="n">91</span>),
+                <span class="k">new</span> Student(<span class="s">&quot;Asha&quot;</span>, <span class="n">80</span>)));
+
+        list.sort(Comparator.comparing(Student::name));
+        System.out.println(<span class="s">&quot;By name:&quot;</span>);
+        list.forEach(System.out::println);
+
+        list.sort(Comparator.comparingInt(Student::marks).reversed()
+                .thenComparing(Student::name));
+        System.out.println(<span class="s">&quot;By marks, high to low:&quot;</span>);
+        list.forEach(System.out::println);
+    }
+}
+
+<span class="k">record</span> Student(String name, <span class="k">int</span> marks) {}</code></pre><div class="out"><span>Output</span><pre tabindex="0">By name:
+Student[name=Asha, marks=80]
+Student[name=Meena, marks=91]
+Student[name=Ravi, marks=80]
+By marks, high to low:
+Student[name=Meena, marks=91]
+Student[name=Asha, marks=80]
+Student[name=Ravi, marks=80]</pre></div></div>
+<p><code>thenComparing</code> is used when two items are equal in the first rule. Ravi and Asha both have 80, so their names decide.</p>
+<p>If a class has one natural order, it can implement <code>Comparable</code> instead and write a <code>compareTo</code> method.</p>
+<h4>A natural order</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.Arrays;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Version[] all = {<span class="k">new</span> Version(<span class="n">21</span>), <span class="k">new</span> Version(<span class="n">8</span>), <span class="k">new</span> Version(<span class="n">17</span>)};
+        Arrays.sort(all);
+        System.out.println(Arrays.toString(all));
+    }
+}
+
+<span class="k">record</span> Version(<span class="k">int</span> number) <span class="k">implements</span> Comparable&lt;Version&gt; {
+    <span class="k">@Override</span>
+    <span class="k">public</span> <span class="k">int</span> compareTo(Version other) {
+        <span class="k">return</span> Integer.compare(number, other.number);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">[Version[number=8], Version[number=17], Version[number=21]]</pre></div></div>
+<div class="try"><p><b>Try it:</b> Sort <code>banana</code>, <code>fig</code> and <code>apple</code> by length.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.ArrayList;
+<span class="k">import</span> java.util.Comparator;
+<span class="k">import</span> java.util.List;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        List&lt;String&gt; words = <span class="k">new</span> ArrayList&lt;&gt;(List.of(<span class="s">&quot;banana&quot;</span>, <span class="s">&quot;fig&quot;</span>, <span class="s">&quot;apple&quot;</span>));
+        words.sort(Comparator.comparingInt(String::length));
+        System.out.println(words);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">[fig, apple, banana]</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="29"> I finished this lesson</label></article>
+<article id="l30"><div class="num" aria-hidden="true">30</div><h3>Generics</h3>
+<p class="hi" lang="hi">Generics से एक ही class या method कई types के साथ सुरक्षित काम करता है।</p>
+<p><code>List&lt;String&gt;</code> is a generic type. You can write your own. Put a letter such as <code>T</code> in <code>&lt; &gt;</code>. It stands for a type that will be chosen later.</p>
+<h4>A generic class and method</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.List;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> &lt;T&gt; T last(List&lt;T&gt; list) {
+        <span class="k">return</span> list.get(list.size() - <span class="n">1</span>);
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Box&lt;String&gt; name = <span class="k">new</span> Box&lt;&gt;(<span class="s">&quot;Asha&quot;</span>);
+        Box&lt;Integer&gt; age = <span class="k">new</span> Box&lt;&gt;(<span class="n">19</span>);
+        System.out.println(name.get().length());
+        System.out.println(age.get() + <span class="n">1</span>);
+
+        System.out.println(last(List.of(<span class="s">&quot;a&quot;</span>, <span class="s">&quot;b&quot;</span>, <span class="s">&quot;c&quot;</span>)));
+        System.out.println(last(List.of(<span class="n">1</span>, <span class="n">2</span>, <span class="n">3</span>)));
+    }
+}
+
+<span class="k">class</span> Box&lt;T&gt; {
+    <span class="k">private</span> <span class="k">final</span> T value;
+
+    Box(T value) {
+        <span class="k">this</span>.value = value;
+    }
+
+    T get() {
+        <span class="k">return</span> value;
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">4
+20
+c
+3</pre></div></div>
+<p>Java checks the types before the program runs. If you put a number into a <code>Box&lt;String&gt;</code>, you get an error at once.</p>
+<p>Sometimes <code>T</code> must be able to do something. <code>&lt;T extends Comparable&lt;T&gt;&gt;</code> means any type whose values can be compared.</p>
+<h4>A limit on the type</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> &lt;T <span class="k">extends</span> Comparable&lt;T&gt;&gt; T bigger(T a, T b) {
+        <span class="k">return</span> a.compareTo(b) &gt;= <span class="n">0</span> ? a : b;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(bigger(<span class="n">4</span>, <span class="n">9</span>));
+        System.out.println(bigger(<span class="s">&quot;apple&quot;</span>, <span class="s">&quot;mango&quot;</span>));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">9
+mango</pre></div></div>
+<div class="try"><p><b>Try it:</b> Write a generic record <code>Pair</code> that holds two values of any types.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Pair&lt;String, Integer&gt; p = <span class="k">new</span> Pair&lt;&gt;(<span class="s">&quot;Ravi&quot;</span>, <span class="n">25</span>);
+        System.out.println(p.first() + <span class="s">&quot; is &quot;</span> + p.second());
+    }
+}
+
+<span class="k">record</span> Pair&lt;A, B&gt;(A first, B second) {}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Ravi is 25</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="30"> I finished this lesson</label></article>
+<h2 class="part" id="part7"><small>Part 7</small>Errors, files and big programs</h2>
+<article id="l31"><div class="num" aria-hidden="true">31</div><h3>Handle errors</h3>
+<p class="hi" lang="hi">Error आने पर program बंद न हो, इसलिए try और catch।</p>
+<p>An error in Java is called an <b>exception</b>. It stops your program if nobody handles it. Put risky code in <code>try</code> and handle the problem in <code>catch</code>. <code>finally</code> always runs.</p>
+<h4>Catch an error</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">void</span> divide(<span class="k">int</span> a, <span class="k">int</span> b) {
+        <span class="k">try</span> {
+            System.out.println(<span class="s">&quot;Answer: &quot;</span> + a / b);
+        } <span class="k">catch</span> (ArithmeticException e) {
+            System.out.println(<span class="s">&quot;Error: &quot;</span> + e.getMessage());
+        } <span class="k">finally</span> {
+            System.out.println(<span class="s">&quot;Finished&quot;</span>);
+        }
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        divide(<span class="n">10</span>, <span class="n">2</span>);
+        divide(<span class="n">10</span>, <span class="n">0</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Answer: 5
+Finished
+Error: / by zero
+Finished</pre></div></div>
+<p>Catch the exact error you expect. Never leave a <code>catch</code> block empty, because that hides real mistakes.</p>
+<p>Use <code>throw</code> to report a problem yourself. You can also make your own exception class.</p>
+<h4>Throw your own error</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">int</span> withdraw(<span class="k">int</span> balance, <span class="k">int</span> amount) <span class="k">throws</span> LowBalanceException {
+        <span class="k">if</span> (amount &lt;= <span class="n">0</span>) {
+            <span class="k">throw</span> <span class="k">new</span> IllegalArgumentException(<span class="s">&quot;Amount must be more than 0&quot;</span>);
+        }
+        <span class="k">if</span> (amount &gt; balance) {
+            <span class="k">throw</span> <span class="k">new</span> LowBalanceException(<span class="s">&quot;Need &quot;</span> + (amount - balance) + <span class="s">&quot; more&quot;</span>);
+        }
+        <span class="k">return</span> balance - amount;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">try</span> {
+            System.out.println(withdraw(<span class="n">100</span>, <span class="n">30</span>));
+            System.out.println(withdraw(<span class="n">100</span>, <span class="n">150</span>));
+        } <span class="k">catch</span> (LowBalanceException e) {
+            System.out.println(<span class="s">&quot;Sorry: &quot;</span> + e.getMessage());
+        }
+    }
+}
+
+<span class="k">class</span> LowBalanceException <span class="k">extends</span> Exception {
+    <span class="k">private</span> <span class="k">static</span> <span class="k">final</span> <span class="k">long</span> serialVersionUID = <span class="n">1L</span>;
+
+    LowBalanceException(String message) {
+        <span class="k">super</span>(message);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">70
+Sorry: Need 50 more</pre></div></div>
+<p>There are two kinds. A <b>checked</b> exception extends <code>Exception</code>. Java forces you to catch it or to write <code>throws</code>. An <b>unchecked</b> one extends <code>RuntimeException</code>, such as <code>IllegalArgumentException</code>. Java does not force you to handle it, because it is usually a mistake in the code.</p>
+<p>The <code>serialVersionUID</code> line is optional. It only stops a compiler warning.</p>
+<div class="try"><p><b>Try it:</b> Turn <code>"abc"</code> into a number without crashing.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        <span class="k">try</span> {
+            System.out.println(Integer.parseInt(<span class="s">&quot;abc&quot;</span>));
+        } <span class="k">catch</span> (NumberFormatException e) {
+            System.out.println(<span class="s">&quot;That is not a number&quot;</span>);
+        }
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">That is not a number</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="31"> I finished this lesson</label></article>
+<article id="l32"><div class="num" aria-hidden="true">32</div><h3>null and Optional</h3>
+<p class="hi" lang="hi">null यानी कोई object नहीं। null पर method चलाने से program रुक जाता है।</p>
+<p><code>null</code> means: this variable points to no object. If you call a method on it, you get a <code>NullPointerException</code>. It is one of the most common errors in Java.</p>
+<h4>The famous error</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> String name;         <span class="c">// no value yet, so it is null</span>
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(name);
+        System.out.println(name.length());
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">null
+Exception in thread &quot;main&quot; java.lang.NullPointerException: Cannot invoke &quot;String.length()&quot; because &quot;Main.name&quot; is null
+	at Main.main(Main.java:6)</pre></div></div>
+<p>Read the message. It tells you what was <code>null</code> and on which line. Check with <code>if (name != null)</code> before you use a value that may be missing.</p>
+<p>When a method may have no answer, return an <code>Optional</code>. It is a box that holds one value or nothing, so the caller cannot forget to check.</p>
+<h4>Maybe there is a value</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.List;
+<span class="k">import</span> java.util.Optional;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> Optional&lt;String&gt; find(List&lt;String&gt; names, String start) {
+        <span class="k">for</span> (String n : names) {
+            <span class="k">if</span> (n.startsWith(start)) {
+                <span class="k">return</span> Optional.of(n);
+            }
+        }
+        <span class="k">return</span> Optional.empty();
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        List&lt;String&gt; names = List.of(<span class="s">&quot;Ravi&quot;</span>, <span class="s">&quot;Asha&quot;</span>, <span class="s">&quot;Meena&quot;</span>);
+        System.out.println(find(names, <span class="s">&quot;A&quot;</span>).orElse(<span class="s">&quot;Nobody&quot;</span>));
+        System.out.println(find(names, <span class="s">&quot;Z&quot;</span>).orElse(<span class="s">&quot;Nobody&quot;</span>));
+        find(names, <span class="s">&quot;M&quot;</span>).ifPresent(n -&gt; System.out.println(<span class="s">&quot;Found &quot;</span> + n));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Asha
+Nobody
+Found Meena</pre></div></div>
+<div class="try"><p><b>Try it:</b> Print the length of a text, or 0 if it is <code>null</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">int</span> size(String text) {
+        <span class="k">return</span> text == <span class="k">null</span> ? <span class="n">0</span> : text.length();
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(size(<span class="s">&quot;hello&quot;</span>));
+        System.out.println(size(<span class="k">null</span>));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">5
+0</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="32"> I finished this lesson</label></article>
+<article id="l33"><div class="num" aria-hidden="true">33</div><h3>Read and write files</h3>
+<p class="hi" lang="hi">Files class से file लिखना और पढ़ना आसान है।</p>
+<p>The <code>Files</code> class reads and writes files. A <code>Path</code> is the address of a file. These methods can fail, so handle <code>IOException</code> or write <code>throws IOException</code> after <code>main</code>.</p>
+<h4>Write, add and read</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.io.IOException;
+<span class="k">import</span> java.nio.file.Files;
+<span class="k">import</span> java.nio.file.Path;
+<span class="k">import</span> java.nio.file.StandardOpenOption;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) <span class="k">throws</span> IOException {
+        Path file = Path.of(<span class="s">&quot;notes.txt&quot;</span>);
+
+        Files.writeString(file, <span class="s">&quot;Hello\nनमस्ते\n&quot;</span>);      <span class="c">// deletes old content</span>
+        Files.writeString(file, <span class="s">&quot;Bye\n&quot;</span>, StandardOpenOption.APPEND);
+
+        <span class="k">for</span> (String line : Files.readAllLines(file)) {
+            System.out.println(line);
+        }
+        System.out.println(Files.exists(Path.of(<span class="s">&quot;other.txt&quot;</span>)));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Hello
+नमस्ते
+Bye
+false</pre></div></div>
+<p><code>readAllLines</code> loads the whole file into memory. For a very big file, read one line at a time with a <code>BufferedReader</code>.</p>
+<p>Make the reader inside <code>try ( )</code>. Java then closes the file for you, even if there is an error. This is called <b>try-with-resources</b>.</p>
+<h4>Read a simple CSV table</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.io.BufferedReader;
+<span class="k">import</span> java.io.IOException;
+<span class="k">import</span> java.nio.file.Files;
+<span class="k">import</span> java.nio.file.Path;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Path file = Path.of(<span class="s">&quot;marks.csv&quot;</span>);
+        <span class="k">try</span> {
+            Files.writeString(file, <span class="s">&quot;Ravi,80\nMeena,91\n&quot;</span>);
+
+            <span class="k">int</span> total = <span class="n">0</span>;
+            <span class="k">try</span> (BufferedReader reader = Files.newBufferedReader(file)) {
+                String line;
+                <span class="k">while</span> ((line = reader.readLine()) != <span class="k">null</span>) {
+                    String[] parts = line.split(<span class="s">&quot;,&quot;</span>);
+                    System.out.println(parts[<span class="n">0</span>] + <span class="s">&quot; got &quot;</span> + parts[<span class="n">1</span>]);
+                    total += Integer.parseInt(parts[<span class="n">1</span>]);
+                }
+            }
+            System.out.println(<span class="s">&quot;Total: &quot;</span> + total);
+        } <span class="k">catch</span> (IOException e) {
+            System.out.println(<span class="s">&quot;File problem: &quot;</span> + e.getMessage());
+        }
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Ravi got 80
+Meena got 91
+Total: 171</pre></div></div>
+<p>This simple way works only if the values have no commas inside them.</p>
+<div class="try"><p><b>Try it:</b> Save three names in a file, then print how many lines it has.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.io.IOException;
+<span class="k">import</span> java.nio.file.Files;
+<span class="k">import</span> java.nio.file.Path;
+<span class="k">import</span> java.util.List;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) <span class="k">throws</span> IOException {
+        Path file = Path.of(<span class="s">&quot;names.txt&quot;</span>);
+        Files.write(file, List.of(<span class="s">&quot;Ravi&quot;</span>, <span class="s">&quot;Asha&quot;</span>, <span class="s">&quot;Meena&quot;</span>));
+        System.out.println(Files.readAllLines(file).size());
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">3</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="33"> I finished this lesson</label></article>
+<article id="l34"><div class="num" aria-hidden="true">34</div><h3>Packages and many files</h3>
+<p class="hi" lang="hi">बड़े project में classes को folders में बाँटते हैं। हर folder एक package होता है।</p>
+<p>A <b>package</b> is a folder for related classes. The first line of the file says which package it is in. Another class uses it with <code>import</code>. A class must be <code>public</code> to be used from another package.</p>
+<h4>File 1: shop/Item.java</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">package</span> shop;
+
+<span class="k">public</span> <span class="k">class</span> Item {
+    <span class="k">private</span> <span class="k">final</span> String name;
+    <span class="k">private</span> <span class="k">final</span> <span class="k">int</span> price;
+
+    <span class="k">public</span> Item(String name, <span class="k">int</span> price) {
+        <span class="k">this</span>.name = name;
+        <span class="k">this</span>.price = price;
+    }
+
+    <span class="k">public</span> String label() {
+        <span class="k">return</span> name + <span class="s">&quot;: &quot;</span> + price + <span class="s">&quot; rupees&quot;</span>;
+    }
+}</code></pre></div>
+<h4>File 2: app/Main.java</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">package</span> app;
+
+<span class="k">import</span> shop.Item;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Item pen = <span class="k">new</span> Item(<span class="s">&quot;Pen&quot;</span>, <span class="n">10</span>);
+        System.out.println(pen.label());
+    }
+}</code></pre></div>
+<h4>Compile and run</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code>javac -d out app/Main.java shop/Item.java
+java -cp out app.Main</code></pre><div class="out"><span>Output</span><pre tabindex="0">Pen: 10 rupees</pre></div></div>
+<p><code>-d out</code> puts the compiled files in a folder named <code>out</code>. <code>-cp out</code> tells Java where to find them. Run the commands from the folder that holds <code>app</code> and <code>shop</code>.</p>
+<p>Packages usually start with a website name written backwards, such as <code>com.example.shop</code>. Classes in <code>java.lang</code>, such as <code>String</code> and <code>Math</code>, need no import.</p>
+<p>Real projects use a build tool, <b>Maven</b> or <b>Gradle</b>. It compiles your code, runs the tests and downloads libraries made by other people.</p>
+<div class="try"><p><b>Try it:</b> You have a class <code>Student</code> in the package <code>school</code>. Write the import line for it, and the folder and file name where it lives.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> school.Student;
+
+<span class="c">// The file is school/Student.java</span>
+<span class="c">// and its first line is: package school;</span></code></pre></div></details></div>
+<label class="done"><input type="checkbox" data-n="34"> I finished this lesson</label></article>
+<h2 class="part" id="part8"><small>Part 8</small>Next level</h2>
+<article id="l35"><div class="num" aria-hidden="true">35</div><h3>Lambdas</h3>
+<p class="hi" lang="hi">Lambda बिना नाम का छोटा method है, जिसे हम value की तरह भेज सकते हैं।</p>
+<p>A lambda is a small method without a name. Write the inputs, an arrow <code>-&gt;</code>, and the result. You can store it in a variable or pass it to another method.</p>
+<p>A lambda needs an interface with only one abstract method. Java has many ready ones in <code>java.util.function</code>.</p>
+<h4>The common ones</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.function.Consumer;
+<span class="k">import</span> java.util.function.Function;
+<span class="k">import</span> java.util.function.Predicate;
+<span class="k">import</span> java.util.function.Supplier;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Function&lt;Integer, Integer&gt; twice = n -&gt; n * <span class="n">2</span>;       <span class="c">// in and out</span>
+        Predicate&lt;String&gt; isLong = s -&gt; s.length() &gt; <span class="n">4</span>;      <span class="c">// true or false</span>
+        Supplier&lt;String&gt; hello = () -&gt; <span class="s">&quot;Hello&quot;</span>;              <span class="c">// only out</span>
+        Consumer&lt;String&gt; show = s -&gt; System.out.println(<span class="s">&quot;* &quot;</span> + s);   <span class="c">// only in</span>
+
+        System.out.println(twice.apply(<span class="n">21</span>));
+        System.out.println(isLong.test(<span class="s">&quot;tea&quot;</span>));
+        System.out.println(hello.get());
+        show.accept(<span class="s">&quot;done&quot;</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">42
+false
+Hello
+* done</pre></div></div>
+<h4>Your own interface</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">int</span> calculate(<span class="k">int</span> a, <span class="k">int</span> b, Operation op) {
+        <span class="k">return</span> op.run(a, b);
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(calculate(<span class="n">6</span>, <span class="n">3</span>, (a, b) -&gt; a + b));
+        System.out.println(calculate(<span class="n">6</span>, <span class="n">3</span>, (a, b) -&gt; a * b));
+        System.out.println(calculate(<span class="n">6</span>, <span class="n">3</span>, Math::max));     <span class="c">// method reference</span>
+    }
+}
+
+<span class="k">@FunctionalInterface</span>
+<span class="k">interface</span> Operation {
+    <span class="k">int</span> run(<span class="k">int</span> a, <span class="k">int</span> b);
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">9
+18
+6</pre></div></div>
+<p><code>Math::max</code> is a <b>method reference</b>. Use it when the lambda would only call one method.</p>
+<p>A lambda can read a variable from outside, but that variable must not change later.</p>
+<div class="try"><p><b>Try it:</b> Write a <code>Predicate</code> that checks if a number is even.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.function.Predicate;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Predicate&lt;Integer&gt; even = n -&gt; n % <span class="n">2</span> == <span class="n">0</span>;
+        System.out.println(even.test(<span class="n">8</span>));
+        System.out.println(even.test(<span class="n">5</span>));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">true
+false</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="35"> I finished this lesson</label></article>
+<article id="l36"><div class="num" aria-hidden="true">36</div><h3>Streams</h3>
+<p class="hi" lang="hi">Stream से list पर छाँटना, बदलना और जोड़ना कुछ ही lines में हो जाता है।</p>
+<p>A stream takes the items of a list through a few steps. <code>filter</code> keeps some items, <code>map</code> changes each item, and <code>toList</code> collects the answer. The original list does not change.</p>
+<h4>Filter and change</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.List;
+<span class="k">import</span> java.util.stream.Collectors;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        List&lt;String&gt; names = List.of(<span class="s">&quot;ravi&quot;</span>, <span class="s">&quot;asha&quot;</span>, <span class="s">&quot;meena&quot;</span>, <span class="s">&quot;raj&quot;</span>);
+
+        List&lt;String&gt; result = names.stream()
+                .filter(n -&gt; n.startsWith(<span class="s">&quot;r&quot;</span>))
+                .map(String::toUpperCase)
+                .toList();
+        System.out.println(result);
+
+        System.out.println(names.stream()
+                .sorted()
+                .collect(Collectors.joining(<span class="s">&quot;, &quot;</span>)));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">[RAVI, RAJ]
+asha, meena, raj, ravi</pre></div></div>
+<p>For numbers, use <code>mapToInt</code>. It gives you <code>sum</code>, <code>average</code>, <code>max</code> and <code>min</code>.</p>
+<h4>Work with numbers</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.List;
+<span class="k">import</span> java.util.stream.IntStream;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        List&lt;Integer&gt; marks = List.of(<span class="n">70</span>, <span class="n">85</span>, <span class="n">40</span>, <span class="n">91</span>);
+
+        System.out.println(marks.stream().mapToInt(m -&gt; m).sum());
+        System.out.println(marks.stream().mapToInt(m -&gt; m).average().orElse(<span class="n">0</span>));
+        System.out.println(marks.stream().filter(m -&gt; m &gt;= <span class="n">50</span>).count());
+        System.out.println(marks.stream().anyMatch(m -&gt; m &gt; <span class="n">90</span>));
+        System.out.println(IntStream.rangeClosed(<span class="n">1</span>, <span class="n">5</span>).sum());
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">286
+71.5
+3
+true
+15</pre></div></div>
+<p><code>groupingBy</code> puts items into groups, like <code>GROUP BY</code> in SQL.</p>
+<h4>Make groups</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.List;
+<span class="k">import</span> java.util.Map;
+<span class="k">import</span> java.util.TreeMap;
+<span class="k">import</span> java.util.stream.Collectors;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        List&lt;Sale&gt; sales = List.of(
+                <span class="k">new</span> Sale(<span class="s">&quot;Pune&quot;</span>, <span class="n">100</span>),
+                <span class="k">new</span> Sale(<span class="s">&quot;Delhi&quot;</span>, <span class="n">250</span>),
+                <span class="k">new</span> Sale(<span class="s">&quot;Pune&quot;</span>, <span class="n">50</span>));
+
+        Map&lt;String, Integer&gt; totals = sales.stream()
+                .collect(Collectors.groupingBy(
+                        Sale::city,
+                        TreeMap::<span class="k">new</span>,
+                        Collectors.summingInt(Sale::amount)));
+        System.out.println(totals);
+    }
+}
+
+<span class="k">record</span> Sale(String city, <span class="k">int</span> amount) {}</code></pre><div class="out"><span>Output</span><pre tabindex="0">{Delhi=250, Pune=150}</pre></div></div>
+<p>A stream can be used only once. Make a new one from the list when you need it again. If a plain loop is easier to read, use the loop.</p>
+<div class="try"><p><b>Try it:</b> Make a list of the squares of the even numbers from 1 to 6.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.stream.IntStream;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(IntStream.rangeClosed(<span class="n">1</span>, <span class="n">6</span>)
+                .filter(n -&gt; n % <span class="n">2</span> == <span class="n">0</span>)
+                .map(n -&gt; n * n)
+                .boxed()
+                .toList());
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">[4, 16, 36]</pre></div></div>
+<p><code>boxed()</code> turns each <code>int</code> into an <code>Integer</code>, so that the numbers can go into a list.</p>
+</details></div>
+<label class="done"><input type="checkbox" data-n="36"> I finished this lesson</label></article>
+<article id="l37"><div class="num" aria-hidden="true">37</div><h3>Dates and time</h3>
+<p class="hi" lang="hi">LocalDate से तारीख का हिसाब आसान हो जाता है।</p>
+<p>The <code>java.time</code> package works with dates and times. <code>LocalDate</code> is a date, <code>LocalTime</code> is a time, and <code>LocalDateTime</code> is both. Use <code>LocalDate.now()</code> for today's date.</p>
+<p>These objects do not change. <code>plusDays</code> gives you a new date.</p>
+<h4>Work with dates</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.time.LocalDate;
+<span class="k">import</span> java.time.format.DateTimeFormatter;
+<span class="k">import</span> java.time.temporal.ChronoUnit;
+<span class="k">import</span> java.util.Locale;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        LocalDate start = LocalDate.of(<span class="n">2026</span>, <span class="n">1</span>, <span class="n">1</span>);
+        LocalDate end = start.plusDays(<span class="n">60</span>);
+        System.out.println(end);
+
+        DateTimeFormatter f =
+                DateTimeFormatter.ofPattern(<span class="s">&quot;dd MMMM yyyy&quot;</span>, Locale.ENGLISH);
+        System.out.println(end.format(f));
+
+        LocalDate lastDay = LocalDate.of(<span class="n">2026</span>, <span class="n">12</span>, <span class="n">31</span>);
+        System.out.println(ChronoUnit.DAYS.between(start, lastDay) + <span class="s">&quot; days&quot;</span>);
+        System.out.println(start.isBefore(end));
+        System.out.println(LocalDate.parse(<span class="s">&quot;2028-02-01&quot;</span>).lengthOfMonth());
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">2026-03-02
+02 March 2026
+364 days
+true
+29</pre></div></div>
+<p>In a pattern, capital <code>MM</code> is the month and small <code>mm</code> is the minute. Mixing them is a common mistake.</p>
+<p>Old code uses the <code>Date</code> and <code>Calendar</code> classes. Use <code>java.time</code> in new programs.</p>
+<div class="try"><p><b>Try it:</b> Find the weekday name of 15 August 1947.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.time.LocalDate;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(LocalDate.of(<span class="n">1947</span>, <span class="n">8</span>, <span class="n">15</span>).getDayOfWeek());
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">FRIDAY</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="37"> I finished this lesson</label></article>
+<article id="l38"><div class="num" aria-hidden="true">38</div><h3>Sealed types and patterns</h3>
+<p class="hi" lang="hi">sealed बताता है कि कौन-सी classes इस type की हो सकती हैं। फिर switch सब को जाँच लेता है।</p>
+<p>A <code>sealed</code> interface has a closed list of types that can implement it. With records, this is a clean way to say: a shape is a circle or a rectangle, and nothing else.</p>
+<p><code>switch</code> can check the type and take out the values in one step. This is called <b>pattern matching</b>.</p>
+<h4>One switch for every shape</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.List;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> String describe(Shape shape) {
+        <span class="k">return</span> <span class="k">switch</span> (shape) {
+            <span class="k">case</span> Circle(<span class="k">double</span> r) -&gt; <span class="s">&quot;Circle of radius &quot;</span> + r;
+            <span class="k">case</span> Rect(<span class="k">double</span> w, <span class="k">double</span> h) <span class="k">when</span> w == h -&gt; <span class="s">&quot;Square of side &quot;</span> + w;
+            <span class="k">case</span> Rect(<span class="k">double</span> w, <span class="k">double</span> h) -&gt; <span class="s">&quot;Rectangle &quot;</span> + w + <span class="s">&quot; x &quot;</span> + h;
+        };
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        List&lt;Shape&gt; shapes = List.of(
+                <span class="k">new</span> Circle(<span class="n">2</span>), <span class="k">new</span> Rect(<span class="n">3</span>, <span class="n">3</span>), <span class="k">new</span> Rect(<span class="n">4</span>, <span class="n">5</span>));
+        <span class="k">for</span> (Shape s : shapes) {
+            System.out.println(describe(s));
+        }
+    }
+}
+
+<span class="k">sealed</span> <span class="k">interface</span> Shape <span class="k">permits</span> Circle, Rect {}
+
+<span class="k">record</span> Circle(<span class="k">double</span> radius) <span class="k">implements</span> Shape {}
+
+<span class="k">record</span> Rect(<span class="k">double</span> width, <span class="k">double</span> height) <span class="k">implements</span> Shape {}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Circle of radius 2.0
+Square of side 3.0
+Rectangle 4.0 x 5.0</pre></div></div>
+<p>There is no <code>default</code>, because Java knows all the types. If you add a <code>Triangle</code> later and forget it here, Java shows an error before the program runs. <code>when</code> adds an extra condition.</p>
+<p>This needs Java 21 or newer.</p>
+<div class="try"><p><b>Try it:</b> Write a <code>switch</code> that tells if an <code>Object</code> is a number, a text or something else.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> String kind(Object o) {
+        <span class="k">return</span> <span class="k">switch</span> (o) {
+            <span class="k">case</span> Integer n -&gt; <span class="s">&quot;Number &quot;</span> + n;
+            <span class="k">case</span> String s -&gt; <span class="s">&quot;Text &quot;</span> + s;
+            <span class="k">default</span> -&gt; <span class="s">&quot;Something else&quot;</span>;
+        };
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(kind(<span class="n">5</span>));
+        System.out.println(kind(<span class="s">&quot;hi&quot;</span>));
+        System.out.println(kind(<span class="k">true</span>));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Number 5
+Text hi
+Something else</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="38"> I finished this lesson</label></article>
+<article id="l39"><div class="num" aria-hidden="true">39</div><h3>Do many things at once</h3>
+<p class="hi" lang="hi">Thread से program एक साथ कई काम कर सकता है।</p>
+<p>A <b>thread</b> is a line of work. A program can have many threads, so one can wait while another works. An <code>ExecutorService</code> manages them for you. You give it tasks with <code>submit</code>.</p>
+<p>A <code>Future</code> is a result that will come later. <code>get()</code> waits for it.</p>
+<h4>Two tasks together</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.concurrent.ExecutorService;
+<span class="k">import</span> java.util.concurrent.Executors;
+<span class="k">import</span> java.util.concurrent.Future;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> String cook(String dish, <span class="k">int</span> ms) <span class="k">throws</span> InterruptedException {
+        Thread.sleep(ms);               <span class="c">// pretend to work</span>
+        System.out.println(dish + <span class="s">&quot; is ready&quot;</span>);
+        <span class="k">return</span> dish;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) <span class="k">throws</span> Exception {
+        <span class="k">try</span> (ExecutorService pool = Executors.newFixedThreadPool(<span class="n">2</span>)) {
+            Future&lt;String&gt; rice = pool.submit(() -&gt; cook(<span class="s">&quot;Rice&quot;</span>, <span class="n">600</span>));
+            Future&lt;String&gt; tea = pool.submit(() -&gt; cook(<span class="s">&quot;Tea&quot;</span>, <span class="n">200</span>));
+            System.out.println(<span class="s">&quot;Serve &quot;</span> + rice.get() + <span class="s">&quot; and &quot;</span> + tea.get());
+        }
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Tea is ready
+Rice is ready
+Serve Rice and Tea</pre></div></div>
+<p>Be careful when two threads change the same value. <code>count++</code> is really three small steps, so some changes can get lost. Use <code>AtomicInteger</code>, or put the code in a <code>synchronized</code> method, so that only one thread runs it at a time.</p>
+<h4>Count safely</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.concurrent.atomic.AtomicInteger;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) <span class="k">throws</span> InterruptedException {
+        AtomicInteger count = <span class="k">new</span> AtomicInteger();
+        Runnable work = () -&gt; {
+            <span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">10_000</span>; i++) {
+                count.incrementAndGet();
+            }
+        };
+
+        Thread a = <span class="k">new</span> Thread(work);
+        Thread b = <span class="k">new</span> Thread(work);
+        a.start();
+        b.start();
+        a.join();          <span class="c">// wait for both to finish</span>
+        b.join();
+        System.out.println(count.get());
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">20000</pre></div></div>
+<p>Since Java 21 there are also <b>virtual threads</b>. They are very light, so a server can run many thousands of them. Use <code>Executors.newVirtualThreadPerTaskExecutor()</code> for work that mostly waits, such as calls to websites.</p>
+<div class="try"><p><b>Try it:</b> Start a thread that prints a line, and wait for it before you print <code>End</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) <span class="k">throws</span> InterruptedException {
+        Thread t = <span class="k">new</span> Thread(() -&gt; System.out.println(<span class="s">&quot;Hello from a thread&quot;</span>));
+        t.start();
+        t.join();
+        System.out.println(<span class="s">&quot;End&quot;</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">Hello from a thread
+End</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="39"> I finished this lesson</label></article>
+<article id="l40"><div class="num" aria-hidden="true">40</div><h3>Test your code</h3>
+<p class="hi" lang="hi">Test से पता चलता है कि code सही काम कर रहा है।</p>
+<p>A test runs your method and checks the answer. Test normal values, and also the edges: zero, empty text and wrong input.</p>
+<h4>Simple tests</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">boolean</span> isLeap(<span class="k">int</span> year) {
+        <span class="k">return</span> year % <span class="n">4</span> == <span class="n">0</span> &amp;&amp; (year % <span class="n">100</span> != <span class="n">0</span> || year % <span class="n">400</span> == <span class="n">0</span>);
+    }
+
+    <span class="k">static</span> <span class="k">void</span> check(String name, <span class="k">boolean</span> ok) {
+        System.out.println((ok ? <span class="s">&quot;PASS &quot;</span> : <span class="s">&quot;FAIL &quot;</span>) + name);
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        check(<span class="s">&quot;2024 is leap&quot;</span>, isLeap(<span class="n">2024</span>));
+        check(<span class="s">&quot;2025 is not leap&quot;</span>, !isLeap(<span class="n">2025</span>));
+        check(<span class="s">&quot;1900 is not leap&quot;</span>, !isLeap(<span class="n">1900</span>));
+        check(<span class="s">&quot;2000 is leap&quot;</span>, isLeap(<span class="n">2000</span>));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">PASS 2024 is leap
+PASS 2025 is not leap
+PASS 1900 is not leap
+PASS 2000 is leap</pre></div></div>
+<p>In real projects people use <b>JUnit</b>. It is a library, so Maven or Gradle must add it to your project first. Each method with <code>@Test</code> is one test.</p>
+<h4>The same idea in JUnit</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> <span class="k">static</span> org.junit.jupiter.api.Assertions.assertFalse;
+<span class="k">import</span> <span class="k">static</span> org.junit.jupiter.api.Assertions.assertTrue;
+
+<span class="k">import</span> org.junit.jupiter.api.Test;
+
+<span class="k">class</span> LeapYearTest {
+    <span class="k">@Test</span>
+    <span class="k">void</span> everyFourthYearIsLeap() {
+        assertTrue(Main.isLeap(<span class="n">2024</span>));
+    }
+
+    <span class="k">@Test</span>
+    <span class="k">void</span> year1900IsNotLeap() {
+        assertFalse(Main.isLeap(<span class="n">1900</span>));
+    }
+}</code></pre></div>
+<p>When something goes wrong, read the error from the top. The first line says what happened. The first line below it that has your own file name says where.</p>
+<h4>Read an error</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">int</span> half(String text) {
+        <span class="k">return</span> Integer.parseInt(text) / <span class="n">2</span>;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(half(<span class="s">&quot;10&quot;</span>));
+        System.out.println(half(<span class="s">&quot;ten&quot;</span>));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">5
+Exception in thread &quot;main&quot; java.lang.NumberFormatException: For input string: &quot;ten&quot;
+	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)
+	at java.base/java.lang.Integer.parseInt(Integer.java:662)
+	at java.base/java.lang.Integer.parseInt(Integer.java:778)
+	at Main.half(Main.java:3)
+	at Main.main(Main.java:8)</pre></div></div>
+<p>Here the lines with <code>java.base</code> are inside Java. The first line with <code>Main.java</code> is the place to look in your code.</p>
+<div class="try"><p><b>Try it:</b> Write two checks for a method that adds two numbers.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">int</span> add(<span class="k">int</span> a, <span class="k">int</span> b) {
+        <span class="k">return</span> a + b;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(add(<span class="n">2</span>, <span class="n">3</span>) == <span class="n">5</span>);
+        System.out.println(add(-<span class="n">1</span>, <span class="n">1</span>) == <span class="n">0</span>);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">true
+true</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="40"> I finished this lesson</label></article>
+<h2 class="part" id="part9"><small>Part 9</small>Build projects</h2>
+<article id="l41"><div class="num" aria-hidden="true">41</div><h3>Project: ATM machine</h3>
+<p class="hi" lang="hi">Class, loop, switch और input को जोड़कर एक छोटी ATM machine।</p>
+<p>This project has a menu that runs until the user chooses to leave. The <code>Account</code> class keeps the balance safe. The <code>Main</code> class only talks to the user.</p>
+<h4>The full program</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.Scanner;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">final</span> Scanner IN = <span class="k">new</span> Scanner(System.in);
+
+    <span class="k">static</span> String ask(String question) {
+        System.out.print(question);
+        <span class="k">return</span> IN.nextLine().strip();
+    }
+
+    <span class="k">static</span> <span class="k">boolean</span> login(Account account) {
+        <span class="k">for</span> (<span class="k">int</span> left = <span class="n">2</span>; left &gt;= <span class="n">0</span>; left--) {
+            <span class="k">if</span> (account.checkPin(ask(<span class="s">&quot;PIN: &quot;</span>))) {
+                <span class="k">return</span> <span class="k">true</span>;
+            }
+            System.out.println(<span class="s">&quot;Wrong PIN. Tries left: &quot;</span> + left);
+        }
+        <span class="k">return</span> <span class="k">false</span>;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        Account account = <span class="k">new</span> Account(<span class="s">&quot;4321&quot;</span>, <span class="n">1000</span>);
+        <span class="k">if</span> (!login(account)) {
+            System.out.println(<span class="s">&quot;Card blocked&quot;</span>);
+            <span class="k">return</span>;
+        }
+
+        <span class="k">boolean</span> running = <span class="k">true</span>;
+        <span class="k">while</span> (running) {
+            System.out.println(<span class="s">&quot;1 Balance, 2 Deposit, 3 Withdraw, 4 Exit&quot;</span>);
+            <span class="k">try</span> {
+                <span class="k">switch</span> (ask(<span class="s">&quot;Choose: &quot;</span>)) {
+                    <span class="k">case</span> <span class="s">&quot;1&quot;</span> -&gt; System.out.println(<span class="s">&quot;Balance: &quot;</span> + account.balance());
+                    <span class="k">case</span> <span class="s">&quot;2&quot;</span> -&gt; account.deposit(Integer.parseInt(ask(<span class="s">&quot;Amount: &quot;</span>)));
+                    <span class="k">case</span> <span class="s">&quot;3&quot;</span> -&gt; account.withdraw(Integer.parseInt(ask(<span class="s">&quot;Amount: &quot;</span>)));
+                    <span class="k">case</span> <span class="s">&quot;4&quot;</span> -&gt; running = <span class="k">false</span>;
+                    <span class="k">default</span> -&gt; System.out.println(<span class="s">&quot;Choose 1 to 4&quot;</span>);
+                }
+            } <span class="k">catch</span> (NumberFormatException e) {
+                System.out.println(<span class="s">&quot;Please type a whole number&quot;</span>);
+            } <span class="k">catch</span> (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+        System.out.println(<span class="s">&quot;Thank you&quot;</span>);
+    }
+}
+
+<span class="k">class</span> Account {
+    <span class="k">private</span> <span class="k">final</span> String pin;
+    <span class="k">private</span> <span class="k">int</span> balance;
+
+    Account(String pin, <span class="k">int</span> balance) {
+        <span class="k">this</span>.pin = pin;
+        <span class="k">this</span>.balance = balance;
+    }
+
+    <span class="k">boolean</span> checkPin(String typed) {
+        <span class="k">return</span> pin.equals(typed);
+    }
+
+    <span class="k">int</span> balance() {
+        <span class="k">return</span> balance;
+    }
+
+    <span class="k">void</span> deposit(<span class="k">int</span> amount) {
+        <span class="k">if</span> (amount &lt;= <span class="n">0</span>) {
+            <span class="k">throw</span> <span class="k">new</span> IllegalArgumentException(<span class="s">&quot;Amount must be more than 0&quot;</span>);
+        }
+        balance += amount;
+        System.out.println(<span class="s">&quot;Added &quot;</span> + amount);
+    }
+
+    <span class="k">void</span> withdraw(<span class="k">int</span> amount) {
+        <span class="k">if</span> (amount &lt;= <span class="n">0</span>) {
+            <span class="k">throw</span> <span class="k">new</span> IllegalArgumentException(<span class="s">&quot;Amount must be more than 0&quot;</span>);
+        }
+        <span class="k">if</span> (amount &gt; balance) {
+            <span class="k">throw</span> <span class="k">new</span> IllegalArgumentException(<span class="s">&quot;Not enough money&quot;</span>);
+        }
+        balance -= amount;
+        System.out.println(<span class="s">&quot;Take your &quot;</span> + amount);
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">PIN: 1111
+Wrong PIN. Tries left: 2
+PIN: 4321
+1 Balance, 2 Deposit, 3 Withdraw, 4 Exit
+Choose: 2
+Amount: 500
+Added 500
+1 Balance, 2 Deposit, 3 Withdraw, 4 Exit
+Choose: 3
+Amount: 9000
+Not enough money
+1 Balance, 2 Deposit, 3 Withdraw, 4 Exit
+Choose: 3
+Amount: abc
+Please type a whole number
+1 Balance, 2 Deposit, 3 Withdraw, 4 Exit
+Choose: 1
+Balance: 1500
+1 Balance, 2 Deposit, 3 Withdraw, 4 Exit
+Choose: 4
+Thank you</pre></div></div>
+<p><code>NumberFormatException</code> is a child of <code>IllegalArgumentException</code>, so it must be caught first. This is only for practice. A real bank never keeps a PIN as plain text in the code.</p>
+<div class="try"><p><b>Try it:</b> The machine has only 100 rupee notes. Write a method that checks if an amount is allowed.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">static</span> <span class="k">boolean</span> allowed(<span class="k">int</span> amount) {
+        <span class="k">return</span> amount &gt; <span class="n">0</span> &amp;&amp; amount % <span class="n">100</span> == <span class="n">0</span>;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        System.out.println(allowed(<span class="n">500</span>));
+        System.out.println(allowed(<span class="n">250</span>));
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">true
+false</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="41"> I finished this lesson</label></article>
+<article id="l42"><div class="num" aria-hidden="true">42</div><h3>Project: contact book</h3>
+<p class="hi" lang="hi">Record, list, stream और file को जोड़कर contact book, जिसका data बना रहता है।</p>
+<p>This project saves contacts in a file, so they are still there when you run the program again. Each line of the file is one contact: the name, a comma and the phone number.</p>
+<h4>Save contacts in a file</h4><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.io.IOException;
+<span class="k">import</span> java.nio.file.Files;
+<span class="k">import</span> java.nio.file.Path;
+<span class="k">import</span> java.util.ArrayList;
+<span class="k">import</span> java.util.Comparator;
+<span class="k">import</span> java.util.List;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) <span class="k">throws</span> IOException {
+        ContactBook book = <span class="k">new</span> ContactBook(Path.of(<span class="s">&quot;contacts.csv&quot;</span>));
+        book.add(<span class="s">&quot;Ravi&quot;</span>, <span class="s">&quot;90000 11111&quot;</span>);
+        book.add(<span class="s">&quot;Asha&quot;</span>, <span class="s">&quot;90000 22222&quot;</span>);
+        book.add(<span class="s">&quot;Ravi&quot;</span>, <span class="s">&quot;90000 33333&quot;</span>);        <span class="c">// same name: new number</span>
+        book.add(<span class="s">&quot;Meena&quot;</span>, <span class="s">&quot;90000 44444&quot;</span>);
+        book.remove(<span class="s">&quot;Meena&quot;</span>);
+
+        System.out.println(<span class="s">&quot;All contacts:&quot;</span>);
+        book.all().forEach(System.out::println);
+        System.out.println(<span class="s">&quot;Search &#x27;as&#x27;:&quot;</span>);
+        book.search(<span class="s">&quot;as&quot;</span>).forEach(System.out::println);
+
+        <span class="c">// Open the file again, as a new run would do</span>
+        ContactBook again = <span class="k">new</span> ContactBook(Path.of(<span class="s">&quot;contacts.csv&quot;</span>));
+        System.out.println(<span class="s">&quot;Loaded from file: &quot;</span> + again.all().size());
+    }
+}
+
+<span class="k">record</span> Contact(String name, String phone) {
+    <span class="k">static</span> Contact fromLine(String line) {
+        String[] parts = line.split(<span class="s">&quot;,&quot;</span>, <span class="n">2</span>);
+        <span class="k">return</span> <span class="k">new</span> Contact(parts[<span class="n">0</span>], parts[<span class="n">1</span>]);
+    }
+
+    String toLine() {
+        <span class="k">return</span> name + <span class="s">&quot;,&quot;</span> + phone;
+    }
+
+    <span class="k">@Override</span>
+    <span class="k">public</span> String toString() {
+        <span class="k">return</span> name + <span class="s">&quot; - &quot;</span> + phone;
+    }
+}
+
+<span class="k">class</span> ContactBook {
+    <span class="k">private</span> <span class="k">final</span> Path file;
+    <span class="k">private</span> <span class="k">final</span> List&lt;Contact&gt; contacts = <span class="k">new</span> ArrayList&lt;&gt;();
+
+    ContactBook(Path file) <span class="k">throws</span> IOException {
+        <span class="k">this</span>.file = file;
+        <span class="k">if</span> (Files.exists(file)) {
+            <span class="k">for</span> (String line : Files.readAllLines(file)) {
+                contacts.add(Contact.fromLine(line));
+            }
+        }
+    }
+
+    <span class="k">void</span> add(String name, String phone) <span class="k">throws</span> IOException {
+        <span class="k">if</span> (name.isBlank() || name.contains(<span class="s">&quot;,&quot;</span>)) {
+            <span class="k">throw</span> <span class="k">new</span> IllegalArgumentException(<span class="s">&quot;Bad name: &quot;</span> + name);
+        }
+        contacts.removeIf(c -&gt; c.name().equalsIgnoreCase(name));
+        contacts.add(<span class="k">new</span> Contact(name, phone));
+        save();
+    }
+
+    <span class="k">void</span> remove(String name) <span class="k">throws</span> IOException {
+        contacts.removeIf(c -&gt; c.name().equalsIgnoreCase(name));
+        save();
+    }
+
+    List&lt;Contact&gt; search(String part) {
+        String wanted = part.toLowerCase();
+        <span class="k">return</span> all().stream()
+                .filter(c -&gt; c.name().toLowerCase().contains(wanted))
+                .toList();
+    }
+
+    List&lt;Contact&gt; all() {
+        <span class="k">return</span> contacts.stream()
+                .sorted(Comparator.comparing(Contact::name))
+                .toList();
+    }
+
+    <span class="k">private</span> <span class="k">void</span> save() <span class="k">throws</span> IOException {
+        Files.write(file, contacts.stream().map(Contact::toLine).toList());
+    }
+}</code></pre><div class="out"><span>Output</span><pre tabindex="0">All contacts:
+Asha - 90000 22222
+Ravi - 90000 33333
+Search &#x27;as&#x27;:
+Asha - 90000 22222
+Loaded from file: 2</pre></div></div>
+<p>To make it a real app, add the menu from the ATM project: add, search, show all and exit.</p>
+<div class="try"><p><b>Try it:</b> Count how many contacts have a phone number that starts with <code>90000</code>.</p><details><summary>Show answer</summary><div class="ex"><button class="copy" type="button">Copy</button><pre class="code" tabindex="0"><code><span class="k">import</span> java.util.List;
+
+<span class="k">public</span> <span class="k">class</span> Main {
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(String[] args) {
+        List&lt;Contact&gt; list = List.of(
+                <span class="k">new</span> Contact(<span class="s">&quot;Ravi&quot;</span>, <span class="s">&quot;90000 11111&quot;</span>),
+                <span class="k">new</span> Contact(<span class="s">&quot;Asha&quot;</span>, <span class="s">&quot;80000 22222&quot;</span>),
+                <span class="k">new</span> Contact(<span class="s">&quot;John&quot;</span>, <span class="s">&quot;90000 55555&quot;</span>));
+        System.out.println(list.stream()
+                .filter(c -&gt; c.phone().startsWith(<span class="s">&quot;90000&quot;</span>))
+                .count());
+    }
+}
+
+<span class="k">record</span> Contact(String name, String phone) {}</code></pre><div class="out"><span>Output</span><pre tabindex="0">2</pre></div></div></details></div>
+<label class="done"><input type="checkbox" data-n="42"> I finished this lesson</label></article>
+<section class="next">
+<h2 class="part">What to learn next</h2>
+<p>You now know the core of Java. Pick one direction and build something small:</p>
+<ul>
+<li><b>Websites and APIs:</b> Maven or Gradle first, then Spring Boot</li>
+<li><b>Databases:</b> the SQL course on this site, then JDBC to use a database from Java</li>
+<li><b>Android apps:</b> Android Studio. New apps are mostly written in Kotlin, which works together with Java</li>
+<li><b>Coding contests and interviews:</b> data structures and algorithms with lists, maps and queues</li>
+<li><b>Better code:</b> JUnit tests, and Git to save your work</li>
+</ul>
+<p>Free official lessons are at <a href="https://dev.java/learn/">dev.java</a>.</p>
+</section>
+</main>
+</div>
+</div>
+<script>
+(function(){
+  var KEY='java-course-done',done={};
+  try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  var boxes=document.querySelectorAll('.done input');
+  function show(){
+    var c=0;boxes.forEach(function(b){if(b.checked)c++});
+    document.getElementById('prog').value=c;
+    document.getElementById('count').textContent=c+' / '+boxes.length;
+  }
+  boxes.forEach(function(b){
+    b.checked=!!done[b.dataset.n];
+    b.addEventListener('change',function(){
+      done[b.dataset.n]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}
+      show();
+    });
+  });
+  show();
+  var small=window.matchMedia('(max-width:959px)').matches,menu=document.getElementById('menu');
+  if(small){
+    menu.open=false;
+    menu.addEventListener('click',function(e){if(e.target.tagName==='A')setTimeout(function(){menu.open=false;var t=document.querySelector(e.target.getAttribute('href'));if(t)t.scrollIntoView()},0)});
+  }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var code=btn.parentNode.querySelector('code');
+      function say(t){btn.textContent=t;setTimeout(function(){btn.textContent='Copy'},1500)}
+      function pick(){var r=document.createRange();r.selectNodeContents(code);var s=getSelection();s.removeAllRanges();s.addRange(r);say('Selected')}
+      if(navigator.clipboard)navigator.clipboard.writeText(code.textContent).then(function(){say('Copied')},pick);else pick();
+    });
+  });
+})();
+</script>
+</body>
+</html>
